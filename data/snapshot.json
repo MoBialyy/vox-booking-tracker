@@ -1,21 +1,5 @@
 {
     "2026-12-23": {
-        "avengers-doomsday": {
-            "title": "Avengers: Doomsday",
-            "info": {
-                "rating": "12+",
-                "language": "English",
-                "duration": "150 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-            },
-            "showtimes": {
-                "0047-281565": {
-                    "format": "Standard",
-                    "time": "11:15pm",
-                    "url": null
-                }
-            }
-        },
         "hadoota-arabic": {
             "title": "Hadoota",
             "info": {
@@ -25,11 +9,6 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
             },
             "showtimes": {
-                "0047-281552": {
-                    "format": "Standard",
-                    "time": "11:15pm",
-                    "url": null
-                },
                 "0047-281561": {
                     "format": "Standard",
                     "time": "11:45pm",

@@ -29,6 +29,9 @@ TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 # Your own Telegram chat ID: health alerts go here (optional).
 TELEGRAM_ADMIN_CHAT_ID = os.getenv("TELEGRAM_ADMIN_CHAT_ID")
 
+# Fernet key that encrypts data/telegram_users.enc (required).
+SUBSCRIBERS_KEY = os.getenv("SUBSCRIBERS_KEY")
+
 TELEGRAM_API = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
 
 

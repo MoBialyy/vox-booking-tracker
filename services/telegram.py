@@ -5,6 +5,7 @@ import requests
 from config import TELEGRAM_API, TELEGRAM_ADMIN_CHAT_ID, redact
 from services.messages import render_telegram
 from services.telegram_users import load_users, remove_user
+from services.watchlist import filter_events
 
 
 def _send(chat_id, text, buttons=None):
@@ -44,11 +45,12 @@ def send_notification(events):
     if not users:
         return
 
-    messages = render_telegram(events)
-
     for user in users:
 
         chat_id = user["chat_id"]
+
+        # Users with a watchlist only get alerts for those movies.
+        messages = render_telegram(filter_events(events, user.get("watch", [])))
 
         for text, buttons in messages:
 

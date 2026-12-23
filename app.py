@@ -61,11 +61,13 @@ def run(problems):
             send_notification(events)      # Discord
         except Exception as e:
             print(f"Discord error: {redact(e)}")
+            problems.append(f"Discord alert failed ({redact(e)})")
 
         try:
             send_telegram(events)          # Telegram
         except Exception as e:
             print(f"Telegram error: {redact(e)}")
+            problems.append(f"Telegram alerts failed ({redact(e)})")
 
     else:
 

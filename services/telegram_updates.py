@@ -1,12 +1,28 @@
+import html
 import json
 from pathlib import Path
 
 import requests
 
-from config import TELEGRAM_API
-from services.telegram_users import add_user, remove_user, load_users
+from config import TELEGRAM_API, CINEMA
+from services.storage import load_snapshot
+from services.telegram_users import add_user, remove_user, get_user, set_watch, load_users
+from services.watchlist import matches, normalize
 
 OFFSET_FILE = Path("data/telegram_offset.json")
+
+MAX_WATCH = 20
+
+COMMANDS = (
+    "▶️ /start - Subscribe to notifications\n"
+    "⏹️ /stop - Unsubscribe from notifications\n"
+    "👀 /watch &lt;movie&gt; - Only alert me about this movie\n"
+    "🚫 /unwatch &lt;movie&gt; - Remove it (/unwatch all = every movie again)\n"
+    "📋 /list - Show my watchlist\n"
+    "📊 /status - Show your subscription status\n"
+    "❓ /help - Show this message"
+)
+
 
 def load_offset():
 
@@ -16,10 +32,198 @@ def load_offset():
     with open(OFFSET_FILE, "r", encoding="utf-8") as f:
         return json.load(f)["offset"]
 
+
 def save_offset(offset):
 
     with open(OFFSET_FILE, "w", encoding="utf-8") as f:
         json.dump({"offset": offset}, f, indent=4)
+
+
+def reply(chat_id, text):
+
+    requests.post(
+        f"{TELEGRAM_API}/sendMessage",
+        json={
+            "chat_id": chat_id,
+            "text": text,
+            "parse_mode": "HTML",
+        },
+        timeout=30,
+    )
+
+
+def current_titles():
+    """All movie titles in the latest snapshot."""
+
+    titles = []
+
+    for movies in load_snapshot().values():
+        for movie in movies.values():
+            if isinstance(movie, dict) and movie["title"] not in titles:
+                titles.append(movie["title"])
+
+    return titles
+
+
+def watchlist_text(terms):
+
+    if not terms:
+        return "Watchlist: <b>all movies</b> (you get every alert)"
+
+    lines = "\n".join(f"• {html.escape(t)}" for t in terms)
+
+    return f"Watchlist (only these movies):\n{lines}"
+
+
+def handle_start(chat_id, chat, arg):
+
+    add_user(
+        chat_id=chat_id,
+        username=chat.get("username"),
+        first_name=chat.get("first_name"),
+    )
+
+    reply(
+        chat_id,
+        "🎬 Welcome to VOX Booking Tracker!\n\n"
+        "You are now subscribed to every new showtime. "
+        "Use /watch to only follow specific movies.\n\n"
+        f"Available commands:\n\n{COMMANDS}",
+    )
+
+
+def handle_stop(chat_id, chat, arg):
+
+    remove_user(chat_id)
+
+    reply(
+        chat_id,
+        "👋 You have been unsubscribed.\n\n"
+        "Send /start anytime to subscribe again.",
+    )
+
+
+def handle_status(chat_id, chat, arg):
+
+    user = get_user(chat_id)
+
+    status = "✅ Active" if user else "❌ Not subscribed"
+
+    text = (
+        "🎬 <b>VOX Booking Tracker</b>\n\n"
+        f"📍 Cinema: {CINEMA['name']}\n"
+        "📅 Scanning: next 14 days\n\n"
+        f"Subscription: {status}"
+    )
+
+    if user:
+        text += "\n" + watchlist_text(user.get("watch", []))
+
+    reply(chat_id, text)
+
+
+def handle_help(chat_id, chat, arg):
+
+    reply(chat_id, f"🤖 <b>VOX Booking Tracker</b>\n\nAvailable commands:\n\n{COMMANDS}")
+
+
+def handle_watch(chat_id, chat, arg):
+
+    user = get_user(chat_id)
+
+    if not user:
+        reply(chat_id, "Send /start first to subscribe.")
+        return
+
+    term = " ".join(arg.split())
+
+    if not normalize(term):
+        reply(chat_id, "Tell me which movie, for example:\n/watch dune")
+        return
+
+    terms = user.get("watch", [])
+
+    if any(normalize(t) == normalize(term) for t in terms):
+        reply(chat_id, f"You're already watching \"{html.escape(term)}\".")
+        return
+
+    if len(terms) >= MAX_WATCH:
+        reply(chat_id, f"Your watchlist is full ({MAX_WATCH}). Use /unwatch first.")
+        return
+
+    terms = terms + [term]
+
+    set_watch(chat_id, terms)
+
+    found = [t for t in current_titles() if matches(t, [term])]
+
+    if found:
+        now = "Showing now:\n" + "\n".join(f"• {html.escape(t)}" for t in found)
+    else:
+        now = "Not showing right now. You'll get an alert as soon as it appears."
+
+    reply(
+        chat_id,
+        f"👀 Watching \"{html.escape(term)}\".\n\n{now}\n\n"
+        "You'll now only get alerts for your watchlist.\n"
+        + watchlist_text(terms),
+    )
+
+
+def handle_unwatch(chat_id, chat, arg):
+
+    user = get_user(chat_id)
+
+    if not user:
+        reply(chat_id, "Send /start first to subscribe.")
+        return
+
+    term = normalize(arg)
+
+    terms = user.get("watch", [])
+
+    if term == "all":
+        set_watch(chat_id, [])
+        reply(chat_id, "🔔 Watchlist cleared. You'll get alerts for every movie again.")
+        return
+
+    if not term:
+        reply(chat_id, "Tell me which movie, for example:\n/unwatch dune\nor /unwatch all")
+        return
+
+    kept = [t for t in terms if normalize(t) != term]
+
+    if len(kept) == len(terms):
+        reply(chat_id, f"\"{html.escape(arg.strip())}\" isn't on your watchlist.\n\n" + watchlist_text(terms))
+        return
+
+    set_watch(chat_id, kept)
+
+    reply(chat_id, f"🚫 Removed \"{html.escape(arg.strip())}\".\n\n" + watchlist_text(kept))
+
+
+def handle_list(chat_id, chat, arg):
+
+    user = get_user(chat_id)
+
+    if not user:
+        reply(chat_id, "Send /start first to subscribe.")
+        return
+
+    reply(chat_id, "📋 " + watchlist_text(user.get("watch", [])))
+
+
+HANDLERS = {
+    "/start": handle_start,
+    "/stop": handle_stop,
+    "/status": handle_status,
+    "/help": handle_help,
+    "/watch": handle_watch,
+    "/unwatch": handle_unwatch,
+    "/list": handle_list,
+    "/watchlist": handle_list,
+}
+
 
 def handle_update(update):
 
@@ -28,99 +232,31 @@ def handle_update(update):
     if not message:
         return
 
-    text = message.get("text", "")
+    text = message.get("text", "").strip()
+
+    if not text.startswith("/"):
+        return
+
+    command, _, arg = text.partition(" ")
+
+    # "/watch@VoxBot dune" in group chats
+    command = command.split("@")[0].lower()
+
+    handler = HANDLERS.get(command)
+
+    if not handler:
+        return
 
     chat = message["chat"]
 
-    chat_id = chat["id"]
-    username = chat.get("username")
-    first_name = chat.get("first_name")
+    handler(chat["id"], chat, arg)
 
-    if text == "/start":
-
-        add_user(
-            chat_id=chat_id,
-            username=username,
-            first_name=first_name,
-        )
-
-        requests.post(
-            f"{TELEGRAM_API}/sendMessage",
-            json={
-                "chat_id": chat_id,
-                "text": (
-                    "🎬 Welcome to VOX Booking Tracker!\n\n"
-                    "You are now subscribed.\n\n"
-                    "Available commands:\n\n"
-                    "▶️ /start - Subscribe to notifications\n"
-                    "⏹️ /stop - Unsubscribe from notifications\n"
-                    "📊 /status - Show your subscription status\n"
-                    "❓ /help - Show this message"
-                ),
-            },
-            timeout=30,
-        )
-    elif text == "/stop":
-
-        remove_user(chat_id)
-
-        requests.post(
-            f"{TELEGRAM_API}/sendMessage",
-            json={
-                "chat_id": chat_id,
-                "text": (
-                    "👋 You have been unsubscribed.\n\n"
-                    "Send /start anytime to subscribe again."
-                ),
-            },
-            timeout=30,
-        )
-    elif text == "/status":
-
-        users = load_users()
-
-        subscribed = any(
-            user["chat_id"] == chat_id
-            for user in users
-        )
-
-        status = "✅ Active" if subscribed else "❌ Not subscribed"
-
-        requests.post(
-            f"{TELEGRAM_API}/sendMessage",
-            json={
-                "chat_id": chat_id,
-                "text": (
-                    "🎬 *VOX Booking Tracker*\n\n"
-                    "📍 Cinema: City Centre Almaza\n"
-                    "📅 Watching: Next 10-14 days\n\n"
-                    f"Subscription: {status}"
-                ),
-                "parse_mode": "Markdown",
-            },
-            timeout=30,
-        )
-    elif text == "/help":
-
-        requests.post(
-            f"{TELEGRAM_API}/sendMessage",
-            json={
-                "chat_id": chat_id,
-                "text": (
-                    "🤖 *VOX Booking Tracker*\n\n"
-                    "Available commands:\n\n"
-                    "▶️ /start - Subscribe to notifications\n"
-                    "⏹️ /stop - Unsubscribe from notifications\n"
-                    "📊 /status - Show your subscription status\n"
-                    "❓ /help - Show this message"
-                ),
-                "parse_mode": "Markdown",
-            },
-            timeout=30,
-        )
-    
 
 def check_updates():
+
+    # Fail the whole step (and keep the offset) if subscribers can't be
+    # read, e.g. a missing key, instead of silently skipping every command.
+    load_users()
 
     offset = load_offset()
 
@@ -141,7 +277,11 @@ def check_updates():
 
     for update in updates:
 
-        handle_update(update)
+        try:
+            handle_update(update)
+        except Exception as e:
+            # One bad command must not block the rest or repeat forever.
+            print(f"Command failed: {type(e).__name__}")
 
         highest_offset = max(
             highest_offset,
@@ -149,4 +289,3 @@ def check_updates():
         )
 
     save_offset(highest_offset)
-

@@ -1,5 +1,12 @@
-def compare_snapshots(old, new):
+def compare_snapshots(old, new, today):
+    """
+    today is a "YYYY-MM-DD" string. Dates before it are ignored, so a day
+    passing is not reported as a removed booking date.
+    """
+
     changes = []
+
+    old = {date: movies for date, movies in old.items() if date >= today}
 
     all_dates = sorted(set(old.keys()) | set(new.keys()))
 

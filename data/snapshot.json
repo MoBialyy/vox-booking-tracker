@@ -1,85 +1,1928 @@
 {
     "2026-12-23": {
-        "Avengers: Doomsday (Infinity Vision)": 1,
-        "Avengers: Doomsday": 1,
-        "Dune: Part Three": 1,
-        "Hadoota": 1,
-        "Lela Bazit Khalis": 1,
-        "Hexed": 1,
-        "Matloub 3a2eleyain": 1
+        "avengers-doomsday-infinity-vision": {
+            "title": "Avengers: Doomsday (Infinity Vision)",
+            "showtimes": {
+                "0047-276797": {
+                    "format": "Standard",
+                    "time": "10:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-276797"
+                }
+            }
+        },
+        "avengers-doomsday": {
+            "title": "Avengers: Doomsday",
+            "showtimes": {
+                "0047-276975": {
+                    "format": "GOLD",
+                    "time": "10:30pm",
+                    "url": null
+                },
+                "0047-276980": {
+                    "format": "GOLD",
+                    "time": "11:00pm",
+                    "url": null
+                },
+                "0047-281543": {
+                    "format": "Standard",
+                    "time": "10:45pm",
+                    "url": null
+                },
+                "0047-277011": {
+                    "format": "Standard",
+                    "time": "11:00pm",
+                    "url": null
+                },
+                "0047-281565": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": null
+                }
+            }
+        },
+        "dune-part-three": {
+            "title": "Dune: Part Three",
+            "showtimes": {
+                "0047-276769": {
+                    "format": "IMAX",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-276769"
+                },
+                "0047-281547": {
+                    "format": "4DX",
+                    "time": "10:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281547"
+                }
+            }
+        },
+        "hadoota-arabic": {
+            "title": "Hadoota",
+            "showtimes": {
+                "0047-281552": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281552"
+                },
+                "0047-281561": {
+                    "format": "Standard",
+                    "time": "11:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281561"
+                }
+            }
+        },
+        "lela-bazit-khalis-arabic": {
+            "title": "Lela Bazit Khalis",
+            "showtimes": {
+                "0047-281574": {
+                    "format": "Standard",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281574"
+                }
+            }
+        },
+        "hexed": {
+            "title": "Hexed",
+            "showtimes": {
+                "0047-281557": {
+                    "format": "Kids",
+                    "time": "10:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281557"
+                }
+            }
+        },
+        "matloub-3a2eleyain-arabic": {
+            "title": "Matloub 3a2eleyain",
+            "showtimes": {
+                "0047-281580": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281580"
+                }
+            }
+        }
     },
     "2026-12-24": {
-        "Avengers: Doomsday (Infinity Vision)": 1,
-        "Avengers: Doomsday": 1,
-        "Dune: Part Three": 1,
-        "Jumanji: Open World": 1,
-        "The Angry Birds Movie 3": 2,
-        "Hadoota": 1,
-        "Lela Bazit Khalis": 1,
-        "Hexed": 1,
-        "Wala Kan Ala El-Bal": 1,
-        "Matloub 3a2eleyain": 1
+        "avengers-doomsday-infinity-vision": {
+            "title": "Avengers: Doomsday (Infinity Vision)",
+            "showtimes": {
+                "0047-281735": {
+                    "format": "MAX",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281735"
+                },
+                "0047-281736": {
+                    "format": "MAX",
+                    "time": "3:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281736"
+                },
+                "0047-281737": {
+                    "format": "MAX",
+                    "time": "6:45pm",
+                    "url": null
+                },
+                "0047-281818": {
+                    "format": "4DX",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281818"
+                },
+                "0047-281819": {
+                    "format": "4DX",
+                    "time": "6:30pm",
+                    "url": null
+                },
+                "0047-281820": {
+                    "format": "4DX",
+                    "time": "10:15pm",
+                    "url": null
+                },
+                "0047-281708": {
+                    "format": "Standard",
+                    "time": "10:45am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281708"
+                },
+                "0047-281709": {
+                    "format": "Standard",
+                    "time": "2:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281709"
+                },
+                "0047-281710": {
+                    "format": "Standard",
+                    "time": "6:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281710"
+                },
+                "0047-281711": {
+                    "format": "Standard",
+                    "time": "10:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281711"
+                }
+            }
+        },
+        "avengers-doomsday": {
+            "title": "Avengers: Doomsday",
+            "showtimes": {
+                "0047-282112": {
+                    "format": "GOLD",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282112"
+                },
+                "0047-282140": {
+                    "format": "GOLD",
+                    "time": "11:45am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282140"
+                },
+                "0047-282113": {
+                    "format": "GOLD",
+                    "time": "3:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282113"
+                },
+                "0047-282141": {
+                    "format": "GOLD",
+                    "time": "3:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282141"
+                },
+                "0047-282114": {
+                    "format": "GOLD",
+                    "time": "6:45pm",
+                    "url": null
+                },
+                "0047-282142": {
+                    "format": "GOLD",
+                    "time": "7:00pm",
+                    "url": null
+                },
+                "0047-282177": {
+                    "format": "Standard",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282177"
+                },
+                "0047-281790": {
+                    "format": "Standard",
+                    "time": "11:45am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281790"
+                },
+                "0047-281762": {
+                    "format": "Standard",
+                    "time": "12:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281762"
+                },
+                "0047-281986": {
+                    "format": "Standard",
+                    "time": "1:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281986"
+                },
+                "0047-281791": {
+                    "format": "Standard",
+                    "time": "3:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281791"
+                },
+                "0047-281763": {
+                    "format": "Standard",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281763"
+                },
+                "0047-281792": {
+                    "format": "Standard",
+                    "time": "7:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281792"
+                },
+                "0047-281764": {
+                    "format": "Standard",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281764"
+                },
+                "0047-281988": {
+                    "format": "Standard",
+                    "time": "8:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281988"
+                },
+                "0047-281793": {
+                    "format": "Standard",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281793"
+                },
+                "0047-281765": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281765"
+                }
+            }
+        },
+        "dune-part-three": {
+            "title": "Dune: Part Three",
+            "showtimes": {
+                "0047-281680": {
+                    "format": "IMAX",
+                    "time": "12:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281680"
+                },
+                "0047-281681": {
+                    "format": "IMAX",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281681"
+                },
+                "0047-281682": {
+                    "format": "IMAX",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281682"
+                },
+                "0047-281683": {
+                    "format": "IMAX",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281683"
+                },
+                "0047-282084": {
+                    "format": "GOLD",
+                    "time": "10:45am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282084"
+                },
+                "0047-282086": {
+                    "format": "GOLD",
+                    "time": "6:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282086"
+                }
+            }
+        },
+        "jumanji-open-world": {
+            "title": "Jumanji: Open World",
+            "showtimes": {
+                "0047-282085": {
+                    "format": "GOLD",
+                    "time": "2:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282085"
+                },
+                "0047-282168": {
+                    "format": "4DX",
+                    "time": "3:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282168"
+                },
+                "0047-281839": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281839"
+                },
+                "0047-281840": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281840"
+                },
+                "0047-281841": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281841"
+                },
+                "0047-281842": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281842"
+                },
+                "0047-281843": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281843"
+                }
+            }
+        },
+        "the-angry-birds-movie-3": {
+            "title": "The Angry Birds Movie 3",
+            "showtimes": {
+                "0047-281874": {
+                    "format": "Kids",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281874"
+                },
+                "0047-281875": {
+                    "format": "Kids",
+                    "time": "1:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281875"
+                },
+                "0047-281876": {
+                    "format": "Kids",
+                    "time": "4:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281876"
+                },
+                "0047-281877": {
+                    "format": "Kids",
+                    "time": "6:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281877"
+                },
+                "0047-281878": {
+                    "format": "Kids",
+                    "time": "9:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281878"
+                },
+                "0047-281879": {
+                    "format": "Kids",
+                    "time": "11:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281879"
+                }
+            }
+        },
+        "hadoota-arabic": {
+            "title": "Hadoota",
+            "showtimes": {
+                "0047-282049": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282049"
+                },
+                "0047-282050": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282050"
+                },
+                "0047-282015": {
+                    "format": "Standard",
+                    "time": "2:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282015"
+                },
+                "0047-282051": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282051"
+                },
+                "0047-282016": {
+                    "format": "Standard",
+                    "time": "5:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282016"
+                },
+                "0047-282052": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282052"
+                },
+                "0047-282017": {
+                    "format": "Standard",
+                    "time": "8:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282017"
+                },
+                "0047-282053": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282053"
+                },
+                "0047-282018": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282018"
+                }
+            }
+        },
+        "lela-bazit-khalis-arabic": {
+            "title": "Lela Bazit Khalis",
+            "showtimes": {
+                "0047-281953": {
+                    "format": "Standard",
+                    "time": "6:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281953"
+                },
+                "0047-281955": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281955"
+                }
+            }
+        },
+        "hexed": {
+            "title": "Hexed",
+            "showtimes": {
+                "0047-282014": {
+                    "format": "Standard",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282014"
+                },
+                "0047-281916": {
+                    "format": "Standard",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281916"
+                },
+                "0047-281918": {
+                    "format": "Standard",
+                    "time": "4:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281918"
+                }
+            }
+        },
+        "wala-kan-ala-el-bal-arabic": {
+            "title": "Wala Kan Ala El-Bal",
+            "showtimes": {
+                "0047-281952": {
+                    "format": "Standard",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281952"
+                }
+            }
+        },
+        "matloub-3a2eleyain-arabic": {
+            "title": "Matloub 3a2eleyain",
+            "showtimes": {
+                "0047-281954": {
+                    "format": "Standard",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281954"
+                }
+            }
+        },
+        "the-angry-birds-movie-3-arabic": {
+            "title": "The Angry Birds Movie 3 (Arabic)",
+            "showtimes": {
+                "0047-281917": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281917"
+                },
+                "0047-281919": {
+                    "format": "Standard",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281919"
+                }
+            }
+        }
     },
     "2026-12-25": {
-        "Avengers: Doomsday (Infinity Vision)": 1,
-        "Dune: Part Three": 1,
-        "Jumanji: Open World": 1,
-        "The Angry Birds Movie 3": 2,
-        "Hadoota": 1,
-        "Lela Bazit Khalis": 1,
-        "Hexed": 1,
-        "Wala Kan Ala El-Bal": 1,
-        "Matloub 3a2eleyain": 1
+        "avengers-doomsday-infinity-vision": {
+            "title": "Avengers: Doomsday (Infinity Vision)",
+            "showtimes": {
+                "0047-282210": {
+                    "format": "MAX",
+                    "time": "6:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282210"
+                },
+                "0047-281822": {
+                    "format": "4DX",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281822"
+                }
+            }
+        },
+        "dune-part-three": {
+            "title": "Dune: Part Three",
+            "showtimes": {
+                "0047-281684": {
+                    "format": "IMAX",
+                    "time": "12:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281684"
+                },
+                "0047-281685": {
+                    "format": "IMAX",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281685"
+                },
+                "0047-281686": {
+                    "format": "IMAX",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281686"
+                },
+                "0047-281687": {
+                    "format": "IMAX",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281687"
+                },
+                "0047-282089": {
+                    "format": "GOLD",
+                    "time": "2:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282089"
+                }
+            }
+        },
+        "jumanji-open-world": {
+            "title": "Jumanji: Open World",
+            "showtimes": {
+                "0047-282088": {
+                    "format": "GOLD",
+                    "time": "10:45am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282088"
+                },
+                "0047-282090": {
+                    "format": "GOLD",
+                    "time": "6:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282090"
+                },
+                "0047-282169": {
+                    "format": "4DX",
+                    "time": "3:15pm",
+                    "url": null
+                },
+                "0047-281844": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281844"
+                },
+                "0047-281845": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281845"
+                },
+                "0047-281846": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281846"
+                },
+                "0047-281847": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281847"
+                },
+                "0047-281848": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281848"
+                }
+            }
+        },
+        "the-angry-birds-movie-3": {
+            "title": "The Angry Birds Movie 3",
+            "showtimes": {
+                "0047-281880": {
+                    "format": "Kids",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281880"
+                },
+                "0047-281881": {
+                    "format": "Kids",
+                    "time": "1:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281881"
+                },
+                "0047-281882": {
+                    "format": "Kids",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281882"
+                },
+                "0047-281883": {
+                    "format": "Kids",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281883"
+                },
+                "0047-281884": {
+                    "format": "Kids",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281884"
+                },
+                "0047-281885": {
+                    "format": "Kids",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281885"
+                }
+            }
+        },
+        "hadoota-arabic": {
+            "title": "Hadoota",
+            "showtimes": {
+                "0047-282054": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282054"
+                },
+                "0047-282055": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282055"
+                },
+                "0047-282020": {
+                    "format": "Standard",
+                    "time": "2:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282020"
+                },
+                "0047-282056": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282056"
+                },
+                "0047-282021": {
+                    "format": "Standard",
+                    "time": "5:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282021"
+                },
+                "0047-282057": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282057"
+                },
+                "0047-282022": {
+                    "format": "Standard",
+                    "time": "8:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282022"
+                },
+                "0047-282058": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282058"
+                },
+                "0047-282023": {
+                    "format": "Standard",
+                    "time": "11:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282023"
+                }
+            }
+        },
+        "lela-bazit-khalis-arabic": {
+            "title": "Lela Bazit Khalis",
+            "showtimes": {
+                "0047-281957": {
+                    "format": "Standard",
+                    "time": "3:50pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281957"
+                },
+                "0047-281960": {
+                    "format": "Standard",
+                    "time": "11:35pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281960"
+                }
+            }
+        },
+        "hexed": {
+            "title": "Hexed",
+            "showtimes": {
+                "0047-282178": {
+                    "format": "Standard",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282178"
+                },
+                "0047-281922": {
+                    "format": "Standard",
+                    "time": "2:05pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281922"
+                },
+                "0047-281924": {
+                    "format": "Standard",
+                    "time": "7:20pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281924"
+                }
+            }
+        },
+        "wala-kan-ala-el-bal-arabic": {
+            "title": "Wala Kan Ala El-Bal",
+            "showtimes": {
+                "0047-281959": {
+                    "format": "Standard",
+                    "time": "9:05pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281959"
+                }
+            }
+        },
+        "matloub-3a2eleyain-arabic": {
+            "title": "Matloub 3a2eleyain",
+            "showtimes": {
+                "0047-281958": {
+                    "format": "Standard",
+                    "time": "6:35pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281958"
+                }
+            }
+        },
+        "the-angry-birds-movie-3-arabic": {
+            "title": "The Angry Birds Movie 3 (Arabic)",
+            "showtimes": {
+                "0047-281921": {
+                    "format": "Standard",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281921"
+                },
+                "0047-281923": {
+                    "format": "Standard",
+                    "time": "4:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281923"
+                }
+            }
+        }
     },
     "2026-12-26": {
-        "Dune: Part Three": 1,
-        "Jumanji: Open World": 1,
-        "The Angry Birds Movie 3": 2,
-        "Hadoota": 1,
-        "Lela Bazit Khalis": 1,
-        "Hexed": 1,
-        "Wala Kan Ala El-Bal": 1,
-        "Matloub 3a2eleyain": 1
+        "dune-part-three": {
+            "title": "Dune: Part Three",
+            "showtimes": {
+                "0047-281688": {
+                    "format": "IMAX",
+                    "time": "12:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281688"
+                },
+                "0047-281689": {
+                    "format": "IMAX",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281689"
+                },
+                "0047-281690": {
+                    "format": "IMAX",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281690"
+                },
+                "0047-281691": {
+                    "format": "IMAX",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281691"
+                },
+                "0047-282092": {
+                    "format": "GOLD",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282092"
+                },
+                "0047-282094": {
+                    "format": "GOLD",
+                    "time": "6:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282094"
+                }
+            }
+        },
+        "jumanji-open-world": {
+            "title": "Jumanji: Open World",
+            "showtimes": {
+                "0047-282093": {
+                    "format": "GOLD",
+                    "time": "2:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282093"
+                },
+                "0047-282095": {
+                    "format": "GOLD",
+                    "time": "9:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282095"
+                },
+                "0047-282170": {
+                    "format": "4DX",
+                    "time": "3:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282170"
+                },
+                "0047-281849": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281849"
+                },
+                "0047-281850": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281850"
+                },
+                "0047-281851": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281851"
+                },
+                "0047-281852": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281852"
+                },
+                "0047-281853": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281853"
+                }
+            }
+        },
+        "the-angry-birds-movie-3": {
+            "title": "The Angry Birds Movie 3",
+            "showtimes": {
+                "0047-281886": {
+                    "format": "Kids",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281886"
+                },
+                "0047-281887": {
+                    "format": "Kids",
+                    "time": "1:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281887"
+                },
+                "0047-281888": {
+                    "format": "Kids",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281888"
+                },
+                "0047-281889": {
+                    "format": "Kids",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281889"
+                },
+                "0047-281890": {
+                    "format": "Kids",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281890"
+                },
+                "0047-281891": {
+                    "format": "Kids",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281891"
+                }
+            }
+        },
+        "hadoota-arabic": {
+            "title": "Hadoota",
+            "showtimes": {
+                "0047-282059": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282059"
+                },
+                "0047-282060": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282060"
+                },
+                "0047-282025": {
+                    "format": "Standard",
+                    "time": "2:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282025"
+                },
+                "0047-282061": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282061"
+                },
+                "0047-282026": {
+                    "format": "Standard",
+                    "time": "5:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282026"
+                },
+                "0047-282062": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282062"
+                },
+                "0047-282027": {
+                    "format": "Standard",
+                    "time": "8:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282027"
+                },
+                "0047-282063": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282063"
+                },
+                "0047-282028": {
+                    "format": "Standard",
+                    "time": "11:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282028"
+                }
+            }
+        },
+        "lela-bazit-khalis-arabic": {
+            "title": "Lela Bazit Khalis",
+            "showtimes": {
+                "0047-281963": {
+                    "format": "Standard",
+                    "time": "6:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281963"
+                },
+                "0047-281965": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281965"
+                }
+            }
+        },
+        "hexed": {
+            "title": "Hexed",
+            "showtimes": {
+                "0047-282182": {
+                    "format": "Standard",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282182"
+                },
+                "0047-281926": {
+                    "format": "Standard",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281926"
+                },
+                "0047-281928": {
+                    "format": "Standard",
+                    "time": "4:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281928"
+                }
+            }
+        },
+        "wala-kan-ala-el-bal-arabic": {
+            "title": "Wala Kan Ala El-Bal",
+            "showtimes": {
+                "0047-281962": {
+                    "format": "Standard",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281962"
+                }
+            }
+        },
+        "matloub-3a2eleyain-arabic": {
+            "title": "Matloub 3a2eleyain",
+            "showtimes": {
+                "0047-281964": {
+                    "format": "Standard",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281964"
+                }
+            }
+        },
+        "the-angry-birds-movie-3-arabic": {
+            "title": "The Angry Birds Movie 3 (Arabic)",
+            "showtimes": {
+                "0047-281927": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281927"
+                },
+                "0047-281929": {
+                    "format": "Standard",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281929"
+                }
+            }
+        }
     },
     "2026-12-27": {
-        "Dune: Part Three": 1,
-        "Jumanji: Open World": 1,
-        "The Angry Birds Movie 3": 2,
-        "Hadoota": 1,
-        "Lela Bazit Khalis": 1,
-        "Hexed": 1,
-        "Wala Kan Ala El-Bal": 1,
-        "Matloub 3a2eleyain": 1
+        "dune-part-three": {
+            "title": "Dune: Part Three",
+            "showtimes": {
+                "0047-281692": {
+                    "format": "IMAX",
+                    "time": "12:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281692"
+                },
+                "0047-281693": {
+                    "format": "IMAX",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281693"
+                },
+                "0047-281694": {
+                    "format": "IMAX",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281694"
+                },
+                "0047-281695": {
+                    "format": "IMAX",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281695"
+                },
+                "0047-282097": {
+                    "format": "GOLD",
+                    "time": "2:40pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282097"
+                },
+                "0047-282099": {
+                    "format": "GOLD",
+                    "time": "10:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282099"
+                }
+            }
+        },
+        "jumanji-open-world": {
+            "title": "Jumanji: Open World",
+            "showtimes": {
+                "0047-282096": {
+                    "format": "GOLD",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282096"
+                },
+                "0047-282098": {
+                    "format": "GOLD",
+                    "time": "6:35pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282098"
+                },
+                "0047-282171": {
+                    "format": "4DX",
+                    "time": "3:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282171"
+                },
+                "0047-281854": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281854"
+                },
+                "0047-281855": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281855"
+                },
+                "0047-281856": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281856"
+                },
+                "0047-281857": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281857"
+                },
+                "0047-281858": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281858"
+                }
+            }
+        },
+        "the-angry-birds-movie-3": {
+            "title": "The Angry Birds Movie 3",
+            "showtimes": {
+                "0047-281892": {
+                    "format": "Kids",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281892"
+                },
+                "0047-281893": {
+                    "format": "Kids",
+                    "time": "1:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281893"
+                },
+                "0047-281894": {
+                    "format": "Kids",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281894"
+                },
+                "0047-281895": {
+                    "format": "Kids",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281895"
+                },
+                "0047-281896": {
+                    "format": "Kids",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281896"
+                },
+                "0047-281897": {
+                    "format": "Kids",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281897"
+                }
+            }
+        },
+        "hadoota-arabic": {
+            "title": "Hadoota",
+            "showtimes": {
+                "0047-282064": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282064"
+                },
+                "0047-282065": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282065"
+                },
+                "0047-282030": {
+                    "format": "Standard",
+                    "time": "2:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282030"
+                },
+                "0047-282066": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282066"
+                },
+                "0047-282031": {
+                    "format": "Standard",
+                    "time": "5:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282031"
+                },
+                "0047-282067": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282067"
+                },
+                "0047-282032": {
+                    "format": "Standard",
+                    "time": "8:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282032"
+                },
+                "0047-282068": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282068"
+                },
+                "0047-282033": {
+                    "format": "Standard",
+                    "time": "11:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282033"
+                }
+            }
+        },
+        "lela-bazit-khalis-arabic": {
+            "title": "Lela Bazit Khalis",
+            "showtimes": {
+                "0047-281967": {
+                    "format": "Standard",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281967"
+                },
+                "0047-281970": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281970"
+                }
+            }
+        },
+        "hexed": {
+            "title": "Hexed",
+            "showtimes": {
+                "0047-282191": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282191"
+                },
+                "0047-281932": {
+                    "format": "Standard",
+                    "time": "2:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281932"
+                },
+                "0047-281934": {
+                    "format": "Standard",
+                    "time": "7:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281934"
+                }
+            }
+        },
+        "wala-kan-ala-el-bal-arabic": {
+            "title": "Wala Kan Ala El-Bal",
+            "showtimes": {
+                "0047-281969": {
+                    "format": "Standard",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281969"
+                }
+            }
+        },
+        "matloub-3a2eleyain-arabic": {
+            "title": "Matloub 3a2eleyain",
+            "showtimes": {
+                "0047-281968": {
+                    "format": "Standard",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281968"
+                }
+            }
+        },
+        "the-angry-birds-movie-3-arabic": {
+            "title": "The Angry Birds Movie 3 (Arabic)",
+            "showtimes": {
+                "0047-281931": {
+                    "format": "Standard",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281931"
+                },
+                "0047-281933": {
+                    "format": "Standard",
+                    "time": "4:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281933"
+                }
+            }
+        }
     },
     "2026-12-28": {
-        "Dune: Part Three": 1,
-        "Jumanji: Open World": 1,
-        "The Angry Birds Movie 3": 2,
-        "Hadoota": 1,
-        "Lela Bazit Khalis": 1,
-        "Hexed": 1,
-        "Wala Kan Ala El-Bal": 1,
-        "Matloub 3a2eleyain": 1
+        "dune-part-three": {
+            "title": "Dune: Part Three",
+            "showtimes": {
+                "0047-281696": {
+                    "format": "IMAX",
+                    "time": "12:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281696"
+                },
+                "0047-281697": {
+                    "format": "IMAX",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281697"
+                },
+                "0047-281698": {
+                    "format": "IMAX",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281698"
+                },
+                "0047-281699": {
+                    "format": "IMAX",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281699"
+                },
+                "0047-282100": {
+                    "format": "GOLD",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282100"
+                },
+                "0047-282102": {
+                    "format": "GOLD",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282102"
+                }
+            }
+        },
+        "jumanji-open-world": {
+            "title": "Jumanji: Open World",
+            "showtimes": {
+                "0047-282101": {
+                    "format": "GOLD",
+                    "time": "2:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282101"
+                },
+                "0047-282103": {
+                    "format": "GOLD",
+                    "time": "10:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282103"
+                },
+                "0047-282172": {
+                    "format": "4DX",
+                    "time": "3:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282172"
+                },
+                "0047-281859": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281859"
+                },
+                "0047-281860": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281860"
+                },
+                "0047-281861": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281861"
+                },
+                "0047-281862": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281862"
+                },
+                "0047-281863": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281863"
+                }
+            }
+        },
+        "the-angry-birds-movie-3": {
+            "title": "The Angry Birds Movie 3",
+            "showtimes": {
+                "0047-281898": {
+                    "format": "Kids",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281898"
+                },
+                "0047-281899": {
+                    "format": "Kids",
+                    "time": "1:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281899"
+                },
+                "0047-281900": {
+                    "format": "Kids",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281900"
+                },
+                "0047-281901": {
+                    "format": "Kids",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281901"
+                },
+                "0047-281902": {
+                    "format": "Kids",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281902"
+                },
+                "0047-281903": {
+                    "format": "Kids",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281903"
+                }
+            }
+        },
+        "hadoota-arabic": {
+            "title": "Hadoota",
+            "showtimes": {
+                "0047-282069": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282069"
+                },
+                "0047-282070": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282070"
+                },
+                "0047-282035": {
+                    "format": "Standard",
+                    "time": "2:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282035"
+                },
+                "0047-282071": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282071"
+                },
+                "0047-282036": {
+                    "format": "Standard",
+                    "time": "5:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282036"
+                },
+                "0047-282072": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282072"
+                },
+                "0047-282037": {
+                    "format": "Standard",
+                    "time": "8:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282037"
+                },
+                "0047-282073": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282073"
+                },
+                "0047-282038": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282038"
+                }
+            }
+        },
+        "lela-bazit-khalis-arabic": {
+            "title": "Lela Bazit Khalis",
+            "showtimes": {
+                "0047-281973": {
+                    "format": "Standard",
+                    "time": "6:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281973"
+                },
+                "0047-281975": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281975"
+                }
+            }
+        },
+        "hexed": {
+            "title": "Hexed",
+            "showtimes": {
+                "0047-282188": {
+                    "format": "Standard",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282188"
+                },
+                "0047-281936": {
+                    "format": "Standard",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281936"
+                },
+                "0047-281938": {
+                    "format": "Standard",
+                    "time": "4:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281938"
+                }
+            }
+        },
+        "wala-kan-ala-el-bal-arabic": {
+            "title": "Wala Kan Ala El-Bal",
+            "showtimes": {
+                "0047-281972": {
+                    "format": "Standard",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281972"
+                }
+            }
+        },
+        "matloub-3a2eleyain-arabic": {
+            "title": "Matloub 3a2eleyain",
+            "showtimes": {
+                "0047-281974": {
+                    "format": "Standard",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281974"
+                }
+            }
+        },
+        "the-angry-birds-movie-3-arabic": {
+            "title": "The Angry Birds Movie 3 (Arabic)",
+            "showtimes": {
+                "0047-281937": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281937"
+                },
+                "0047-281939": {
+                    "format": "Standard",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281939"
+                }
+            }
+        }
     },
     "2026-12-29": {
-        "Dune: Part Three": 1,
-        "Jumanji: Open World": 1,
-        "The Angry Birds Movie 3": 2,
-        "Hadoota": 1,
-        "Lela Bazit Khalis": 1,
-        "Hexed": 1,
-        "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING": 1,
-        "Wala Kan Ala El-Bal": 1,
-        "Matloub 3a2eleyain": 1
+        "dune-part-three": {
+            "title": "Dune: Part Three",
+            "showtimes": {
+                "0047-281700": {
+                    "format": "IMAX",
+                    "time": "12:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281700"
+                },
+                "0047-281701": {
+                    "format": "IMAX",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281701"
+                },
+                "0047-281702": {
+                    "format": "IMAX",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281702"
+                },
+                "0047-281703": {
+                    "format": "IMAX",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281703"
+                },
+                "0047-282105": {
+                    "format": "GOLD",
+                    "time": "2:40pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282105"
+                },
+                "0047-282107": {
+                    "format": "GOLD",
+                    "time": "10:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282107"
+                }
+            }
+        },
+        "jumanji-open-world": {
+            "title": "Jumanji: Open World",
+            "showtimes": {
+                "0047-282104": {
+                    "format": "GOLD",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282104"
+                },
+                "0047-282106": {
+                    "format": "GOLD",
+                    "time": "6:35pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282106"
+                },
+                "0047-282173": {
+                    "format": "4DX",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282173"
+                },
+                "0047-281864": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281864"
+                },
+                "0047-281865": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281865"
+                },
+                "0047-281866": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281866"
+                },
+                "0047-281867": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281867"
+                },
+                "0047-281868": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281868"
+                }
+            }
+        },
+        "the-angry-birds-movie-3": {
+            "title": "The Angry Birds Movie 3",
+            "showtimes": {
+                "0047-281904": {
+                    "format": "Kids",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281904"
+                },
+                "0047-281905": {
+                    "format": "Kids",
+                    "time": "1:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281905"
+                },
+                "0047-281906": {
+                    "format": "Kids",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281906"
+                },
+                "0047-281907": {
+                    "format": "Kids",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281907"
+                },
+                "0047-281908": {
+                    "format": "Kids",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281908"
+                },
+                "0047-281909": {
+                    "format": "Kids",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281909"
+                }
+            }
+        },
+        "hadoota-arabic": {
+            "title": "Hadoota",
+            "showtimes": {
+                "0047-282074": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282074"
+                },
+                "0047-282075": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282075"
+                },
+                "0047-282040": {
+                    "format": "Standard",
+                    "time": "2:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282040"
+                },
+                "0047-282076": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282076"
+                },
+                "0047-282041": {
+                    "format": "Standard",
+                    "time": "5:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282041"
+                },
+                "0047-282077": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282077"
+                },
+                "0047-282042": {
+                    "format": "Standard",
+                    "time": "8:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282042"
+                },
+                "0047-282078": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282078"
+                },
+                "0047-282043": {
+                    "format": "Standard",
+                    "time": "11:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282043"
+                }
+            }
+        },
+        "lela-bazit-khalis-arabic": {
+            "title": "Lela Bazit Khalis",
+            "showtimes": {
+                "0047-281977": {
+                    "format": "Standard",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281977"
+                },
+                "0047-281980": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281980"
+                }
+            }
+        },
+        "hexed": {
+            "title": "Hexed",
+            "showtimes": {
+                "0047-282199": {
+                    "format": "Standard",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282199"
+                },
+                "0047-281942": {
+                    "format": "Standard",
+                    "time": "2:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281942"
+                },
+                "0047-281944": {
+                    "format": "Standard",
+                    "time": "7:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281944"
+                }
+            }
+        },
+        "bts-world-tour-arirang-in-jakarta-live-viewing": {
+            "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
+            "showtimes": {
+                "0047-281676": {
+                    "format": "MAX",
+                    "time": "1:45pm",
+                    "url": null
+                },
+                "0047-278481": {
+                    "format": "Standard",
+                    "time": "1:45pm",
+                    "url": null
+                }
+            }
+        },
+        "wala-kan-ala-el-bal-arabic": {
+            "title": "Wala Kan Ala El-Bal",
+            "showtimes": {
+                "0047-281979": {
+                    "format": "Standard",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281979"
+                }
+            }
+        },
+        "matloub-3a2eleyain-arabic": {
+            "title": "Matloub 3a2eleyain",
+            "showtimes": {
+                "0047-281978": {
+                    "format": "Standard",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281978"
+                }
+            }
+        },
+        "the-angry-birds-movie-3-arabic": {
+            "title": "The Angry Birds Movie 3 (Arabic)",
+            "showtimes": {
+                "0047-281941": {
+                    "format": "Standard",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281941"
+                },
+                "0047-281943": {
+                    "format": "Standard",
+                    "time": "4:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281943"
+                }
+            }
+        }
     },
     "2026-12-30": {
-        "Dune: Part Three": 1,
-        "Jumanji: Open World": 1,
-        "The Angry Birds Movie 3": 2,
-        "Hadoota": 1,
-        "Lela Bazit Khalis": 1,
-        "Hexed": 1,
-        "Wala Kan Ala El-Bal": 1,
-        "Matloub 3a2eleyain": 1
+        "dune-part-three": {
+            "title": "Dune: Part Three",
+            "showtimes": {
+                "0047-281704": {
+                    "format": "IMAX",
+                    "time": "12:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281704"
+                },
+                "0047-281705": {
+                    "format": "IMAX",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281705"
+                },
+                "0047-281706": {
+                    "format": "IMAX",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281706"
+                },
+                "0047-281707": {
+                    "format": "IMAX",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281707"
+                },
+                "0047-282108": {
+                    "format": "GOLD",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282108"
+                },
+                "0047-282110": {
+                    "format": "GOLD",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282110"
+                }
+            }
+        },
+        "jumanji-open-world": {
+            "title": "Jumanji: Open World",
+            "showtimes": {
+                "0047-282109": {
+                    "format": "GOLD",
+                    "time": "2:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282109"
+                },
+                "0047-282111": {
+                    "format": "GOLD",
+                    "time": "10:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282111"
+                },
+                "0047-282174": {
+                    "format": "4DX",
+                    "time": "3:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282174"
+                },
+                "0047-281869": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281869"
+                },
+                "0047-281870": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281870"
+                },
+                "0047-281871": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281871"
+                },
+                "0047-281872": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281872"
+                },
+                "0047-281873": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281873"
+                }
+            }
+        },
+        "the-angry-birds-movie-3": {
+            "title": "The Angry Birds Movie 3",
+            "showtimes": {
+                "0047-281910": {
+                    "format": "Kids",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281910"
+                },
+                "0047-281911": {
+                    "format": "Kids",
+                    "time": "1:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281911"
+                },
+                "0047-281912": {
+                    "format": "Kids",
+                    "time": "4:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281912"
+                },
+                "0047-281913": {
+                    "format": "Kids",
+                    "time": "6:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281913"
+                },
+                "0047-281914": {
+                    "format": "Kids",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281914"
+                },
+                "0047-281915": {
+                    "format": "Kids",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281915"
+                }
+            }
+        },
+        "hadoota-arabic": {
+            "title": "Hadoota",
+            "showtimes": {
+                "0047-282079": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282079"
+                },
+                "0047-282080": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282080"
+                },
+                "0047-282045": {
+                    "format": "Standard",
+                    "time": "2:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282045"
+                },
+                "0047-282081": {
+                    "format": "Standard",
+                    "time": "5:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282081"
+                },
+                "0047-282046": {
+                    "format": "Standard",
+                    "time": "5:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282046"
+                },
+                "0047-282082": {
+                    "format": "Standard",
+                    "time": "8:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282082"
+                },
+                "0047-282047": {
+                    "format": "Standard",
+                    "time": "8:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282047"
+                },
+                "0047-282083": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282083"
+                },
+                "0047-282048": {
+                    "format": "Standard",
+                    "time": "11:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282048"
+                }
+            }
+        },
+        "lela-bazit-khalis-arabic": {
+            "title": "Lela Bazit Khalis",
+            "showtimes": {
+                "0047-281983": {
+                    "format": "Standard",
+                    "time": "6:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281983"
+                },
+                "0047-281985": {
+                    "format": "Standard",
+                    "time": "11:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281985"
+                }
+            }
+        },
+        "hexed": {
+            "title": "Hexed",
+            "showtimes": {
+                "0047-282196": {
+                    "format": "Standard",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282196"
+                },
+                "0047-281946": {
+                    "format": "Standard",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281946"
+                },
+                "0047-281948": {
+                    "format": "Standard",
+                    "time": "4:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281948"
+                }
+            }
+        },
+        "wala-kan-ala-el-bal-arabic": {
+            "title": "Wala Kan Ala El-Bal",
+            "showtimes": {
+                "0047-281982": {
+                    "format": "Standard",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281982"
+                }
+            }
+        },
+        "matloub-3a2eleyain-arabic": {
+            "title": "Matloub 3a2eleyain",
+            "showtimes": {
+                "0047-281984": {
+                    "format": "Standard",
+                    "time": "9:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281984"
+                }
+            }
+        },
+        "the-angry-birds-movie-3-arabic": {
+            "title": "The Angry Birds Movie 3 (Arabic)",
+            "showtimes": {
+                "0047-281947": {
+                    "format": "Standard",
+                    "time": "2:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281947"
+                },
+                "0047-281949": {
+                    "format": "Standard",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281949"
+                }
+            }
+        }
     }
 }

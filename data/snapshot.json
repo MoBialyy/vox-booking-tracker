@@ -1,23 +1,8 @@
 {
     "2026-12-23": {
-        "avengers-doomsday-infinity-vision": {
-            "title": "Avengers: Doomsday (Infinity Vision)",
-            "showtimes": {
-                "0047-276797": {
-                    "format": "Standard",
-                    "time": "10:30pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-276797"
-                }
-            }
-        },
         "avengers-doomsday": {
             "title": "Avengers: Doomsday",
             "showtimes": {
-                "0047-276975": {
-                    "format": "GOLD",
-                    "time": "10:30pm",
-                    "url": null
-                },
                 "0047-276980": {
                     "format": "GOLD",
                     "time": "11:00pm",
@@ -47,11 +32,6 @@
                     "format": "IMAX",
                     "time": "11:00pm",
                     "url": "https://egy.voxcinemas.com/booking/0047-276769"
-                },
-                "0047-281547": {
-                    "format": "4DX",
-                    "time": "10:30pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281547"
                 }
             }
         },
@@ -77,16 +57,6 @@
                     "format": "Standard",
                     "time": "11:00pm",
                     "url": "https://egy.voxcinemas.com/booking/0047-281574"
-                }
-            }
-        },
-        "hexed": {
-            "title": "Hexed",
-            "showtimes": {
-                "0047-281557": {
-                    "format": "Kids",
-                    "time": "10:30pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281557"
                 }
             }
         },

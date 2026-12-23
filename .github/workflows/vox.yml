@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: write
+  # Lets the bot read its own run's trigger time.
+  actions: read
 
 # Never run two at once: overlapping runs would send duplicate alerts
 # and race each other when pushing the snapshot.
@@ -43,6 +45,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
           SUBSCRIBERS_KEY: ${{ secrets.SUBSCRIBERS_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python app.py
 

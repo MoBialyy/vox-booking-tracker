@@ -37,10 +37,32 @@ def _blocked(*args, **kwargs):
     raise NetworkBlocked("A test tried to use the real network")
 
 
+def _real_data_state():
+
+    folder = ROOT / "data"
+
+    return {p.name: p.read_bytes() for p in sorted(folder.glob("*"))} if folder.exists() else {}
+
+
+@pytest.fixture(autouse=True)
+def real_data_untouched():
+    """Fails any test that changes the real data/ folder."""
+
+    before = _real_data_state()
+
+    yield
+
+    assert _real_data_state() == before, "A test changed the real data/ folder"
+
+
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
 
     monkeypatch.chdir(tmp_path)
+
+    # On GitHub these are set for the test job too; tests must not see them.
+    for name in ("GITHUB_RUN_ID", "GITHUB_REPOSITORY", "GITHUB_TOKEN"):
+        monkeypatch.delenv(name, raising=False)
 
     (tmp_path / "data").mkdir()
 

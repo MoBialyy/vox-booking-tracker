@@ -371,3 +371,78 @@ def test_tomorrow_uses_formats(replies, monkeypatch):
 
     send("/tomorrow all")
     assert "Standard:" in replies[-1]
+
+
+# ---------- trigger time (which minute a run belongs to) ----------
+
+
+def test_trigger_time_comes_from_github(monkeypatch):
+
+    from conftest import FakeResponse
+
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_TOKEN", "t")
+
+    asked = []
+
+    def fake_get(url, headers=None, timeout=None):
+        asked.append(url)
+        return FakeResponse(200, payload={"created_at": "2026-12-23T21:34:01Z"})
+
+    monkeypatch.setattr(app.requests, "get", fake_get)
+
+    started = app.trigger_time()
+
+    assert asked == ["https://api.github.com/repos/owner/repo/actions/runs/42"]
+    assert (started.hour, started.minute, started.second) == (23, 34, 1)   # Cairo
+
+
+def test_trigger_time_unknown_means_full_scan(day, telegram_outbox, monkeypatch):
+
+    # Not on GitHub: conftest removed the GITHUB_* variables.
+    assert app.trigger_time() is None
+
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_TOKEN", "t")
+
+    def broken(*a, **k):
+        raise ConnectionError("api down")
+
+    monkeypatch.setattr(app.requests, "get", broken)
+
+    assert app.trigger_time() is None
+
+    Path("data/snapshot.json").write_text(json.dumps({TODAY: day}), encoding="utf-8")
+
+    monkeypatch.setattr(app, "check_updates", lambda: None)
+    monkeypatch.setattr(app, "load_coming_soon", lambda: {})
+    monkeypatch.setattr(app, "bookable_dates", lambda: pytest.fail("quick check without a trigger time"))
+
+    scanned = []
+
+    monkeypatch.setattr(app, "build_snapshot", lambda: scanned.append(1) or ({TODAY: copy.deepcopy(day)}, []))
+
+    app.main()
+
+    assert scanned == [1]
+
+
+def test_even_trigger_minute_is_a_full_scan_even_if_script_starts_late(day, at_minute, monkeypatch):
+    """The bug this guards against: triggered at :34:01, script starts at :35:xx."""
+
+    Path("data/snapshot.json").write_text(json.dumps({TODAY: day}), encoding="utf-8")
+
+    at_minute(34)
+
+    monkeypatch.setattr(app, "load_coming_soon", lambda: {})
+    monkeypatch.setattr(app, "bookable_dates", lambda: pytest.fail("quick check on an even trigger minute"))
+
+    scanned = []
+
+    monkeypatch.setattr(app, "build_snapshot", lambda: scanned.append(1) or ({TODAY: copy.deepcopy(day)}, []))
+
+    app.main()
+
+    assert scanned == [1]

@@ -1,5 +1,8 @@
+import os
 import traceback
-from datetime import datetime, timedelta
+from datetime import datetime
+
+import requests
 
 from config import redact
 from services import health
@@ -14,17 +17,46 @@ from services.telegram_updates import check_updates, reply
 from services.watch_cleanup import cleanup as cleanup_watchlists
 
 
-# Runs are triggered on whole minutes and start a few seconds later.
-START_DELAY = timedelta(seconds=20)
-
 # How often (in minutes) to check the coming-soon page.
 COMING_SOON_EVERY = 10
 
 
 def trigger_time():
-    """Cairo time of the trigger that started this run."""
+    """
+    Cairo time of the trigger that started this run, from GitHub's record
+    of the run (the script itself starts 30-60 seconds later, so the
+    clock can't be used). None when it can't be found, e.g. a local run:
+    the caller then does a full scan, the safe choice.
+    """
 
-    return datetime.now(CAIRO) - START_DELAY
+    run_id = os.getenv("GITHUB_RUN_ID")
+    repo = os.getenv("GITHUB_REPOSITORY")
+    token = os.getenv("GITHUB_TOKEN")
+
+    if not (run_id and repo and token):
+        return None
+
+    try:
+
+        response = requests.get(
+            f"https://api.github.com/repos/{repo}/actions/runs/{run_id}",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+            },
+            timeout=10,
+        )
+
+        response.raise_for_status()
+
+        created = response.json()["created_at"].replace("Z", "+00:00")
+
+        return datetime.fromisoformat(created).astimezone(CAIRO)
+
+    except Exception as e:
+
+        print(f"Could not read the trigger time ({type(e).__name__}); doing a full scan")
+        return None
 
 
 def has_new_date(old_snapshot, problems):
@@ -63,11 +95,14 @@ def run(problems):
 
     started = trigger_time()
 
+    if started:
+        print(f"Triggered at {started.strftime('%H:%M:%S')} Cairo")
+
     old_snapshot = load_snapshot()
 
     # Full scans on even minutes; on odd minutes (when the external cron
     # runs every minute) only check whether a new booking date opened.
-    if started.minute % 2 == 1 and not has_new_date(old_snapshot, problems):
+    if started and started.minute % 2 == 1 and not has_new_date(old_snapshot, problems):
         return
 
     new_snapshot, failed_dates = build_snapshot()
@@ -104,7 +139,9 @@ def run(problems):
         old_snapshot, new_snapshot, today, now_minutes=now.hour * 60 + now.minute
     )
 
-    if started.minute % COMING_SOON_EVERY == 0 or load_coming_soon() is None:
+    minute = (started or now).minute
+
+    if minute % COMING_SOON_EVERY == 0 or load_coming_soon() is None:
 
         showing = {slug for movies in new_snapshot.values() for slug in movies}
 

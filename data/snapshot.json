@@ -1,22 +1,4 @@
 {
-    "2026-12-23": {
-        "hadoota-arabic": {
-            "title": "Hadoota",
-            "info": {
-                "rating": "G",
-                "language": "Arabic",
-                "duration": "120 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
-            },
-            "showtimes": {
-                "0047-281561": {
-                    "format": "Standard",
-                    "time": "11:45pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281561"
-                }
-            }
-        }
-    },
     "2026-12-24": {
         "avengers-doomsday-infinity-vision": {
             "title": "Avengers: Doomsday (Infinity Vision)",

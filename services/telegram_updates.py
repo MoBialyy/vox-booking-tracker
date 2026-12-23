@@ -1,10 +1,13 @@
 import html
 import json
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import requests
 
 from config import TELEGRAM_API, CINEMA
+from services.messages import render_day
+from services.snapshot import CAIRO
 from services.storage import load_snapshot
 from services.telegram_users import add_user, remove_user, get_user, set_watch, load_users
 from services.watchlist import matches, normalize
@@ -19,6 +22,7 @@ COMMANDS = (
     "👀 /watch &lt;movie&gt; - Only alert me about this movie\n"
     "🚫 /unwatch &lt;movie&gt; - Remove it (/unwatch all = every movie again)\n"
     "📋 /list - Show my watchlist\n"
+    "📅 /today, /tomorrow - Showtimes (add \"all\" to skip your watchlist)\n"
     "📊 /status - Show your subscription status\n"
     "❓ /help - Show this message"
 )
@@ -39,15 +43,20 @@ def save_offset(offset):
         json.dump({"offset": offset}, f, indent=4)
 
 
-def reply(chat_id, text):
+def reply(chat_id, text, buttons=None):
+
+    payload = {
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML",
+    }
+
+    if buttons:
+        payload["reply_markup"] = {"inline_keyboard": buttons}
 
     requests.post(
         f"{TELEGRAM_API}/sendMessage",
-        json={
-            "chat_id": chat_id,
-            "text": text,
-            "parse_mode": "HTML",
-        },
+        json=payload,
         timeout=30,
     )
 
@@ -213,6 +222,65 @@ def handle_list(chat_id, chat, arg):
     reply(chat_id, "📋 " + watchlist_text(user.get("watch", [])))
 
 
+def show_day(chat_id, arg, days_ahead, label):
+
+    now = datetime.now(CAIRO)
+
+    date = (now.date() + timedelta(days=days_ahead)).strftime("%Y-%m-%d")
+
+    movies = load_snapshot().get(date, {})
+
+    user = get_user(chat_id)
+
+    terms = user.get("watch", []) if user else []
+
+    use_watch = bool(terms) and normalize(arg) != "all"
+
+    after = now.hour * 60 + now.minute if days_ahead == 0 else None
+
+    if after is not None and now.hour < 6:
+        after += 24 * 60
+
+    text, buttons = render_day(
+        movies,
+        date,
+        label,
+        matches_watch=(lambda title: matches(title, terms)) if use_watch else None,
+        after_minutes=after,
+    )
+
+    if text is None:
+
+        if not movies:
+            text = f"No showtimes listed for {label.lower()} yet."
+        elif use_watch:
+            when = "for the rest of today" if after is not None else label.lower()
+            text = (
+                f"None of your watchlist movies are showing {when}.\n"
+                f"Send /{label.lower()} all to see everything."
+            )
+        else:
+            text = "No more showtimes today." if after is not None else f"No showtimes {label.lower()}."
+
+        reply(chat_id, text, buttons if movies else None)
+        return
+
+    if use_watch:
+        text += f"\n\n<i>Your watchlist only. /{label.lower()} all shows everything.</i>"
+
+    reply(chat_id, text, buttons)
+
+
+def handle_today(chat_id, chat, arg):
+
+    show_day(chat_id, arg, 0, "Today")
+
+
+def handle_tomorrow(chat_id, chat, arg):
+
+    show_day(chat_id, arg, 1, "Tomorrow")
+
+
 HANDLERS = {
     "/start": handle_start,
     "/stop": handle_stop,
@@ -222,6 +290,8 @@ HANDLERS = {
     "/unwatch": handle_unwatch,
     "/list": handle_list,
     "/watchlist": handle_list,
+    "/today": handle_today,
+    "/tomorrow": handle_tomorrow,
 }
 
 

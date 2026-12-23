@@ -189,3 +189,76 @@ def _discord_event(event):
 def render_discord(events):
 
     return [_discord_event(event) for event in events]
+
+
+# ---------- /today and /tomorrow ----------
+
+
+def minutes_after_midnight(time_text):
+    """"9:30pm" -> 1290. Times before 6am count as after midnight
+    (late shows), so they sort last and are not treated as past."""
+
+    clock, period = time_text[:-2], time_text[-2:].lower()
+
+    hours, _, minutes = clock.partition(":")
+
+    hours = int(hours) % 12 + (12 if period == "pm" else 0)
+
+    total = hours * 60 + int(minutes or 0)
+
+    if total < 6 * 60:
+        total += 24 * 60
+
+    return total
+
+
+def render_day(movies, date, label, matches_watch=None, after_minutes=None):
+    """
+    movies: one day of the snapshot ({slug: {"title", "showtimes"}}).
+    matches_watch: optional function(title) -> bool to apply a watchlist.
+    after_minutes: hide showtimes at or before this time (for today).
+    Returns (html_text, buttons).
+    """
+
+    esc = html.escape
+
+    heading = f"🎬 <b>{label}, {pretty_date(date)}</b>"
+
+    button = [[{"text": "Open in VOX app", "url": date_url(date)}]]
+
+    blocks = []
+
+    for movie in movies.values():
+
+        if matches_watch and not matches_watch(movie["title"]):
+            continue
+
+        showtimes = [
+            {"id": showtime_id, **showtime}
+            for showtime_id, showtime in movie["showtimes"].items()
+            if after_minutes is None
+            or minutes_after_midnight(showtime["time"]) > after_minutes
+        ]
+
+        if not showtimes:
+            continue
+
+        lines = [f"<b>{esc(movie['title'])}</b>"]
+
+        for screen_format, group in _by_format(showtimes):
+
+            group = sorted(group, key=lambda s: minutes_after_midnight(s["time"]))
+
+            times = ", ".join(
+                esc(s["time"]) if s["url"] else f"{esc(s['time'])} (unavailable)"
+                for s in group
+            )
+
+            lines.append(f"{esc(screen_format)}: {times}")
+
+        blocks.append("\n".join(lines))
+
+    if not blocks:
+        return None, button
+
+    return _clip(heading + "\n\n" + "\n\n".join(blocks)), button

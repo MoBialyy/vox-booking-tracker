@@ -18,6 +18,7 @@ It runs on GitHub Actions, so no server or computer needs to stay on.
   phones that have it, otherwise the website)
 - Discord alerts link each time straight to its booking page
 - Personal watchlists: subscribers can follow only the movies they care about
+- `/today` and `/tomorrow` list the day's showtimes on demand
 - Health alert to the owner if scans keep failing, and a message when they
   recover
 - Subscriber list is stored encrypted, so the public repo shows no names or
@@ -63,6 +64,9 @@ These also appear in Telegram's command menu when you type `/`.
 | `/unwatch <movie>` | Remove a movie from the watchlist |
 | `/unwatch all` | Clear the watchlist and get every alert again |
 | `/list` | Show my watchlist |
+| `/today` | Today's remaining showtimes (watchlist only, if you have one) |
+| `/tomorrow` | Tomorrow's showtimes (watchlist only, if you have one) |
+| `/today all`, `/tomorrow all` | All movies, ignoring the watchlist |
 | `/status` | Show subscription status and watchlist |
 | `/stop` | Unsubscribe |
 | `/help` | Show all commands |
@@ -208,7 +212,6 @@ GitHub Actions, cron-job.org, Telegram Bot API, Discord webhooks.
 
 - Movie poster and details in alerts
 - Alerts when a movie gets a new screen format (e.g. IMAX)
-- `/today` and `/tomorrow` listings
 - Screen format filter per subscriber
 - Daily digest mode
 - Multiple cinemas

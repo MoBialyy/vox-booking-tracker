@@ -41,10 +41,13 @@ jobs:
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
         run: |
           python app.py
 
       - name: Commit updated snapshot
+        # Also after a crash, so the health failure count is saved.
+        if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"

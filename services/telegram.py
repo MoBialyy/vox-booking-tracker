@@ -1,45 +1,42 @@
-import html
+import time
 
 import requests
 
-from config import TELEGRAM_API
+from config import TELEGRAM_API, TELEGRAM_ADMIN_CHAT_ID
+from services.messages import render_telegram
 from services.telegram_users import load_users, remove_user
 
-# Telegram rejects messages over 4096 characters.
-MAX_LENGTH = 4000
 
-HEADER = "🎬 <b>VOX Booking Update</b>\n\n"
+def _send(chat_id, text, buttons=None):
+    """Sends one message. Returns the response, or None on a network error."""
 
+    payload = {
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
 
-def build_messages(changes):
+    if buttons:
+        payload["reply_markup"] = {"inline_keyboard": buttons}
 
-    messages = []
+    try:
 
-    current = HEADER
+        return requests.post(
+            f"{TELEGRAM_API}/sendMessage",
+            json=payload,
+            timeout=30,
+        )
 
-    for change in changes:
+    except requests.RequestException as e:
 
-        # HTML mode: escape movie titles so characters like < or & can't
-        # break the message (Markdown failed on _ and * in titles).
-        line = html.escape(change) + "\n"
-
-        if len(current) + len(line) > MAX_LENGTH and current != HEADER:
-
-            messages.append(current)
-
-            current = HEADER
-
-        current += line
-
-    if current != HEADER:
-        messages.append(current)
-
-    return messages
+        print(f"Telegram send failed for {chat_id}: {e}")
+        return None
 
 
-def send_notification(changes):
+def send_notification(events):
 
-    if not changes:
+    if not events:
         return
 
     users = load_users()
@@ -47,29 +44,17 @@ def send_notification(changes):
     if not users:
         return
 
-    messages = build_messages(changes)
+    messages = render_telegram(events)
 
     for user in users:
 
         chat_id = user["chat_id"]
 
-        for message in messages:
+        for text, buttons in messages:
 
-            try:
+            response = _send(chat_id, text, buttons)
 
-                response = requests.post(
-                    f"{TELEGRAM_API}/sendMessage",
-                    json={
-                        "chat_id": chat_id,
-                        "text": message,
-                        "parse_mode": "HTML",
-                    },
-                    timeout=30,
-                )
-
-            except requests.RequestException as e:
-
-                print(f"Telegram send failed for {chat_id}: {e}")
+            if response is None:
                 break
 
             if response.status_code == 403:
@@ -86,3 +71,18 @@ def send_notification(changes):
                     f"{response.status_code} {response.text}"
                 )
                 break
+
+            # Stay well under Telegram's rate limits.
+            time.sleep(0.05)
+
+
+def send_admin(text):
+    """Sends a plain-HTML message to the bot owner only, if configured."""
+
+    if not TELEGRAM_ADMIN_CHAT_ID:
+        return
+
+    response = _send(TELEGRAM_ADMIN_CHAT_ID, text)
+
+    if response is not None and not response.ok:
+        print(f"Admin alert failed: {response.status_code} {response.text}")

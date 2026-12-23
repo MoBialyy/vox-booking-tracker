@@ -26,4 +26,7 @@ DISCORD_WEBHOOK = os.getenv("DISCORD_WEBHOOK")
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 
+# Your own Telegram chat ID: health alerts go here (optional).
+TELEGRAM_ADMIN_CHAT_ID = os.getenv("TELEGRAM_ADMIN_CHAT_ID")
+
 TELEGRAM_API = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"

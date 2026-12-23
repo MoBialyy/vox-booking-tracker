@@ -1,10 +1,9 @@
-from collections import Counter
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from config import SHOWTIMES_URL
 from services.fetcher import fetch_html
-from services.parser import get_movies
+from services.parser import parse_movies
 
 LOOKAHEAD_DAYS = 14
 
@@ -20,6 +19,8 @@ def today_cairo():
 def build_snapshot():
     """
     Returns (snapshot, failed_dates).
+
+    snapshot is {"YYYY-MM-DD": {slug: {"title", "showtimes": {...}}}}.
 
     failed_dates lists dates whose page could not be downloaded, so the
     caller can keep the previous data for them instead of reporting
@@ -52,7 +53,7 @@ def build_snapshot():
             failed_dates.append(display_date)
             continue
 
-        movies = get_movies(html)
+        movies = parse_movies(html)
 
         if not movies:
 
@@ -67,7 +68,7 @@ def build_snapshot():
 
         consecutive_empty = 0
 
-        snapshot[display_date] = dict(Counter(movies))
+        snapshot[display_date] = movies
 
         print(f"Found {len(movies)} movies")
 

@@ -1,18 +1,28 @@
 name: VOX Booking Tracker
 
 on:
-  schedule:
-     - cron: "*/10 * * * *"
-
+  # Main trigger: an external cron (cron-job.org) calls this every 2 minutes.
   workflow_dispatch:
+
+  # Backup in case the external cron stops.
+  schedule:
+    - cron: "0 * * * *"
 
 permissions:
   contents: write
+
+# Never run two at once: overlapping runs would send duplicate alerts
+# and race each other when pushing the snapshot.
+concurrency:
+  group: vox-tracker
+  cancel-in-progress: false
 
 jobs:
   run:
 
     runs-on: ubuntu-latest
+
+    timeout-minutes: 5
 
     steps:
 
@@ -21,6 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
       - name: Install Python packages
         run: |
@@ -40,6 +51,12 @@ jobs:
 
           git add data/
 
-          git diff --cached --quiet || git commit -m "Update snapshot"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
 
+          git commit -m "Update snapshot"
+
+          # Pick up any commit pushed while this run was working.
+          git pull --rebase
           git push

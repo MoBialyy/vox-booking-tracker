@@ -5,8 +5,10 @@ from pathlib import Path
 
 import requests
 
-from config import TELEGRAM_API, CINEMA
-from services.messages import render_day
+from config import TELEGRAM_API, CINEMA, TELEGRAM_ADMIN_CHAT_ID
+from services import health
+from services.messages import pretty_date, render_day
+from services.stats import load_stats
 from services.snapshot import CAIRO
 from services.storage import load_snapshot
 from services.telegram_users import add_user, remove_user, get_user, set_watch, load_users
@@ -281,6 +283,85 @@ def handle_tomorrow(chat_id, chat, arg):
     show_day(chat_id, arg, 1, "Tomorrow")
 
 
+def is_admin(chat_id):
+
+    return bool(TELEGRAM_ADMIN_CHAT_ID) and str(chat_id) == str(TELEGRAM_ADMIN_CHAT_ID).strip()
+
+
+def clock(moment):
+    """datetime -> "Wed 23 Dec, 10:07 PM" in Cairo time."""
+
+    moment = moment.astimezone(CAIRO)
+
+    return moment.strftime("%a %d %b, ") + moment.strftime("%I:%M %p").lstrip("0")
+
+
+def handle_stats(chat_id, chat, arg):
+
+    # Owner only; anyone else gets no reply, as if the command didn't exist.
+    if not is_admin(chat_id):
+        return
+
+    esc = html.escape
+
+    users = load_users()
+
+    watchers = [u for u in users if u.get("watch")]
+
+    counts = {}
+
+    for user in watchers:
+        for term in user["watch"]:
+            key = normalize(term)
+            counts[key] = counts.get(key, 0) + 1
+
+    watched = ", ".join(
+        f"{esc(term)} ({n})" for term, n in sorted(counts.items(), key=lambda x: -x[1])[:10]
+    ) or "nothing"
+
+    snapshot = load_snapshot()
+
+    dates = sorted(snapshot)
+
+    movies = {slug for day in snapshot.values() for slug in day}
+
+    showtimes = sum(len(m["showtimes"]) for day in snapshot.values() for m in day.values())
+
+    if dates:
+        scanning = f"{len(dates)} dates, {pretty_date(dates[0])} to {pretty_date(dates[-1])}"
+    else:
+        scanning = "no dates"
+
+    stats = load_stats()
+
+    if stats.get("last_change"):
+        last_change = (
+            clock(datetime.fromisoformat(stats["last_change"]))
+            + f" ({esc(stats.get('last_change_summary', ''))})"
+        )
+    else:
+        last_change = "none recorded yet"
+
+    state = health.load_health()
+
+    if state["failures"]:
+        status = f"⚠️ {state['failures']} failed run(s) in a row: {esc(state['last_error'])}"
+    else:
+        status = "✅ OK"
+
+    reply(
+        chat_id,
+        "📊 <b>Bot stats</b>\n\n"
+        f"Subscribers: {len(users)} ({len(watchers)} with a watchlist)\n"
+        f"Watched: {watched}\n\n"
+        f"Scanning: {scanning}\n"
+        f"Tracking: {len(movies)} movies, {showtimes} showtimes\n"
+        f"Last change: {last_change}\n\n"
+        f"Health: {status}\n"
+        f"This run: {clock(datetime.now(CAIRO))}",
+    )
+
+
 HANDLERS = {
     "/start": handle_start,
     "/stop": handle_stop,
@@ -292,6 +373,7 @@ HANDLERS = {
     "/watchlist": handle_list,
     "/today": handle_today,
     "/tomorrow": handle_tomorrow,
+    "/stats": handle_stats,
 }
 
 

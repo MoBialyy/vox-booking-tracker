@@ -1,10 +1,11 @@
 """
 Turns comparer events into messages.
 
-render_telegram -> list of (html_text, buttons) where buttons is a list
+render_telegram -> list of (html_text, buttons, image) where buttons is a list
                    of rows of {"text", "url"} for an inline keyboard.
                    Buttons use links VOX's app claims (/movies/*, /showtimes),
-                   so they open the app when it's installed.
+                   so they open the app when it's installed. image is a
+                   poster URL to show above the text, or None.
 render_discord  -> list of markdown strings.
 """
 
@@ -44,6 +45,16 @@ def _by_format(showtimes):
     return list(groups.items())
 
 
+def details(info):
+    """{"rating": "12+", "language": "English", ...} -> "12+ · English · 150 min" """
+
+    info = info or {}
+
+    parts = [info.get(key) for key in ("rating", "language", "duration")]
+
+    return " · ".join(p for p in parts if p)
+
+
 def _clip(text):
 
     if len(text) <= MAX_TEXT:
@@ -60,6 +71,9 @@ def _telegram_movie(event):
     esc = html.escape
 
     lines = [f"🎬 <b>{esc(event['title'])}</b> — new showtimes"]
+
+    if details(event.get("info")):
+        lines.append(f"<i>{esc(details(event.get('info')))}</i>")
 
     for day in event["dates"]:
 
@@ -83,7 +97,9 @@ def _telegram_movie(event):
     # installed this opens the movie in the app (booking links don't).
     button = {"text": "Open in VOX app", "url": movie_url(event["slug"])}
 
-    return _clip("\n".join(lines)), [[button]]
+    poster = (event.get("info") or {}).get("poster")
+
+    return _clip("\n".join(lines)), [[button]], poster
 
 
 def _telegram_new_date(event):
@@ -105,7 +121,7 @@ def _telegram_new_date(event):
         "url": date_url(event["date"]),
     }
 
-    return _clip(text), [[button]]
+    return _clip(text), [[button]], None
 
 
 def _telegram_removed(event):
@@ -118,7 +134,7 @@ def _telegram_removed(event):
     for title, date in event["items"]:
         lines.append(f"{html.escape(title)} from {pretty_date(date)}")
 
-    return _clip("\n".join(lines)), []
+    return _clip("\n".join(lines)), [], None
 
 
 def render_telegram(events):
@@ -166,6 +182,9 @@ def _discord_event(event):
         return "🔴 **Removed:** " + "; ".join(parts)
 
     lines = [f"🎬 **{_md(event['title'])}** — new showtimes"]
+
+    if details(event.get("info")):
+        lines.append(f"*{_md(details(event.get('info')))}*")
 
     for day in event["dates"]:
 

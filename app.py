@@ -5,6 +5,7 @@ from services import health
 from services.comparer import compare_snapshots, is_legacy
 from services.discord import send_notification
 from services.snapshot import build_snapshot, today_cairo
+from services.stats import record_change
 from services.storage import load_snapshot, save_snapshot
 from services.telegram import send_notification as send_telegram
 from services.telegram_updates import check_updates
@@ -53,6 +54,8 @@ def run(problems):
     if events:
 
         print(f"{len(events)} change(s) detected:")
+
+        record_change(events)
 
         for event in events:
             print(f"  {event['kind']}: {event.get('title') or event.get('date') or ''}")

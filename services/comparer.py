@@ -3,7 +3,7 @@ Compares two snapshots and returns a list of events for the notifiers.
 
 Event kinds:
   new_date  {"date", "titles"}                 a booking date opened
-  movie     {"slug", "title", "dates": [...]}  new showtimes for one movie,
+  movie     {"slug", "title", "info", "dates": [...]}  new showtimes for one movie,
             each date: {"date", "new_on_date", "showtimes": [...]}
   removed   {"items": [(title, date)], "dates": [date]}
 
@@ -79,6 +79,7 @@ def compare_snapshots(old, new, today):
                     "kind": "movie",
                     "slug": slug,
                     "title": movie["title"],
+                    "info": movie.get("info", {}),
                     "dates": [],
                 },
             )

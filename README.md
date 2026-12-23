@@ -14,6 +14,8 @@ It runs on GitHub Actions, so no server or computer needs to stay on.
   (Standard, IMAX, MAX, 4DX, GOLD, Kids) and time
 - Alerts when a booking date opens, a movie is added to a date, or new
   showtimes appear; reports movies removed from future dates
+- Alerts show the movie's banner image and its age rating, language and
+  running time
 - Telegram alerts include an **Open in VOX app** button (opens the VOX app on
   phones that have it, otherwise the website)
 - Discord alerts link each time straight to its booking page
@@ -23,6 +25,9 @@ It runs on GitHub Actions, so no server or computer needs to stay on.
   recover
 - Subscriber list is stored encrypted, so the public repo shows no names or
   chat IDs
+- `/stats` for the owner: subscribers, watchlists, what is being tracked,
+  last change and health
+- Automated tests run on GitHub on every code change
 
 ---
 
@@ -71,6 +76,10 @@ These also appear in Telegram's command menu when you type `/`.
 | `/stop` | Unsubscribe |
 | `/help` | Show all commands |
 
+The owner (the chat in `TELEGRAM_ADMIN_CHAT_ID`) can also send `/stats`:
+subscriber and watchlist counts, dates and showtimes being tracked, when the
+showtimes last changed, and health. Anyone else gets no reply to it.
+
 Watchlist matching ignores case and punctuation, and every word must appear
 in the title: `dune` matches "Dune: Part Three", and `avengers` matches every
 Avengers version. Subscribers without a watchlist get every alert.
@@ -82,7 +91,9 @@ Replies arrive on the next run, within about 2 minutes.
 ## Example alert
 
 ```
+[banner image]
 Dune: Part Three — new showtimes
+12+ · English · 150 min
 
 Fri 25 Dec
 IMAX: 9:30pm, 11:59pm
@@ -172,6 +183,23 @@ commands, just like a scheduled run.
 
 ---
 
+## Tests
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q tests
+```
+
+The tests use a saved copy of a VOX showtimes page
+(`tests/fixtures/showtimes.html`), fake secrets and a temporary folder, and
+block all network access, so they never send anything or touch `data/`.
+GitHub runs them on every push that changes code (`.github/workflows/tests.yml`).
+
+If VOX redesigns its website, the parser tests are the first to fail: save a
+fresh showtimes page over the fixture and update `services/parser.py`.
+
+---
+
 ## Project structure
 
 ```
@@ -182,7 +210,8 @@ commands, just like a scheduled run.
 │   ├── snapshot.json           Last seen showtimes
 │   ├── telegram_offset.json    Last Telegram update handled
 │   ├── telegram_users.enc      Subscribers and watchlists (encrypted)
-│   └── health.json             Failure count (created when needed)
+│   ├── health.json             Failure count (created when needed)
+│   └── stats.json              Last change, for /stats (created when needed)
 ├── services/
 │   ├── fetcher.py              Downloads pages
 │   ├── parser.py               Reads movies and showtimes from a page
@@ -195,8 +224,12 @@ commands, just like a scheduled run.
 │   ├── telegram_users.py       Encrypted subscriber storage
 │   ├── watchlist.py            Watchlist matching
 │   ├── health.py               Health alerts
+│   ├── stats.py                Last-change record for /stats
 │   └── storage.py              Snapshot file
-└── .github/workflows/vox.yml   GitHub Actions workflow
+├── tests/                      Automated tests and the saved VOX page
+└── .github/workflows/
+    ├── vox.yml                 The bot itself
+    └── tests.yml               Runs the tests
 ```
 
 ---
@@ -210,7 +243,6 @@ GitHub Actions, cron-job.org, Telegram Bot API, Discord webhooks.
 
 ## Ideas for later
 
-- Movie poster and details in alerts
 - Alerts when a movie gets a new screen format (e.g. IMAX)
 - Screen format filter per subscriber
 - Daily digest mode

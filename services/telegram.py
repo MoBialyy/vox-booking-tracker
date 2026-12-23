@@ -8,14 +8,23 @@ from services.telegram_users import load_users, remove_user
 from services.watchlist import filter_events
 
 
-def _send(chat_id, text, buttons=None):
-    """Sends one message. Returns the response, or None on a network error."""
+def _send(chat_id, text, buttons=None, image=None):
+    """
+    Sends one message. Returns the response, or None on a network error.
+    image: optional picture URL shown large above the text (as a link
+    preview, so the 4096-character text limit still applies).
+    """
+
+    if image:
+        preview = {"url": image, "prefer_large_media": True, "show_above_text": True}
+    else:
+        preview = {"is_disabled": True}
 
     payload = {
         "chat_id": chat_id,
         "text": text,
         "parse_mode": "HTML",
-        "disable_web_page_preview": True,
+        "link_preview_options": preview,
     }
 
     if buttons:
@@ -52,9 +61,9 @@ def send_notification(events):
         # Users with a watchlist only get alerts for those movies.
         messages = render_telegram(filter_events(events, user.get("watch", [])))
 
-        for text, buttons in messages:
+        for text, buttons, image in messages:
 
-            response = _send(chat_id, text, buttons)
+            response = _send(chat_id, text, buttons, image)
 
             if response is None:
                 break

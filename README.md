@@ -1,124 +1,220 @@
-# 🎬 VOX Booking Tracker
+# VOX Booking Tracker
 
-A Python bot that monitors the VOX Cinemas Egypt website for showtime changes and notifies subscribers through Discord and Telegram.
+A Python bot that watches the VOX Cinemas Egypt website for new showtimes at
+City Centre Almaza and alerts subscribers on Telegram and Discord, usually
+within two minutes of VOX posting them.
 
-The project runs automatically on GitHub Actions, so it works 24/7 without requiring your computer to stay online.
+It runs on GitHub Actions, so no server or computer needs to stay on.
 
 ---
 
 ## Features
 
-- 🎬 Tracks movie showtimes for a selected VOX cinema
-- 🔍 Detects newly added and removed movies
-- 📩 Sends instant notifications to Discord
-- 🤖 Supports Telegram subscriptions
-- 👥 Multiple Telegram users can subscribe independently
-- ☁️ Runs automatically on GitHub Actions
-- 💾 Stores snapshots to avoid duplicate notifications
+- Tracks every individual showtime for the next 14 days: movie, screen format
+  (Standard, IMAX, MAX, 4DX, GOLD, Kids) and time
+- Alerts when a booking date opens, a movie is added to a date, or new
+  showtimes appear; reports movies removed from future dates
+- Telegram alerts include an **Open in VOX app** button (opens the VOX app on
+  phones that have it, otherwise the website)
+- Discord alerts link each time straight to its booking page
+- Personal watchlists: subscribers can follow only the movies they care about
+- Health alert to the owner if scans keep failing, and a message when they
+  recover
+- Subscriber list is stored encrypted, so the public repo shows no names or
+  chat IDs
 
 ---
 
-## How It Works
+## How it works
 
-Every scheduled run:
+An external scheduler ([cron-job.org](https://cron-job.org)) starts the
+GitHub Actions workflow every 2 minutes through GitHub's API. An hourly
+GitHub schedule runs as a backup. GitHub's own scheduler alone is not
+reliable at short intervals and can run hours apart.
 
-1. Reads any new Telegram commands (`/start`, `/stop`, etc.)
-2. Downloads the latest VOX showtimes
-3. Extracts the available movies
-4. Compares them with the previous snapshot
-5. Sends notifications if changes are detected
-6. Saves the updated snapshot
+Each run:
+
+1. Reads new Telegram commands (`/start`, `/watch`, and so on) and replies
+2. Downloads the showtimes page for each of the next 14 days (stops after
+   3 empty days in a row)
+3. Compares every showtime with the previous snapshot
+4. Sends alerts for what changed, filtered by each subscriber's watchlist
+5. Saves the snapshot and commits the `data/` folder if anything changed
+
+Safeguards:
+
+- A page that fails to download keeps its previous data, so a network blip
+  is not reported as every movie being removed
+- If VOX cannot be reached at all, the run changes nothing
+- Past dates and today's removals are ignored, so showtimes passing during
+  the day don't trigger alerts
+- Runs never overlap; a run waits until the previous one has finished
 
 ---
 
-## Telegram Commands
+## Telegram commands
+
+These also appear in Telegram's command menu when you type `/`.
 
 | Command | Description |
 |---------|-------------|
-| `/start` | Subscribe to notifications |
+| `/start` | Subscribe to alerts |
+| `/watch <movie>` | Only alert me about this movie, e.g. `/watch dune` |
+| `/unwatch <movie>` | Remove a movie from the watchlist |
+| `/unwatch all` | Clear the watchlist and get every alert again |
+| `/list` | Show my watchlist |
+| `/status` | Show subscription status and watchlist |
 | `/stop` | Unsubscribe |
-| `/status` | Show subscription status |
-| `/help` | Show available commands |
+| `/help` | Show all commands |
+
+Watchlist matching ignores case and punctuation, and every word must appear
+in the title: `dune` matches "Dune: Part Three", and `avengers` matches every
+Avengers version. Subscribers without a watchlist get every alert.
+
+Replies arrive on the next run, within about 2 minutes.
 
 ---
 
-## Tech Stack
+## Example alert
 
-- Python 3.11
-- Playwright
-- BeautifulSoup
-- Requests
-- GitHub Actions
-- Discord Webhooks
-- Telegram Bot API
+```
+Dune: Part Three — new showtimes
+
+Fri 25 Dec
+IMAX: 9:30pm, 11:59pm
+Standard: 4:00pm (unavailable)
+
+[ Open in VOX app ]
+```
+
+"(unavailable)" means VOX lists the time without a booking link.
 
 ---
 
-## Project Structure
+## Health alerts
 
-```
-.
-├── app.py
-├── config.py
-├── data/
-│   ├── snapshot.json
-│   ├── telegram_users.json
-│   └── telegram_offset.json
-├── services/
-│   ├── comparer.py
-│   ├── discord.py
-│   ├── parser.py
-│   ├── snapshot.py
-│   ├── storage.py
-│   ├── telegram.py
-│   ├── telegram_updates.py
-│   └── telegram_users.py
-└── .github/
-    └── workflows/
-```
+If 5 runs in a row fail (about 10 minutes), the bot sends one alert to the
+owner's Telegram chat and to Discord with the latest problem, then one more
+message when scans work again. A run counts as failed when VOX cannot be
+reached, no movies are found on any page (which usually means VOX changed its
+site), Telegram commands cannot be read, sending alerts raises an error, or
+the code crashes. A single subscriber who can't be reached (for example, one
+who blocked the bot) does not count; blocked subscribers are removed.
+
+Failure state is kept in `data/health.json`. Error text is scrubbed of the bot
+token and webhook before it is printed or saved.
+
+If the external scheduler stops, no runs happen and the bot cannot alert
+about it; cron-job.org's own failure emails cover that case.
 
 ---
 
 ## Configuration
 
-Create a `.env` file:
+GitHub Actions secrets (Settings, Secrets and variables, Actions):
 
-```env
-DISCORD_WEBHOOK=...
-TELEGRAM_BOT_TOKEN=...
+| Secret | Purpose |
+|--------|---------|
+| `TELEGRAM_BOT_TOKEN` | Telegram bot token from @BotFather |
+| `DISCORD_WEBHOOK` | Discord channel webhook URL |
+| `TELEGRAM_ADMIN_CHAT_ID` | Owner's Telegram chat ID, for health alerts (optional) |
+| `SUBSCRIBERS_KEY` | Key that encrypts `data/telegram_users.enc` (required) |
+
+Generate a `SUBSCRIBERS_KEY` with:
+
+```bash
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
-GitHub Actions requires the same values as repository secrets.
+Keep a copy: without it the subscriber list cannot be read.
+
+For local runs, put the same values in a `.env` file (it is git-ignored):
+
+```env
+TELEGRAM_BOT_TOKEN=...
+DISCORD_WEBHOOK=...
+TELEGRAM_ADMIN_CHAT_ID=...
+SUBSCRIBERS_KEY=...
+```
+
+### External trigger (cron-job.org)
+
+- URL: `https://api.github.com/repos/<owner>/vox-booking-tracker/actions/workflows/vox.yml/dispatches`
+- Method: POST, every 2 minutes
+- Headers: `Authorization: Bearer <fine-grained token>`,
+  `Accept: application/vnd.github+json`,
+  `X-GitHub-Api-Version: 2022-11-28`, `Content-Type: application/json`
+- Body: `{"ref":"main"}`
+- The token only needs **Actions: Read and write** on this repository.
+- A working call returns `204 No Content`.
+
+GitHub has marked API version `2022-11-28` as deprecated, with a sunset date
+of 10 March 2028; update the header before then.
+
+The repository must stay public: private repositories get a limited number of
+free Actions minutes, which runs every 2 minutes would use up in days.
 
 ---
 
-## Running Locally
-
-Install dependencies:
+## Running locally
 
 ```bash
 pip install -r requirements.txt
+python app.py
 ```
 
-Run:
+A local run sends real alerts to subscribers and consumes pending Telegram
+commands, just like a scheduled run.
 
-```bash
-python app.py
+---
+
+## Project structure
+
+```
+.
+├── app.py                      Entry point: one full run
+├── config.py                   Cinema, URLs, secrets, error scrubbing
+├── data/
+│   ├── snapshot.json           Last seen showtimes
+│   ├── telegram_offset.json    Last Telegram update handled
+│   ├── telegram_users.enc      Subscribers and watchlists (encrypted)
+│   └── health.json             Failure count (created when needed)
+├── services/
+│   ├── fetcher.py              Downloads pages
+│   ├── parser.py               Reads movies and showtimes from a page
+│   ├── snapshot.py             Scans the next 14 days
+│   ├── comparer.py             Finds what changed
+│   ├── messages.py             Formats alerts for Telegram and Discord
+│   ├── telegram.py             Sends Telegram alerts
+│   ├── discord.py              Sends Discord alerts
+│   ├── telegram_updates.py     Handles Telegram commands
+│   ├── telegram_users.py       Encrypted subscriber storage
+│   ├── watchlist.py            Watchlist matching
+│   ├── health.py               Health alerts
+│   └── storage.py              Snapshot file
+└── .github/workflows/vox.yml   GitHub Actions workflow
 ```
 
 ---
 
-## Future Improvements
+## Tech stack
 
-- Support multiple VOX cinemas
-- Watch specific movies only
-- Custom notification preferences
-- Daily summary mode
-- Admin commands
-- Web dashboard
+Python 3.11, curl_cffi, BeautifulSoup, Requests, cryptography (Fernet),
+GitHub Actions, cron-job.org, Telegram Bot API, Discord webhooks.
+
+---
+
+## Ideas for later
+
+- Movie poster and details in alerts
+- Alerts when a movie gets a new screen format (e.g. IMAX)
+- `/today` and `/tomorrow` listings
+- Screen format filter per subscriber
+- Daily digest mode
+- Multiple cinemas
 
 ---
 
 ## License
 
-MIT License.
+MIT License. See [LICENSE](LICENSE).

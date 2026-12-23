@@ -25,12 +25,12 @@ def test_filter_events():
         {"kind": "removed", "items": [("Hexed", "d")], "dates": ["d2"]},
     ]
 
-    kept = filter_events(events, ["dune"])
+    kept = filter_events(events, {"watch": ["dune"]})
 
     assert [e["kind"] for e in kept] == ["new_date", "movie"]
     assert kept[0]["titles"] == ["Dune: Part Three"]
     assert events[0]["titles"] == ["Dune: Part Three", "Hexed"]    # original untouched
-    assert filter_events(events, []) == events
+    assert filter_events(events, {}) == events
 
 
 def test_file_is_encrypted():

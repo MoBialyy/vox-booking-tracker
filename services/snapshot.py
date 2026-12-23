@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 
 from config import SHOWTIMES_URL
 from services.fetcher import fetch_html
-from services.parser import parse_movies
+from services.parser import parse_date_bar, parse_movies
 
 LOOKAHEAD_DAYS = 14
 
@@ -16,11 +16,35 @@ def today_cairo():
     return datetime.now(CAIRO).date()
 
 
+def page_url(date):
+    """"2026-12-24" -> showtimes page URL for that date."""
+
+    return f"{SHOWTIMES_URL}&d={date.replace('-', '')}"
+
+
+def bookable_dates():
+    """
+    Quick check: downloads only today's page and returns
+    (today's movies, [bookable dates from the date bar]).
+    Raises if the page can't be downloaded.
+    """
+
+    today = today_cairo().strftime("%Y-%m-%d")
+
+    html = fetch_html(page_url(today))
+
+    return parse_movies(html), parse_date_bar(html, today)
+
+
 def build_snapshot():
     """
     Returns (snapshot, failed_dates).
 
-    snapshot is {"YYYY-MM-DD": {slug: {"title", "showtimes": {...}}}}.
+    snapshot is {"YYYY-MM-DD": {slug: {"title", "info", "showtimes": {...}}}}.
+
+    Today's page is downloaded first; its date bar lists every bookable
+    date, so only those pages are fetched. If the bar is missing (site
+    change), the next 14 days are probed instead.
 
     failed_dates lists dates whose page could not be downloaded, so the
     caller can keep the previous data for them instead of reporting
@@ -30,45 +54,72 @@ def build_snapshot():
     snapshot = {}
     failed_dates = []
 
-    consecutive_empty = 0
+    today = today_cairo()
+    today_text = today.strftime("%Y-%m-%d")
 
-    for i in range(LOOKAHEAD_DAYS):
+    print(f"Scanning {today_text}")
 
-        date = today_cairo() + timedelta(days=i)
+    try:
 
-        display_date = date.strftime("%Y-%m-%d")
-        vox_date = date.strftime("%Y%m%d")
+        today_movies, dates = bookable_dates()
 
-        url = f"{SHOWTIMES_URL}&d={vox_date}"
+    except Exception as e:
 
-        print(f"Scanning {display_date}")
+        print(f"Fetch failed for {today_text}: {e}")
+        failed_dates.append(today_text)
+        today_movies, dates = {}, []
+
+    if today_movies:
+        snapshot[today_text] = today_movies
+        print(f"Found {len(today_movies)} movies")
+
+    if dates:
+
+        others = [d for d in dates if d != today_text][: LOOKAHEAD_DAYS - 1]
+
+        print(f"Date bar lists {len(dates)} dates")
+
+    else:
+
+        # No date bar: fall back to probing day by day.
+        others = [
+            (today + timedelta(days=i)).strftime("%Y-%m-%d")
+            for i in range(1, LOOKAHEAD_DAYS)
+        ]
+
+    consecutive_empty = 0 if today_movies else 1
+
+    for date in others:
+
+        print(f"Scanning {date}")
 
         try:
 
-            html = fetch_html(url)
+            html = fetch_html(page_url(date))
 
         except Exception as e:
 
-            print(f"Fetch failed for {display_date}: {e}")
-            failed_dates.append(display_date)
+            print(f"Fetch failed for {date}: {e}")
+            failed_dates.append(date)
             continue
 
         movies = parse_movies(html)
 
         if not movies:
 
-            consecutive_empty += 1
-
             print("Found 0 movies")
 
-            if consecutive_empty >= 3:
+            consecutive_empty += 1
+
+            # Only the blind probe needs to stop early.
+            if not dates and consecutive_empty >= 3:
                 break
 
             continue
 
         consecutive_empty = 0
 
-        snapshot[display_date] = movies
+        snapshot[date] = movies
 
         print(f"Found {len(movies)} movies")
 

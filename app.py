@@ -1,14 +1,56 @@
 import traceback
+from datetime import datetime, timedelta
 
 from config import redact
 from services import health
+from services.coming_soon import check_coming_soon, load_coming_soon
 from services.comparer import compare_snapshots, is_legacy
 from services.discord import send_notification
-from services.snapshot import build_snapshot, today_cairo
+from services.snapshot import CAIRO, bookable_dates, build_snapshot, today_cairo
 from services.stats import record_change
 from services.storage import load_snapshot, save_snapshot
 from services.telegram import send_notification as send_telegram
-from services.telegram_updates import check_updates
+from services.telegram_updates import check_updates, reply
+from services.watch_cleanup import cleanup as cleanup_watchlists
+
+
+# Runs are triggered on whole minutes and start a few seconds later.
+START_DELAY = timedelta(seconds=20)
+
+# How often (in minutes) to check the coming-soon page.
+COMING_SOON_EVERY = 10
+
+
+def trigger_time():
+    """Cairo time of the trigger that started this run."""
+
+    return datetime.now(CAIRO) - START_DELAY
+
+
+def has_new_date(old_snapshot, problems):
+    """
+    Quick check on odd minutes: one page request. True if the date bar
+    lists a date the snapshot doesn't have yet (or the bar is missing),
+    meaning a full scan is needed now.
+    """
+
+    try:
+        _, dates = bookable_dates()
+    except Exception as e:
+        problems.append(f"VOX unreachable ({redact(e)})")
+        return False
+
+    if not dates:
+        return True
+
+    new = [d for d in dates if d not in old_snapshot]
+
+    if new:
+        print(f"Quick check: new date(s) {', '.join(new)}; scanning now")
+    else:
+        print("Quick check: no new dates")
+
+    return bool(new)
 
 
 def run(problems):
@@ -19,7 +61,14 @@ def run(problems):
         print(f"Telegram update error: {redact(e)}")
         problems.append(f"Telegram commands could not be read ({redact(e)})")
 
+    started = trigger_time()
+
     old_snapshot = load_snapshot()
+
+    # Full scans on even minutes; on odd minutes (when the external cron
+    # runs every minute) only check whether a new booking date opened.
+    if started.minute % 2 == 1 and not has_new_date(old_snapshot, problems):
+        return
 
     new_snapshot, failed_dates = build_snapshot()
 
@@ -49,7 +98,21 @@ def run(problems):
 
     today = today_cairo().strftime("%Y-%m-%d")
 
-    events = compare_snapshots(old_snapshot, new_snapshot, today)
+    now = datetime.now(CAIRO)
+
+    events = compare_snapshots(
+        old_snapshot, new_snapshot, today, now_minutes=now.hour * 60 + now.minute
+    )
+
+    if started.minute % COMING_SOON_EVERY == 0 or load_coming_soon() is None:
+
+        showing = {slug for movies in new_snapshot.values() for slug in movies}
+
+        try:
+            events += check_coming_soon(showing)
+        except Exception as e:
+            print(f"Coming soon error: {redact(e)}")
+            problems.append(f"Coming-soon check failed ({redact(e)})")
 
     if events:
 
@@ -77,6 +140,16 @@ def run(problems):
         print("No changes detected.")
 
     save_snapshot(dict(sorted(new_snapshot.items())))
+
+    # Only trust a complete scan to decide that a movie has finished.
+    if not failed_dates:
+
+        try:
+            for chat_id, text in cleanup_watchlists(new_snapshot, load_coming_soon(), now):
+                reply(chat_id, text)
+        except Exception as e:
+            print(f"Watchlist cleanup error: {redact(e)}")
+            problems.append(f"Watchlist cleanup failed ({redact(e)})")
 
 
 def main():

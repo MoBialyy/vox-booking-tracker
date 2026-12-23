@@ -1,0 +1,373 @@
+"""
+Format alerts, coming soon, format filter, quick date check, sold out,
+and the /newmovies setting.
+"""
+
+import copy
+import json
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+
+import app
+import services.coming_soon as coming_soon
+import services.snapshot as snapshot_module
+import services.telegram_updates as updates
+import services.telegram_users as users
+from conftest import FIXTURES
+from services.comparer import compare_snapshots
+from services.messages import render_discord, render_telegram
+from services.parser import parse_coming_soon, parse_date_bar
+from services.snapshot import CAIRO
+from services.watchlist import filter_events
+
+TODAY = "2026-12-24"
+D2 = "2026-12-25"
+
+DATE_BAR = """
+<nav class="date-filter"><ol>
+  <li><span>Today</span></li>
+  <li><a href="/showtimes?c=city-centre-almaza&amp;d=20261225">Tomorrow</a></li>
+  <li><a href="/showtimes?c=city-centre-almaza&amp;d=20261226">Sat 26 Dec</a></li>
+</ol></nav>
+"""
+
+
+# ---------- parsing ----------
+
+
+def test_date_bar():
+
+    assert parse_date_bar(DATE_BAR, TODAY) == [TODAY, "2026-12-25", "2026-12-26"]
+    assert parse_date_bar("<html></html>", TODAY) == []
+
+
+def test_coming_soon_page():
+
+    movies = parse_coming_soon((FIXTURES / "coming_soon.html").read_text(encoding="utf-8"))
+
+    assert len(movies) == 11
+    assert movies["the-beekeeper-2"]["title"] == "The Beekeeper 2"
+    assert movies["the-beekeeper-2"]["release"] == "14 January 2027"
+    assert movies["the-beekeeper-2"]["poster"].startswith("https://assets.voxcinemas.com/")
+    assert movies["artificial"]["poster"] is None          # placeholder image dropped
+
+
+# ---------- D: new formats, brand-new movies ----------
+
+
+def two_days(day):
+
+    return {TODAY: copy.deepcopy(day), D2: copy.deepcopy(day)}
+
+
+def test_new_format_is_flagged(day):
+
+    old = two_days(day)
+    new = two_days(day)
+
+    new[D2]["dune-part-three"]["showtimes"]["NEW"] = {"format": "4DX", "time": "9:00pm", "url": "u"}
+
+    event = compare_snapshots(old, new, TODAY)[0]
+
+    assert event["new_formats"] == ["4DX"] and event["brand_new"] is False
+
+    text, _, _ = render_telegram([event])[0]
+
+    assert "✨ <b>Now in 4DX</b>" in text
+
+
+def test_extra_showtime_in_known_format_is_not_flagged(day):
+
+    new = two_days(day)
+    new[D2]["dune-part-three"]["showtimes"]["NEW"] = {"format": "IMAX", "time": "9:00pm", "url": "u"}
+
+    assert compare_snapshots(two_days(day), new, TODAY)[0]["new_formats"] == []
+
+
+def test_brand_new_movie(day):
+
+    old = two_days(day)
+
+    for date in old:
+        del old[date]["hexed"]
+
+    event = compare_snapshots(old, two_days(day), TODAY)[0]
+
+    assert event["brand_new"] is True and event["new_formats"] == []
+    assert "🆕 <b>Hexed</b> — new movie" in render_telegram([event])[0][0]
+
+
+# ---------- E: sold out / back on sale ----------
+
+
+def test_sold_out_and_back_on_sale(day):
+
+    old = two_days(day)
+    new = two_days(day)
+
+    dune = list(new[D2]["dune-part-three"]["showtimes"])
+    new[D2]["dune-part-three"]["showtimes"][dune[0]]["url"] = None              # sells out
+
+    angry = "avengers-doomsday-infinity-vision"
+    gone = next(k for k, v in old[D2][angry]["showtimes"].items() if v["url"] is None)
+    new[D2][angry]["showtimes"][gone]["url"] = "https://egy.voxcinemas.com/booking/x"  # back
+
+    events = {e["slug"]: e for e in compare_snapshots(old, new, TODAY) if e["kind"] == "availability"}
+
+    assert events["dune-part-three"]["changes"][0]["status"] == "sold_out"
+    assert events[angry]["changes"][0]["status"] == "back"
+
+    text, _, _ = render_telegram([events["dune-part-three"]])[0]
+    assert "<b>sold out</b>" in text and "Fri 25 Dec · IMAX" in text
+
+
+def test_booking_closing_today_is_not_sold_out(day):
+
+    old = two_days(day)
+    new = two_days(day)
+
+    dune = new[TODAY]["dune-part-three"]["showtimes"]
+    show = next(k for k, v in dune.items() if v["time"] == "7:30pm")
+    dune[show]["url"] = None
+
+    # 7:00 PM: the 7:30 PM show is closing, not selling out.
+    assert compare_snapshots(old, new, TODAY, now_minutes=19 * 60) == []
+
+    # 3:00 PM: unavailable hours before the show means sold out.
+    assert compare_snapshots(old, new, TODAY, now_minutes=15 * 60)[0]["kind"] == "availability"
+
+
+# ---------- I + /newmovies: per-subscriber filtering ----------
+
+
+def movie(title, formats, brand_new=False):
+
+    return {
+        "kind": "movie", "slug": title.lower(), "title": title, "info": {},
+        "brand_new": brand_new, "new_formats": [],
+        "dates": [{"date": D2, "new_on_date": False,
+                   "showtimes": [{"id": f, "format": f, "time": "9:00pm", "url": "u"} for f in formats]}],
+    }
+
+
+def test_format_filter():
+
+    kept = filter_events([movie("Dune", ["IMAX", "Standard"]), movie("Hexed", ["Standard"])],
+                         {"formats": ["imax"]})
+
+    assert len(kept) == 1
+    assert [s["format"] for s in kept[0]["dates"][0]["showtimes"]] == ["IMAX"]
+
+
+def test_brand_new_movies_reach_watchlists_by_default():
+
+    events = [movie("Sonic 4", ["Standard"], brand_new=True), movie("Hexed", ["Standard"])]
+
+    assert [e["title"] for e in filter_events(events, {"watch": ["dune"]})] == ["Sonic 4"]
+    assert filter_events(events, {"watch": ["dune"], "new_movies": False}) == []
+
+
+def test_coming_soon_filtering():
+
+    event = [{"kind": "coming_soon", "slug": "s", "title": "Sonic 4", "release": None, "poster": None}]
+
+    assert filter_events(event, {}) == event
+    assert filter_events(event, {"watch": ["dune"]}) == event
+    assert filter_events(event, {"watch": ["dune"], "new_movies": False}) == []
+    assert filter_events(event, {"watch": ["sonic"], "new_movies": False}) == event
+
+
+def test_availability_only_for_watchers():
+
+    event = [{"kind": "availability", "slug": "d", "title": "Dune", "info": {},
+              "changes": [{"date": D2, "format": "IMAX", "time": "9:00pm", "url": None,
+                           "status": "sold_out"}]}]
+
+    assert filter_events(event, {}) == []
+    assert filter_events(event, {"watch": ["hexed"]}) == []
+    assert filter_events(event, {"watch": ["dune"]}) == event
+    assert filter_events(event, {"watch": ["dune"], "formats": ["4dx"]}) == []
+
+
+# ---------- T: coming soon ----------
+
+
+def test_coming_soon_baseline_then_new_titles(monkeypatch):
+
+    page = (FIXTURES / "coming_soon.html").read_text(encoding="utf-8")
+
+    monkeypatch.setattr(coming_soon, "fetch_html", lambda url: page)
+
+    assert coming_soon.check_coming_soon() == []                 # first run: baseline
+
+    saved = json.loads(Path("data/coming_soon.json").read_text(encoding="utf-8"))
+    del saved["the-beekeeper-2"]
+    del saved["river"]
+    Path("data/coming_soon.json").write_text(json.dumps(saved), encoding="utf-8")
+
+    events = coming_soon.check_coming_soon(known_slugs={"river"})   # river already showing
+
+    assert [e["title"] for e in events] == ["The Beekeeper 2"]
+
+    text, buttons, image = render_telegram(events)[0]
+
+    assert "🔜 <b>Coming soon: The Beekeeper 2</b>" in text and "14 January 2027" in text
+    assert buttons[0][0]["url"].endswith("/movies/the-beekeeper-2")
+    assert image.startswith("https://assets.voxcinemas.com/")
+    assert "Coming soon" in render_discord(events)[0]
+
+
+def test_coming_soon_empty_page_is_an_error(monkeypatch):
+
+    monkeypatch.setattr(coming_soon, "fetch_html", lambda url: "<html></html>")
+
+    with pytest.raises(RuntimeError):
+        coming_soon.check_coming_soon()
+
+
+# ---------- F: date bar scan and quick check ----------
+
+
+def test_full_scan_follows_the_date_bar(page_html, monkeypatch):
+
+    fetched = []
+
+    def fake_fetch(url):
+        fetched.append(url[-8:])
+        return page_html.replace("<body>", "<body>" + DATE_BAR)
+
+    monkeypatch.setattr(snapshot_module, "fetch_html", fake_fetch)
+    monkeypatch.setattr(snapshot_module, "today_cairo", lambda: datetime(2026, 12, 24).date())
+
+    snap, failed = snapshot_module.build_snapshot()
+
+    assert fetched == ["20261224", "20261225", "20261226"]       # 3 requests, not 14
+    assert sorted(snap) == [TODAY, "2026-12-25", "2026-12-26"] and failed == []
+
+
+@pytest.fixture
+def at_minute(monkeypatch, telegram_outbox):
+
+    monkeypatch.setattr(app, "check_updates", lambda: None)
+
+    def set_minute(minute):
+        monkeypatch.setattr(app, "trigger_time",
+                            lambda: datetime(2026, 12, 24, 20, minute, tzinfo=CAIRO))
+
+    return set_minute
+
+
+def test_odd_minute_without_new_date_does_not_scan(day, at_minute, monkeypatch):
+
+    Path("data/snapshot.json").write_text(json.dumps({TODAY: day}), encoding="utf-8")
+
+    at_minute(3)
+
+    monkeypatch.setattr(app, "bookable_dates", lambda: (day, [TODAY]))
+    monkeypatch.setattr(app, "build_snapshot", lambda: pytest.fail("full scan on a quiet odd minute"))
+
+    app.main()
+
+
+def test_odd_minute_with_new_date_scans_now(day, at_minute, monkeypatch):
+
+    Path("data/snapshot.json").write_text(json.dumps({TODAY: day}), encoding="utf-8")
+
+    at_minute(3)
+
+    scanned = []
+
+    monkeypatch.setattr(app, "bookable_dates", lambda: (day, [TODAY, D2]))
+    monkeypatch.setattr(app, "build_snapshot",
+                        lambda: scanned.append(1) or ({TODAY: day, D2: day}, []))
+    monkeypatch.setattr(app, "load_coming_soon", lambda: {})
+
+    app.main()
+
+    assert scanned and D2 in json.loads(Path("data/snapshot.json").read_text(encoding="utf-8"))
+
+
+def test_coming_soon_checked_every_ten_minutes(day, at_minute, monkeypatch):
+
+    Path("data/snapshot.json").write_text(json.dumps({TODAY: day}), encoding="utf-8")
+
+    monkeypatch.setattr(app, "build_snapshot", lambda: ({TODAY: copy.deepcopy(day)}, []))
+    monkeypatch.setattr(app, "load_coming_soon", lambda: {})
+
+    checks = []
+
+    monkeypatch.setattr(app, "check_coming_soon", lambda showing: checks.append(showing) or [])
+
+    at_minute(2)
+    app.main()
+    assert checks == []
+
+    at_minute(10)
+    app.main()
+    assert len(checks) == 1 and "dune-part-three" in checks[0]
+
+
+# ---------- commands ----------
+
+
+@pytest.fixture
+def replies(monkeypatch, day):
+
+    Path("data/snapshot.json").write_text(json.dumps({TODAY: day, D2: day}), encoding="utf-8")
+
+    sent = []
+
+    monkeypatch.setattr(updates, "reply", lambda chat_id, text, buttons=None: sent.append(text))
+
+    users.add_user(1, "a", "A")
+
+    return sent
+
+
+def send(text):
+
+    updates.handle_update({"message": {"text": text, "chat": {"id": 1}}})
+
+
+def test_formats_command(replies):
+
+    send("/formats")
+    assert "Formats: <b>all</b>" in replies[-1] and "IMAX" in replies[-1]
+
+    send("/formats imax 4DX")
+    assert users.get_user(1)["formats"] == ["IMAX", "4DX"]
+
+    send("/formats laser")
+    assert "I don't know: laser" in replies[-1] and users.get_user(1)["formats"] == ["IMAX", "4DX"]
+
+    send("/formats all")
+    assert users.get_user(1)["formats"] == []
+
+
+def test_newmovies_command(replies):
+
+    send("/newmovies")
+    assert "<b>on</b>" in replies[-1]
+
+    send("/newmovies off")
+    assert users.get_user(1)["new_movies"] is False
+
+    send("/status")
+    assert "New movies: off" in replies[-1] and "Formats: <b>all</b>" in replies[-1]
+
+    send("/newmovies on")
+    assert users.get_user(1)["new_movies"] is True
+
+
+def test_tomorrow_uses_formats(replies, monkeypatch):
+
+    send("/formats imax")
+    send("/tomorrow")
+
+    assert "IMAX:" in replies[-1] and "Standard:" not in replies[-1]
+    assert "Your formats only" in replies[-1]
+
+    send("/tomorrow all")
+    assert "Standard:" in replies[-1]

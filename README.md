@@ -14,12 +14,15 @@ It runs on GitHub Actions, so no server or computer needs to stay on.
   (Standard, IMAX, MAX, 4DX, GOLD, Kids) and time
 - Alerts when a booking date opens, a movie is added to a date, or new
   showtimes appear; reports movies removed from future dates
+- Highlights brand-new movies and new screen formats ("Now in IMAX")
+- Announces new titles on VOX's coming-soon page, before they have showtimes
+- Sold-out and back-on-sale alerts for watched movies
 - Alerts show the movie's banner image and its age rating, language and
   running time
 - Telegram alerts include an **Open in VOX app** button (opens the VOX app on
   phones that have it, otherwise the website)
 - Discord alerts link each time straight to its booking page
-- Personal watchlists: subscribers can follow only the movies they care about
+- Personal watchlists and screen-format filters per subscriber
 - `/today` and `/tomorrow` list the day's showtimes on demand
 - Health alert to the owner if scans keep failing, and a message when they
   recover
@@ -34,18 +37,26 @@ It runs on GitHub Actions, so no server or computer needs to stay on.
 ## How it works
 
 An external scheduler ([cron-job.org](https://cron-job.org)) starts the
-GitHub Actions workflow every 2 minutes through GitHub's API. An hourly
+GitHub Actions workflow every 1 or 2 minutes through GitHub's API. An hourly
 GitHub schedule runs as a backup. GitHub's own scheduler alone is not
 reliable at short intervals and can run hours apart.
 
-Each run:
+Each run reads new Telegram commands and replies, then:
 
-1. Reads new Telegram commands (`/start`, `/watch`, and so on) and replies
-2. Downloads the showtimes page for each of the next 14 days (stops after
-   3 empty days in a row)
-3. Compares every showtime with the previous snapshot
-4. Sends alerts for what changed, filtered by each subscriber's watchlist
-5. Saves the snapshot and commits the `data/` folder if anything changed
+- **Even minutes: full scan.** Downloads today's showtimes page, reads its
+  date bar (which lists every bookable date) and downloads those dates
+  only. Compares every showtime with the previous snapshot, sends alerts
+  filtered for each subscriber, and saves the snapshot. Every 10 minutes it
+  also checks the coming-soon page.
+- **Odd minutes: quick check.** Downloads only today's page and checks its
+  date bar for a date the snapshot doesn't have. If a new booking date has
+  opened, it runs a full scan straight away; otherwise it stops.
+
+With the scheduler at every 2 minutes, every run is a full scan. At every
+minute, new booking dates are caught within about a minute while VOX gets
+about the same number of requests.
+
+The `data/` folder is committed only when something changed.
 
 Safeguards:
 
@@ -54,6 +65,8 @@ Safeguards:
 - If VOX cannot be reached at all, the run changes nothing
 - Past dates and today's removals are ignored, so showtimes passing during
   the day don't trigger alerts
+- A time that becomes unavailable within an hour of starting is booking
+  closing, not selling out, so it is not reported
 - Runs never overlap; a run waits until the previous one has finished
 
 ---
@@ -71,7 +84,10 @@ These also appear in Telegram's command menu when you type `/`.
 | `/list` | Show my watchlist |
 | `/today` | Today's remaining showtimes (watchlist only, if you have one) |
 | `/tomorrow` | Tomorrow's showtimes (watchlist only, if you have one) |
-| `/today all`, `/tomorrow all` | All movies, ignoring the watchlist |
+| `/today all`, `/tomorrow all` | All movies and formats, ignoring your filters |
+| `/formats imax 4dx` | Only these screen formats in alerts and listings |
+| `/formats all` | Every format again (`/formats` alone shows your setting) |
+| `/newmovies on` / `off` | With a watchlist, still hear about brand-new movies and coming-soon titles (on by default) |
 | `/status` | Show subscription status and watchlist |
 | `/stop` | Unsubscribe |
 | `/help` | Show all commands |
@@ -82,7 +98,24 @@ showtimes last changed, and health. Anyone else gets no reply to it.
 
 Watchlist matching ignores case and punctuation, and every word must appear
 in the title: `dune` matches "Dune: Part Three", and `avengers` matches every
-Avengers version. Subscribers without a watchlist get every alert.
+Avengers version.
+
+What each subscriber receives:
+
+| Alert | No watchlist | With a watchlist |
+|-------|--------------|------------------|
+| New showtimes, new formats | Every movie | Watched movies |
+| Brand-new movie | Yes | Yes, unless `/newmovies off` |
+| Coming-soon title | Yes | Yes, unless `/newmovies off` (always for watched titles) |
+| Booking date opened | Yes | Only if a watched movie is on it |
+| Sold out / back on sale | No (too many) | Watched movies |
+
+A format filter (`/formats`) applies on top of all of these.
+
+When a watched movie finishes its run (it was showing, and has been gone
+from every bookable date and the coming-soon page for 24 hours), it is
+removed from the watchlist and the subscriber is told. An empty watchlist
+means every alert again. Movies that haven't come out yet are never removed.
 
 Replies arrive on the next run, within about 2 minutes.
 
@@ -102,7 +135,8 @@ Standard: 4:00pm (unavailable)
 [ Open in VOX app ]
 ```
 
-"(unavailable)" means VOX lists the time without a booking link.
+"(unavailable)" means VOX lists the time without a booking link: usually
+sold out, or booking closed because the show is about to start.
 
 ---
 
@@ -211,18 +245,21 @@ fresh showtimes page over the fixture and update `services/parser.py`.
 │   ├── telegram_offset.json    Last Telegram update handled
 │   ├── telegram_users.enc      Subscribers and watchlists (encrypted)
 │   ├── health.json             Failure count (created when needed)
-│   └── stats.json              Last change, for /stats (created when needed)
+│   ├── stats.json              Last change, for /stats (created when needed)
+│   └── coming_soon.json        Last seen coming-soon titles
 ├── services/
 │   ├── fetcher.py              Downloads pages
 │   ├── parser.py               Reads movies and showtimes from a page
-│   ├── snapshot.py             Scans the next 14 days
+│   ├── snapshot.py             Full scan and quick date check
+│   ├── coming_soon.py          Coming-soon announcements
 │   ├── comparer.py             Finds what changed
 │   ├── messages.py             Formats alerts for Telegram and Discord
 │   ├── telegram.py             Sends Telegram alerts
 │   ├── discord.py              Sends Discord alerts
 │   ├── telegram_updates.py     Handles Telegram commands
 │   ├── telegram_users.py       Encrypted subscriber storage
-│   ├── watchlist.py            Watchlist matching
+│   ├── watchlist.py            Per-subscriber filtering
+│   ├── watch_cleanup.py        Removes finished movies from watchlists
 │   ├── health.py               Health alerts
 │   ├── stats.py                Last-change record for /stats
 │   └── storage.py              Snapshot file
@@ -243,8 +280,6 @@ GitHub Actions, cron-job.org, Telegram Bot API, Discord webhooks.
 
 ## Ideas for later
 
-- Alerts when a movie gets a new screen format (e.g. IMAX)
-- Screen format filter per subscriber
 - Daily digest mode
 - Multiple cinemas
 

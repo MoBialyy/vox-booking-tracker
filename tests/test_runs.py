@@ -2,6 +2,7 @@
 
 import copy
 import json
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,7 @@ import services.telegram as telegram
 import services.telegram_users as users
 from config import redact
 from conftest import ADMIN_CHAT_ID, FakeResponse
+from services.snapshot import CAIRO
 
 
 def test_redact_hides_secrets():
@@ -110,6 +112,10 @@ def quiet_run(monkeypatch, telegram_outbox):
     """app.main() with Telegram commands skipped and VOX replaced by stubs."""
 
     monkeypatch.setattr(app, "check_updates", lambda: None)
+
+    # An even minute that is not a coming-soon minute: a plain full scan.
+    monkeypatch.setattr(app, "trigger_time", lambda: datetime(2026, 12, 24, 20, 2, tzinfo=CAIRO))
+    monkeypatch.setattr(app, "load_coming_soon", lambda: {})
 
     return telegram_outbox
 

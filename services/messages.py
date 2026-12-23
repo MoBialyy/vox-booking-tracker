@@ -70,10 +70,16 @@ def _telegram_movie(event):
 
     esc = html.escape
 
-    lines = [f"🎬 <b>{esc(event['title'])}</b> — new showtimes"]
+    if event.get("brand_new"):
+        lines = [f"🆕 <b>{esc(event['title'])}</b> — new movie"]
+    else:
+        lines = [f"🎬 <b>{esc(event['title'])}</b> — new showtimes"]
 
     if details(event.get("info")):
         lines.append(f"<i>{esc(details(event.get('info')))}</i>")
+
+    if event.get("new_formats"):
+        lines.append(f"✨ <b>Now in {esc(', '.join(event['new_formats']))}</b>")
 
     for day in event["dates"]:
 
@@ -137,11 +143,49 @@ def _telegram_removed(event):
     return _clip("\n".join(lines)), [], None
 
 
+def _telegram_coming_soon(event):
+
+    esc = html.escape
+
+    lines = [f"🔜 <b>Coming soon: {esc(event['title'])}</b>"]
+
+    if event.get("release"):
+        lines.append(f"Release date: {esc(event['release'])}")
+
+    lines.append("Showtimes aren't out yet. You'll get an alert when they are.")
+
+    button = {"text": "Open in VOX app", "url": movie_url(event["slug"])}
+
+    return _clip("\n".join(lines)), [[button]], event.get("poster")
+
+
+STATUS_TEXT = {"sold_out": "sold out", "back": "back on sale"}
+
+
+def _telegram_availability(event):
+
+    esc = html.escape
+
+    lines = [f"🎟️ <b>{esc(event['title'])}</b> — availability"]
+
+    for change in event["changes"]:
+        lines.append(
+            f"{pretty_date(change['date'])} · {esc(change['format'])} "
+            f"{esc(change['time'])}: <b>{STATUS_TEXT[change['status']]}</b>"
+        )
+
+    button = {"text": "Open in VOX app", "url": movie_url(event["slug"])}
+
+    return _clip("\n".join(lines)), [[button]], None
+
+
 def render_telegram(events):
 
     renderers = {
         "new_date": _telegram_new_date,
         "movie": _telegram_movie,
+        "coming_soon": _telegram_coming_soon,
+        "availability": _telegram_availability,
         "removed": _telegram_removed,
     }
 
@@ -181,10 +225,34 @@ def _discord_event(event):
 
         return "🔴 **Removed:** " + "; ".join(parts)
 
-    lines = [f"🎬 **{_md(event['title'])}** — new showtimes"]
+    if event["kind"] == "coming_soon":
+
+        release = f" (release: {event['release']})" if event.get("release") else ""
+
+        return (
+            f"🔜 **Coming soon: [{_md(event['title'])}](<{movie_url(event['slug'])}>)**"
+            f"{release}"
+        )
+
+    if event["kind"] == "availability":
+
+        changes = "; ".join(
+            f"{pretty_date(c['date'])} {_md(c['format'])} {c['time']}: {STATUS_TEXT[c['status']]}"
+            for c in event["changes"]
+        )
+
+        return f"🎟️ **{_md(event['title'])}**: {changes}"
+
+    if event.get("brand_new"):
+        lines = [f"🆕 **{_md(event['title'])}** — new movie"]
+    else:
+        lines = [f"🎬 **{_md(event['title'])}** — new showtimes"]
 
     if details(event.get("info")):
         lines.append(f"*{_md(details(event.get('info')))}*")
+
+    if event.get("new_formats"):
+        lines.append(f"✨ **Now in {_md(', '.join(event['new_formats']))}**")
 
     for day in event["dates"]:
 
@@ -231,11 +299,12 @@ def minutes_after_midnight(time_text):
     return total
 
 
-def render_day(movies, date, label, matches_watch=None, after_minutes=None):
+def render_day(movies, date, label, matches_watch=None, after_minutes=None, format_ok=None):
     """
     movies: one day of the snapshot ({slug: {"title", "showtimes"}}).
     matches_watch: optional function(title) -> bool to apply a watchlist.
     after_minutes: hide showtimes at or before this time (for today).
+    format_ok: optional function(format) -> bool to apply a format filter.
     Returns (html_text, buttons).
     """
 
@@ -255,8 +324,9 @@ def render_day(movies, date, label, matches_watch=None, after_minutes=None):
         showtimes = [
             {"id": showtime_id, **showtime}
             for showtime_id, showtime in movie["showtimes"].items()
-            if after_minutes is None
-            or minutes_after_midnight(showtime["time"]) > after_minutes
+            if (after_minutes is None
+                or minutes_after_midnight(showtime["time"]) > after_minutes)
+            and (format_ok is None or format_ok(showtime["format"]))
         ]
 
         if not showtimes:

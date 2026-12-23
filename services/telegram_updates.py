@@ -11,8 +11,8 @@ from services.messages import pretty_date, render_day
 from services.stats import load_stats
 from services.snapshot import CAIRO
 from services.storage import load_snapshot
-from services.telegram_users import add_user, remove_user, get_user, set_watch, load_users
-from services.watchlist import matches, normalize
+from services.telegram_users import add_user, remove_user, get_user, set_watch, set_setting, load_users
+from services.watchlist import format_ok, matches, normalize
 
 OFFSET_FILE = Path("data/telegram_offset.json")
 
@@ -24,7 +24,9 @@ COMMANDS = (
     "👀 /watch &lt;movie&gt; - Only alert me about this movie\n"
     "🚫 /unwatch &lt;movie&gt; - Remove it (/unwatch all = every movie again)\n"
     "📋 /list - Show my watchlist\n"
-    "📅 /today, /tomorrow - Showtimes (add \"all\" to skip your watchlist)\n"
+    "📅 /today, /tomorrow - Showtimes (add \"all\" to skip your filters)\n"
+    "🎞️ /formats imax 4dx - Only these screen formats (/formats all = every format)\n"
+    "🆕 /newmovies on|off - With a watchlist, still hear about brand-new movies\n"
     "📊 /status - Show your subscription status\n"
     "❓ /help - Show this message"
 )
@@ -129,6 +131,109 @@ def handle_status(chat_id, chat, arg):
 
     if user:
         text += "\n" + watchlist_text(user.get("watch", []))
+        text += "\n" + formats_text(user.get("formats", []))
+        text += "\nNew movies: " + ("on" if user.get("new_movies", True) else "off")
+
+    reply(chat_id, text)
+
+
+def formats_text(formats):
+
+    if not formats:
+        return "Formats: <b>all</b>"
+
+    return "Formats: " + ", ".join(html.escape(f) for f in formats)
+
+
+def known_formats():
+    """Screen formats seen in the latest snapshot, e.g. ["4DX", "IMAX"]."""
+
+    found = set()
+
+    for movies in load_snapshot().values():
+        for movie in movies.values():
+            if isinstance(movie, dict):
+                found.update(s["format"] for s in movie["showtimes"].values())
+
+    return sorted(found)
+
+
+def handle_formats(chat_id, chat, arg):
+
+    user = get_user(chat_id)
+
+    if not user:
+        reply(chat_id, "Send /start first to subscribe.")
+        return
+
+    available = known_formats()
+
+    words = normalize(arg).split()
+
+    if not words:
+        reply(
+            chat_id,
+            "🎞️ " + formats_text(user.get("formats", []))
+            + "\n\nAvailable: " + ", ".join(html.escape(f) for f in available)
+            + "\n\nExample: /formats imax 4dx\n/formats all = every format",
+        )
+        return
+
+    if words == ["all"]:
+        set_setting(chat_id, "formats", [])
+        reply(chat_id, "🎞️ You'll get every screen format again.")
+        return
+
+    by_name = {normalize(f): f for f in available}
+
+    chosen = [by_name[w] for w in words if w in by_name]
+    unknown = [w for w in words if w not in by_name]
+
+    if unknown:
+        reply(
+            chat_id,
+            f"I don't know: {html.escape(', '.join(unknown))}\n"
+            "Available: " + ", ".join(html.escape(f) for f in available),
+        )
+        return
+
+    chosen = list(dict.fromkeys(chosen))
+
+    set_setting(chat_id, "formats", chosen)
+
+    reply(
+        chat_id,
+        "🎞️ " + formats_text(chosen)
+        + "\n\nAlerts and /today now only show these formats.",
+    )
+
+
+def handle_newmovies(chat_id, chat, arg):
+
+    user = get_user(chat_id)
+
+    if not user:
+        reply(chat_id, "Send /start first to subscribe.")
+        return
+
+    choice = normalize(arg)
+
+    if choice not in ("on", "off"):
+        state = "on" if user.get("new_movies", True) else "off"
+        reply(
+            chat_id,
+            f"🆕 New movies: <b>{state}</b>\n\n"
+            "When on, a watchlist doesn't hide brand-new movies or coming-soon "
+            "announcements.\n/newmovies on or /newmovies off",
+        )
+        return
+
+    set_setting(chat_id, "new_movies", choice == "on")
+
+    if choice == "on":
+        text = "🆕 You'll hear about brand-new movies even with a watchlist."
+    else:
+        text = "🆕 Off. With a watchlist you'll only hear about your watched movies."
 
     reply(chat_id, text)
 
@@ -169,6 +274,9 @@ def handle_watch(chat_id, chat, arg):
     found = [t for t in current_titles() if matches(t, [term])]
 
     if found:
+        set_setting(chat_id, "watch_seen", sorted(set(user.get("watch_seen") or []) | {term}))
+
+    if found:
         now = "Showing now:\n" + "\n".join(f"• {html.escape(t)}" for t in found)
     else:
         now = "Not showing right now. You'll get an alert as soon as it appears."
@@ -176,7 +284,9 @@ def handle_watch(chat_id, chat, arg):
     reply(
         chat_id,
         f"👀 Watching \"{html.escape(term)}\".\n\n{now}\n\n"
-        "You'll now only get alerts for your watchlist.\n"
+        "You'll now get full alerts only for your watchlist"
+        + (", plus a heads-up about brand-new movies (/newmovies off to stop).\n"
+           if user.get("new_movies", True) else ".\n")
         + watchlist_text(terms),
     )
 
@@ -234,9 +344,13 @@ def show_day(chat_id, arg, days_ahead, label):
 
     user = get_user(chat_id)
 
-    terms = user.get("watch", []) if user else []
+    show_all = normalize(arg) == "all"
 
-    use_watch = bool(terms) and normalize(arg) != "all"
+    terms = user.get("watch", []) if user and not show_all else []
+
+    formats = user.get("formats", []) if user and not show_all else []
+
+    use_watch = bool(terms)
 
     after = now.hour * 60 + now.minute if days_ahead == 0 else None
 
@@ -249,16 +363,18 @@ def show_day(chat_id, arg, days_ahead, label):
         label,
         matches_watch=(lambda title: matches(title, terms)) if use_watch else None,
         after_minutes=after,
+        format_ok=(lambda f: format_ok(f, formats)) if formats else None,
     )
 
     if text is None:
 
         if not movies:
             text = f"No showtimes listed for {label.lower()} yet."
-        elif use_watch:
+        elif use_watch or formats:
             when = "for the rest of today" if after is not None else label.lower()
+            what = "your watchlist movies" if use_watch else "showtimes in your formats"
             text = (
-                f"None of your watchlist movies are showing {when}.\n"
+                f"None of {what} are showing {when}.\n"
                 f"Send /{label.lower()} all to see everything."
             )
         else:
@@ -267,8 +383,11 @@ def show_day(chat_id, arg, days_ahead, label):
         reply(chat_id, text, buttons if movies else None)
         return
 
-    if use_watch:
-        text += f"\n\n<i>Your watchlist only. /{label.lower()} all shows everything.</i>"
+    if use_watch or formats:
+        what = " and ".join(
+            w for w, on in (("watchlist", use_watch), ("formats", formats)) if on
+        )
+        text += f"\n\n<i>Your {what} only. /{label.lower()} all shows everything.</i>"
 
     reply(chat_id, text, buttons)
 
@@ -374,6 +493,8 @@ HANDLERS = {
     "/today": handle_today,
     "/tomorrow": handle_tomorrow,
     "/stats": handle_stats,
+    "/formats": handle_formats,
+    "/newmovies": handle_newmovies,
 }
 
 

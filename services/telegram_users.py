@@ -2,8 +2,10 @@
 Subscriber list, stored encrypted because data/ is committed to a public
 repo. The key comes from the SUBSCRIBERS_KEY secret (a Fernet key).
 
-Each user: {"chat_id", "username", "first_name", "watch": [terms]}
-An empty or missing "watch" list means: alert me about every movie.
+Each user: {"chat_id", "username", "first_name", "watch": [terms],
+            "formats": [formats], "new_movies": bool}
+See services/watchlist.py for what each setting means; missing settings
+mean the defaults (every movie, every format, new movies on).
 """
 
 import json
@@ -103,8 +105,8 @@ def remove_user(chat_id):
     save_users(users)
 
 
-def set_watch(chat_id, terms):
-    """Replaces a subscriber's watchlist. Returns False if not subscribed."""
+def set_setting(chat_id, key, value):
+    """Sets one subscriber setting. Returns False if not subscribed."""
 
     users = load_users()
 
@@ -112,8 +114,14 @@ def set_watch(chat_id, terms):
 
         if user["chat_id"] == chat_id:
 
-            user["watch"] = terms
+            user[key] = value
             save_users(users)
             return True
 
     return False
+
+
+def set_watch(chat_id, terms):
+    """Replaces a subscriber's watchlist. Returns False if not subscribed."""
+
+    return set_setting(chat_id, "watch", terms)

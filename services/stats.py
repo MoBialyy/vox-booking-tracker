@@ -22,26 +22,31 @@ def load_stats():
         return json.load(f)
 
 
-def summarize(events):
-    """[events] -> "1 new date, 2 movies with new showtimes, 1 removal" """
+LABELS = [
+    ("new_date", "new date", "new dates"),
+    ("movie", "movie with new showtimes", "movies with new showtimes"),
+    ("coming_soon", "coming-soon title", "coming-soon titles"),
+    ("availability", "availability change", "availability changes"),
+    ("removed", "removal", "removals"),
+]
 
-    counts = {"new_date": 0, "movie": 0, "removed": 0}
+
+def summarize(events):
+    """[events] -> "1 new date, 2 movies with new showtimes" """
+
+    counts = {}
 
     for event in events:
-        counts[event["kind"]] += 1
+        counts[event["kind"]] = counts.get(event["kind"], 0) + 1
 
     parts = []
 
-    if counts["new_date"]:
-        parts.append(f"{counts['new_date']} new date{'s' * (counts['new_date'] > 1)}")
+    for kind, one, many in LABELS:
 
-    if counts["movie"]:
-        parts.append(
-            f"{counts['movie']} movie{'s' * (counts['movie'] > 1)} with new showtimes"
-        )
+        n = counts.get(kind, 0)
 
-    if counts["removed"]:
-        parts.append("removals")
+        if n:
+            parts.append(f"{n} {one if n == 1 else many}")
 
     return ", ".join(parts)
 

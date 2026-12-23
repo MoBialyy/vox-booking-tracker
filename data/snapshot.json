@@ -2,6 +2,12 @@
     "2026-12-23": {
         "avengers-doomsday": {
             "title": "Avengers: Doomsday",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
+            },
             "showtimes": {
                 "0047-276980": {
                     "format": "GOLD",
@@ -22,6 +28,12 @@
         },
         "dune-part-three": {
             "title": "Dune: Part Three",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+            },
             "showtimes": {
                 "0047-276769": {
                     "format": "IMAX",
@@ -32,6 +44,12 @@
         },
         "hadoota-arabic": {
             "title": "Hadoota",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "120 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+            },
             "showtimes": {
                 "0047-281552": {
                     "format": "Standard",
@@ -47,6 +65,12 @@
         },
         "lela-bazit-khalis-arabic": {
             "title": "Lela Bazit Khalis",
+            "info": {
+                "rating": "16+",
+                "language": "Arabic",
+                "duration": "105 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+            },
             "showtimes": {
                 "0047-281574": {
                     "format": "Standard",
@@ -57,6 +81,12 @@
         },
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
+            "info": {
+                "rating": "12+",
+                "language": "Arabic",
+                "duration": "95 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
+            },
             "showtimes": {
                 "0047-281580": {
                     "format": "Standard",
@@ -69,6 +99,12 @@
     "2026-12-24": {
         "avengers-doomsday-infinity-vision": {
             "title": "Avengers: Doomsday (Infinity Vision)",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
+            },
             "showtimes": {
                 "0047-281735": {
                     "format": "MAX",
@@ -124,6 +160,12 @@
         },
         "avengers-doomsday": {
             "title": "Avengers: Doomsday",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
+            },
             "showtimes": {
                 "0047-282112": {
                     "format": "GOLD",
@@ -214,6 +256,12 @@
         },
         "dune-part-three": {
             "title": "Dune: Part Three",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+            },
             "showtimes": {
                 "0047-281680": {
                     "format": "IMAX",
@@ -249,6 +297,12 @@
         },
         "jumanji-open-world": {
             "title": "Jumanji: Open World",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "125 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+            },
             "showtimes": {
                 "0047-282085": {
                     "format": "GOLD",
@@ -284,6 +338,12 @@
         },
         "the-angry-birds-movie-3": {
             "title": "The Angry Birds Movie 3",
+            "info": {
+                "rating": "G",
+                "language": "English",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+            },
             "showtimes": {
                 "0047-281874": {
                     "format": "Kids",
@@ -319,6 +379,12 @@
         },
         "hadoota-arabic": {
             "title": "Hadoota",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "120 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+            },
             "showtimes": {
                 "0047-282049": {
                     "format": "Standard",
@@ -369,6 +435,12 @@
         },
         "lela-bazit-khalis-arabic": {
             "title": "Lela Bazit Khalis",
+            "info": {
+                "rating": "16+",
+                "language": "Arabic",
+                "duration": "105 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+            },
             "showtimes": {
                 "0047-281953": {
                     "format": "Standard",
@@ -384,6 +456,12 @@
         },
         "hexed": {
             "title": "Hexed",
+            "info": {
+                "rating": "PG",
+                "language": "English",
+                "duration": "110 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+            },
             "showtimes": {
                 "0047-282014": {
                     "format": "Standard",
@@ -404,6 +482,12 @@
         },
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "90 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
+            },
             "showtimes": {
                 "0047-281952": {
                     "format": "Standard",
@@ -414,6 +498,12 @@
         },
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
+            "info": {
+                "rating": "12+",
+                "language": "Arabic",
+                "duration": "95 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
+            },
             "showtimes": {
                 "0047-281954": {
                     "format": "Standard",
@@ -424,6 +514,12 @@
         },
         "the-angry-birds-movie-3-arabic": {
             "title": "The Angry Birds Movie 3 (Arabic)",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
+            },
             "showtimes": {
                 "0047-281917": {
                     "format": "Standard",
@@ -441,11 +537,17 @@
     "2026-12-25": {
         "avengers-doomsday-infinity-vision": {
             "title": "Avengers: Doomsday (Infinity Vision)",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
+            },
             "showtimes": {
                 "0047-282210": {
                     "format": "MAX",
                     "time": "6:45pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-282210"
+                    "url": null
                 },
                 "0047-281822": {
                     "format": "4DX",
@@ -456,6 +558,12 @@
         },
         "dune-part-three": {
             "title": "Dune: Part Three",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+            },
             "showtimes": {
                 "0047-281684": {
                     "format": "IMAX",
@@ -486,6 +594,12 @@
         },
         "jumanji-open-world": {
             "title": "Jumanji: Open World",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "125 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+            },
             "showtimes": {
                 "0047-282088": {
                     "format": "GOLD",
@@ -531,6 +645,12 @@
         },
         "the-angry-birds-movie-3": {
             "title": "The Angry Birds Movie 3",
+            "info": {
+                "rating": "G",
+                "language": "English",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+            },
             "showtimes": {
                 "0047-281880": {
                     "format": "Kids",
@@ -566,6 +686,12 @@
         },
         "hadoota-arabic": {
             "title": "Hadoota",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "120 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+            },
             "showtimes": {
                 "0047-282054": {
                     "format": "Standard",
@@ -616,6 +742,12 @@
         },
         "lela-bazit-khalis-arabic": {
             "title": "Lela Bazit Khalis",
+            "info": {
+                "rating": "16+",
+                "language": "Arabic",
+                "duration": "105 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+            },
             "showtimes": {
                 "0047-281957": {
                     "format": "Standard",
@@ -631,6 +763,12 @@
         },
         "hexed": {
             "title": "Hexed",
+            "info": {
+                "rating": "PG",
+                "language": "English",
+                "duration": "110 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+            },
             "showtimes": {
                 "0047-282178": {
                     "format": "Standard",
@@ -651,6 +789,12 @@
         },
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "90 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
+            },
             "showtimes": {
                 "0047-281959": {
                     "format": "Standard",
@@ -661,6 +805,12 @@
         },
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
+            "info": {
+                "rating": "12+",
+                "language": "Arabic",
+                "duration": "95 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
+            },
             "showtimes": {
                 "0047-281958": {
                     "format": "Standard",
@@ -671,6 +821,12 @@
         },
         "the-angry-birds-movie-3-arabic": {
             "title": "The Angry Birds Movie 3 (Arabic)",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
+            },
             "showtimes": {
                 "0047-281921": {
                     "format": "Standard",
@@ -688,6 +844,12 @@
     "2026-12-26": {
         "dune-part-three": {
             "title": "Dune: Part Three",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+            },
             "showtimes": {
                 "0047-281688": {
                     "format": "IMAX",
@@ -723,6 +885,12 @@
         },
         "jumanji-open-world": {
             "title": "Jumanji: Open World",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "125 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+            },
             "showtimes": {
                 "0047-282093": {
                     "format": "GOLD",
@@ -768,6 +936,12 @@
         },
         "the-angry-birds-movie-3": {
             "title": "The Angry Birds Movie 3",
+            "info": {
+                "rating": "G",
+                "language": "English",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+            },
             "showtimes": {
                 "0047-281886": {
                     "format": "Kids",
@@ -803,6 +977,12 @@
         },
         "hadoota-arabic": {
             "title": "Hadoota",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "120 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+            },
             "showtimes": {
                 "0047-282059": {
                     "format": "Standard",
@@ -853,6 +1033,12 @@
         },
         "lela-bazit-khalis-arabic": {
             "title": "Lela Bazit Khalis",
+            "info": {
+                "rating": "16+",
+                "language": "Arabic",
+                "duration": "105 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+            },
             "showtimes": {
                 "0047-281963": {
                     "format": "Standard",
@@ -868,6 +1054,12 @@
         },
         "hexed": {
             "title": "Hexed",
+            "info": {
+                "rating": "PG",
+                "language": "English",
+                "duration": "110 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+            },
             "showtimes": {
                 "0047-282182": {
                     "format": "Standard",
@@ -888,6 +1080,12 @@
         },
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "90 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
+            },
             "showtimes": {
                 "0047-281962": {
                     "format": "Standard",
@@ -898,6 +1096,12 @@
         },
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
+            "info": {
+                "rating": "12+",
+                "language": "Arabic",
+                "duration": "95 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
+            },
             "showtimes": {
                 "0047-281964": {
                     "format": "Standard",
@@ -908,6 +1112,12 @@
         },
         "the-angry-birds-movie-3-arabic": {
             "title": "The Angry Birds Movie 3 (Arabic)",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
+            },
             "showtimes": {
                 "0047-281927": {
                     "format": "Standard",
@@ -925,6 +1135,12 @@
     "2026-12-27": {
         "dune-part-three": {
             "title": "Dune: Part Three",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+            },
             "showtimes": {
                 "0047-281692": {
                     "format": "IMAX",
@@ -960,6 +1176,12 @@
         },
         "jumanji-open-world": {
             "title": "Jumanji: Open World",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "125 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+            },
             "showtimes": {
                 "0047-282096": {
                     "format": "GOLD",
@@ -1005,6 +1227,12 @@
         },
         "the-angry-birds-movie-3": {
             "title": "The Angry Birds Movie 3",
+            "info": {
+                "rating": "G",
+                "language": "English",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+            },
             "showtimes": {
                 "0047-281892": {
                     "format": "Kids",
@@ -1040,6 +1268,12 @@
         },
         "hadoota-arabic": {
             "title": "Hadoota",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "120 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+            },
             "showtimes": {
                 "0047-282064": {
                     "format": "Standard",
@@ -1090,6 +1324,12 @@
         },
         "lela-bazit-khalis-arabic": {
             "title": "Lela Bazit Khalis",
+            "info": {
+                "rating": "16+",
+                "language": "Arabic",
+                "duration": "105 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+            },
             "showtimes": {
                 "0047-281967": {
                     "format": "Standard",
@@ -1105,6 +1345,12 @@
         },
         "hexed": {
             "title": "Hexed",
+            "info": {
+                "rating": "PG",
+                "language": "English",
+                "duration": "110 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+            },
             "showtimes": {
                 "0047-282191": {
                     "format": "Standard",
@@ -1125,6 +1371,12 @@
         },
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "90 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
+            },
             "showtimes": {
                 "0047-281969": {
                     "format": "Standard",
@@ -1135,6 +1387,12 @@
         },
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
+            "info": {
+                "rating": "12+",
+                "language": "Arabic",
+                "duration": "95 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
+            },
             "showtimes": {
                 "0047-281968": {
                     "format": "Standard",
@@ -1145,6 +1403,12 @@
         },
         "the-angry-birds-movie-3-arabic": {
             "title": "The Angry Birds Movie 3 (Arabic)",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
+            },
             "showtimes": {
                 "0047-281931": {
                     "format": "Standard",
@@ -1162,6 +1426,12 @@
     "2026-12-28": {
         "dune-part-three": {
             "title": "Dune: Part Three",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+            },
             "showtimes": {
                 "0047-281696": {
                     "format": "IMAX",
@@ -1197,6 +1467,12 @@
         },
         "jumanji-open-world": {
             "title": "Jumanji: Open World",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "125 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+            },
             "showtimes": {
                 "0047-282101": {
                     "format": "GOLD",
@@ -1242,6 +1518,12 @@
         },
         "the-angry-birds-movie-3": {
             "title": "The Angry Birds Movie 3",
+            "info": {
+                "rating": "G",
+                "language": "English",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+            },
             "showtimes": {
                 "0047-281898": {
                     "format": "Kids",
@@ -1277,6 +1559,12 @@
         },
         "hadoota-arabic": {
             "title": "Hadoota",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "120 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+            },
             "showtimes": {
                 "0047-282069": {
                     "format": "Standard",
@@ -1327,6 +1615,12 @@
         },
         "lela-bazit-khalis-arabic": {
             "title": "Lela Bazit Khalis",
+            "info": {
+                "rating": "16+",
+                "language": "Arabic",
+                "duration": "105 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+            },
             "showtimes": {
                 "0047-281973": {
                     "format": "Standard",
@@ -1342,6 +1636,12 @@
         },
         "hexed": {
             "title": "Hexed",
+            "info": {
+                "rating": "PG",
+                "language": "English",
+                "duration": "110 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+            },
             "showtimes": {
                 "0047-282188": {
                     "format": "Standard",
@@ -1362,6 +1662,12 @@
         },
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "90 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
+            },
             "showtimes": {
                 "0047-281972": {
                     "format": "Standard",
@@ -1372,6 +1678,12 @@
         },
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
+            "info": {
+                "rating": "12+",
+                "language": "Arabic",
+                "duration": "95 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
+            },
             "showtimes": {
                 "0047-281974": {
                     "format": "Standard",
@@ -1382,6 +1694,12 @@
         },
         "the-angry-birds-movie-3-arabic": {
             "title": "The Angry Birds Movie 3 (Arabic)",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
+            },
             "showtimes": {
                 "0047-281937": {
                     "format": "Standard",
@@ -1399,6 +1717,12 @@
     "2026-12-29": {
         "dune-part-three": {
             "title": "Dune: Part Three",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+            },
             "showtimes": {
                 "0047-281700": {
                     "format": "IMAX",
@@ -1434,6 +1758,12 @@
         },
         "jumanji-open-world": {
             "title": "Jumanji: Open World",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "125 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+            },
             "showtimes": {
                 "0047-282104": {
                     "format": "GOLD",
@@ -1479,6 +1809,12 @@
         },
         "the-angry-birds-movie-3": {
             "title": "The Angry Birds Movie 3",
+            "info": {
+                "rating": "G",
+                "language": "English",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+            },
             "showtimes": {
                 "0047-281904": {
                     "format": "Kids",
@@ -1514,6 +1850,12 @@
         },
         "hadoota-arabic": {
             "title": "Hadoota",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "120 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+            },
             "showtimes": {
                 "0047-282074": {
                     "format": "Standard",
@@ -1564,6 +1906,12 @@
         },
         "lela-bazit-khalis-arabic": {
             "title": "Lela Bazit Khalis",
+            "info": {
+                "rating": "16+",
+                "language": "Arabic",
+                "duration": "105 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+            },
             "showtimes": {
                 "0047-281977": {
                     "format": "Standard",
@@ -1579,6 +1927,12 @@
         },
         "hexed": {
             "title": "Hexed",
+            "info": {
+                "rating": "PG",
+                "language": "English",
+                "duration": "110 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+            },
             "showtimes": {
                 "0047-282199": {
                     "format": "Standard",
@@ -1599,6 +1953,12 @@
         },
         "bts-world-tour-arirang-in-jakarta-live-viewing": {
             "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
+            "info": {
+                "rating": "R12",
+                "language": "English",
+                "duration": "200 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013816_1793880312324.jpg"
+            },
             "showtimes": {
                 "0047-281676": {
                     "format": "MAX",
@@ -1614,6 +1974,12 @@
         },
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "90 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
+            },
             "showtimes": {
                 "0047-281979": {
                     "format": "Standard",
@@ -1624,6 +1990,12 @@
         },
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
+            "info": {
+                "rating": "12+",
+                "language": "Arabic",
+                "duration": "95 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
+            },
             "showtimes": {
                 "0047-281978": {
                     "format": "Standard",
@@ -1634,6 +2006,12 @@
         },
         "the-angry-birds-movie-3-arabic": {
             "title": "The Angry Birds Movie 3 (Arabic)",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
+            },
             "showtimes": {
                 "0047-281941": {
                     "format": "Standard",
@@ -1651,6 +2029,12 @@
     "2026-12-30": {
         "dune-part-three": {
             "title": "Dune: Part Three",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+            },
             "showtimes": {
                 "0047-281704": {
                     "format": "IMAX",
@@ -1686,6 +2070,12 @@
         },
         "jumanji-open-world": {
             "title": "Jumanji: Open World",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "125 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+            },
             "showtimes": {
                 "0047-282109": {
                     "format": "GOLD",
@@ -1731,6 +2121,12 @@
         },
         "the-angry-birds-movie-3": {
             "title": "The Angry Birds Movie 3",
+            "info": {
+                "rating": "G",
+                "language": "English",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+            },
             "showtimes": {
                 "0047-281910": {
                     "format": "Kids",
@@ -1766,6 +2162,12 @@
         },
         "hadoota-arabic": {
             "title": "Hadoota",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "120 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+            },
             "showtimes": {
                 "0047-282079": {
                     "format": "Standard",
@@ -1816,6 +2218,12 @@
         },
         "lela-bazit-khalis-arabic": {
             "title": "Lela Bazit Khalis",
+            "info": {
+                "rating": "16+",
+                "language": "Arabic",
+                "duration": "105 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+            },
             "showtimes": {
                 "0047-281983": {
                     "format": "Standard",
@@ -1831,6 +2239,12 @@
         },
         "hexed": {
             "title": "Hexed",
+            "info": {
+                "rating": "PG",
+                "language": "English",
+                "duration": "110 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+            },
             "showtimes": {
                 "0047-282196": {
                     "format": "Standard",
@@ -1851,6 +2265,12 @@
         },
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "90 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
+            },
             "showtimes": {
                 "0047-281982": {
                     "format": "Standard",
@@ -1861,6 +2281,12 @@
         },
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
+            "info": {
+                "rating": "12+",
+                "language": "Arabic",
+                "duration": "95 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
+            },
             "showtimes": {
                 "0047-281984": {
                     "format": "Standard",
@@ -1871,6 +2297,12 @@
         },
         "the-angry-birds-movie-3-arabic": {
             "title": "The Angry Birds Movie 3 (Arabic)",
+            "info": {
+                "rating": "G",
+                "language": "Arabic",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
+            },
             "showtimes": {
                 "0047-281947": {
                     "format": "Standard",

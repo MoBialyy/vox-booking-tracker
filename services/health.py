@@ -8,6 +8,7 @@ import html
 import json
 from pathlib import Path
 
+from config import redact
 from services.discord import send_text as send_discord_text
 from services.telegram import send_admin
 
@@ -46,7 +47,7 @@ def _alert(text):
         try:
             send(message)
         except Exception as e:
-            print(f"Health alert failed: {e}")
+            print(f"Health alert failed: {redact(e)}")
 
 
 def record(problems):
@@ -62,7 +63,7 @@ def record(problems):
     if problems:
 
         state["failures"] += 1
-        state["last_error"] = "; ".join(problems)[:500]
+        state["last_error"] = redact("; ".join(problems))[:500]
 
         print(f"Health: failure {state['failures']} in a row: {state['last_error']}")
 

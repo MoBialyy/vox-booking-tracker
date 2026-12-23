@@ -30,3 +30,16 @@ TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_ADMIN_CHAT_ID = os.getenv("TELEGRAM_ADMIN_CHAT_ID")
 
 TELEGRAM_API = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+
+
+def redact(text):
+    """Hides the bot token and Discord webhook in error text before it is
+    printed or saved (data/ is committed to a public repo)."""
+
+    text = str(text)
+
+    for secret in (TELEGRAM_BOT_TOKEN, DISCORD_WEBHOOK):
+        if secret:
+            text = text.replace(secret, "<hidden>")
+
+    return text

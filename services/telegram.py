@@ -2,7 +2,7 @@ import time
 
 import requests
 
-from config import TELEGRAM_API, TELEGRAM_ADMIN_CHAT_ID
+from config import TELEGRAM_API, TELEGRAM_ADMIN_CHAT_ID, redact
 from services.messages import render_telegram
 from services.telegram_users import load_users, remove_user
 
@@ -30,7 +30,7 @@ def _send(chat_id, text, buttons=None):
 
     except requests.RequestException as e:
 
-        print(f"Telegram send failed for {chat_id}: {e}")
+        print(f"Telegram send failed for {chat_id}: {redact(e)}")
         return None
 
 

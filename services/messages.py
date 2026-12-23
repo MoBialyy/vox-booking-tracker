@@ -3,6 +3,8 @@ Turns comparer events into messages.
 
 render_telegram -> list of (html_text, buttons) where buttons is a list
                    of rows of {"text", "url"} for an inline keyboard.
+                   Buttons use links VOX's app claims (/movies/*, /showtimes),
+                   so they open the app when it's installed.
 render_discord  -> list of markdown strings.
 """
 
@@ -11,7 +13,6 @@ from datetime import datetime
 
 from config import BASE_URL, SHOWTIMES_URL
 
-MAX_BUTTONS = 24
 MAX_TEXT = 3800
 MAX_LIST = 25
 
@@ -60,10 +61,6 @@ def _telegram_movie(event):
 
     lines = [f"🎬 <b>{esc(event['title'])}</b> — new showtimes"]
 
-    buttons = []
-
-    many_dates = len(event["dates"]) > 1
-
     for day in event["dates"]:
 
         heading = f"\n<b>{pretty_date(day['date'])}</b>"
@@ -82,27 +79,11 @@ def _telegram_movie(event):
 
             lines.append(f"{esc(screen_format)}: {times}")
 
-            for s in showtimes:
+    # VOX's app claims /movies/* links, so on a phone with the app
+    # installed this opens the movie in the app (booking links don't).
+    button = {"text": "Open in VOX app", "url": movie_url(event["slug"])}
 
-                if not s["url"]:
-                    continue
-
-                label = f"{s['format']} {s['time']}"
-
-                if many_dates:
-                    label = f"{pretty_date(day['date'])[4:]} · {label}"
-
-                buttons.append({"text": label, "url": s["url"]})
-
-    per_row = 2 if many_dates else 3
-
-    if len(buttons) > MAX_BUTTONS:
-        buttons = buttons[: MAX_BUTTONS - 1]
-        buttons.append({"text": "More times", "url": movie_url(event["slug"])})
-
-    rows = [buttons[i : i + per_row] for i in range(0, len(buttons), per_row)]
-
-    return _clip("\n".join(lines)), rows
+    return _clip("\n".join(lines)), [[button]]
 
 
 def _telegram_new_date(event):

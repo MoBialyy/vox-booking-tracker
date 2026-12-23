@@ -1,5 +1,6 @@
 import traceback
 
+from config import redact
 from services import health
 from services.comparer import compare_snapshots, is_legacy
 from services.discord import send_notification
@@ -14,8 +15,8 @@ def run(problems):
     try:
         check_updates()
     except Exception as e:
-        print(f"Telegram update error: {e}")
-        problems.append(f"Telegram commands could not be read ({e})")
+        print(f"Telegram update error: {redact(e)}")
+        problems.append(f"Telegram commands could not be read ({redact(e)})")
 
     old_snapshot = load_snapshot()
 
@@ -59,12 +60,12 @@ def run(problems):
         try:
             send_notification(events)      # Discord
         except Exception as e:
-            print(f"Discord error: {e}")
+            print(f"Discord error: {redact(e)}")
 
         try:
             send_telegram(events)          # Telegram
         except Exception as e:
-            print(f"Telegram error: {e}")
+            print(f"Telegram error: {redact(e)}")
 
     else:
 
@@ -83,8 +84,8 @@ def main():
         run(problems)
     except Exception as e:
         crashed = e
-        traceback.print_exc()
-        problems.append(f"Crash: {type(e).__name__}: {e}")
+        print(redact(traceback.format_exc()))
+        problems.append(f"Crash: {type(e).__name__}: {redact(e)}")
 
     health.record(problems)
 

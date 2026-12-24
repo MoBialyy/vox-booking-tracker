@@ -35,11 +35,6 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
             },
             "showtimes": {
-                "0047-281764": {
-                    "format": "Standard",
-                    "time": "7:30pm",
-                    "url": null
-                },
                 "0047-281988": {
                     "format": "Standard",
                     "time": "8:00pm",
@@ -66,11 +61,6 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
             },
             "showtimes": {
-                "0047-281682": {
-                    "format": "IMAX",
-                    "time": "7:30pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281682"
-                },
                 "0047-281683": {
                     "format": "IMAX",
                     "time": "11:00pm",
@@ -132,7 +122,7 @@
                 "0047-282052": {
                     "format": "Standard",
                     "time": "8:15pm",
-                    "url": null
+                    "url": "https://egy.voxcinemas.com/booking/0047-282052"
                 },
                 "0047-282017": {
                     "format": "Standard",
@@ -212,22 +202,6 @@
                     "format": "Standard",
                     "time": "11:45pm",
                     "url": "https://egy.voxcinemas.com/booking/0047-282221"
-                }
-            }
-        },
-        "the-angry-birds-movie-3-arabic": {
-            "title": "The Angry Birds Movie 3 (Arabic)",
-            "info": {
-                "rating": "G",
-                "language": "Arabic",
-                "duration": "100 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
-            },
-            "showtimes": {
-                "0047-281919": {
-                    "format": "Standard",
-                    "time": "7:30pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281919"
                 }
             }
         }

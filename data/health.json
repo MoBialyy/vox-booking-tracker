@@ -1,5 +1,5 @@
 {
-    "failures": 0,
+    "failures": 1,
     "alerted": false,
-    "last_error": ""
+    "last_error": "Telegram commands could not be read (429 Client Error: Too Many Requests for url: https://api.telegram.org/bot<hidden>/getUpdates?offset=107232749&timeout=0)"
 }

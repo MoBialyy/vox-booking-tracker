@@ -149,23 +149,7 @@
                 "0047-281920": {
                     "format": "Standard",
                     "time": "10:00pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281920"
-                }
-            }
-        },
-        "matloub-3a2eleyain-arabic": {
-            "title": "Matloub 3a2eleyain",
-            "info": {
-                "rating": "12+",
-                "language": "Arabic",
-                "duration": "95 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
-            },
-            "showtimes": {
-                "0047-281954": {
-                    "format": "Standard",
-                    "time": "9:00pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281954"
+                    "url": null
                 }
             }
         },

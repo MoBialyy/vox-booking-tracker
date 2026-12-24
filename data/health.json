@@ -1,5 +1,5 @@
 {
-    "failures": 2,
+    "failures": 0,
     "alerted": false,
-    "last_error": "VOX unreachable (HTTP Error 403: )"
+    "last_error": ""
 }

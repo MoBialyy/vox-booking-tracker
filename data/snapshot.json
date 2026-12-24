@@ -1538,6 +1538,168 @@
         }
     },
     "2026-12-29": {
+        "avengers-doomsday-infinity-vision": {
+            "title": "Avengers: Doomsday (Infinity Vision)",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
+            },
+            "showtimes": {
+                "0047-281755": {
+                    "format": "MAX",
+                    "time": "10:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281755"
+                },
+                "0047-281756": {
+                    "format": "MAX",
+                    "time": "6:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281756"
+                },
+                "0047-281757": {
+                    "format": "MAX",
+                    "time": "10:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281757"
+                },
+                "0047-281833": {
+                    "format": "4DX",
+                    "time": "2:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281833"
+                },
+                "0047-281834": {
+                    "format": "4DX",
+                    "time": "6:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281834"
+                },
+                "0047-281835": {
+                    "format": "4DX",
+                    "time": "10:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281835"
+                },
+                "0047-281728": {
+                    "format": "Standard",
+                    "time": "10:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281728"
+                },
+                "0047-281729": {
+                    "format": "Standard",
+                    "time": "6:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281729"
+                },
+                "0047-281730": {
+                    "format": "Standard",
+                    "time": "10:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281730"
+                }
+            }
+        },
+        "avengers-doomsday": {
+            "title": "Avengers: Doomsday",
+            "info": {
+                "rating": "12+",
+                "language": "English",
+                "duration": "150 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
+            },
+            "showtimes": {
+                "0047-282132": {
+                    "format": "GOLD",
+                    "time": "11:30am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282132"
+                },
+                "0047-282160": {
+                    "format": "GOLD",
+                    "time": "12:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282160"
+                },
+                "0047-282133": {
+                    "format": "GOLD",
+                    "time": "3:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282133"
+                },
+                "0047-282161": {
+                    "format": "GOLD",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282161"
+                },
+                "0047-282134": {
+                    "format": "GOLD",
+                    "time": "7:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282134"
+                },
+                "0047-282162": {
+                    "format": "GOLD",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282162"
+                },
+                "0047-282135": {
+                    "format": "GOLD",
+                    "time": "10:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282135"
+                },
+                "0047-282163": {
+                    "format": "GOLD",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282163"
+                },
+                "0047-282200": {
+                    "format": "Standard",
+                    "time": "11:00am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282200"
+                },
+                "0047-281810": {
+                    "format": "Standard",
+                    "time": "11:45am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281810"
+                },
+                "0047-281782": {
+                    "format": "Standard",
+                    "time": "12:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281782"
+                },
+                "0047-281811": {
+                    "format": "Standard",
+                    "time": "3:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281811"
+                },
+                "0047-281783": {
+                    "format": "Standard",
+                    "time": "3:45pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281783"
+                },
+                "0047-282197": {
+                    "format": "Standard",
+                    "time": "4:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282197"
+                },
+                "0047-281812": {
+                    "format": "Standard",
+                    "time": "7:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281812"
+                },
+                "0047-281784": {
+                    "format": "Standard",
+                    "time": "7:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281784"
+                },
+                "0047-281813": {
+                    "format": "Standard",
+                    "time": "11:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281813"
+                },
+                "0047-281785": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281785"
+                },
+                "0047-282198": {
+                    "format": "Standard",
+                    "time": "11:15pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282198"
+                }
+            }
+        },
         "dune-part-three": {
             "title": "Dune: Part Three",
             "info": {
@@ -1795,6 +1957,27 @@
                 }
             }
         },
+        "king-hindi": {
+            "title": "King",
+            "info": {
+                "rating": "16+",
+                "language": "Hindi",
+                "duration": "210 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
+            },
+            "showtimes": {
+                "0047-281976": {
+                    "format": "Standard",
+                    "time": "11:15am",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281976"
+                },
+                "0047-281945": {
+                    "format": "Standard",
+                    "time": "10:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281945"
+                }
+            }
+        },
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
             "info": {
@@ -1824,6 +2007,27 @@
                     "format": "Standard",
                     "time": "6:30pm",
                     "url": "https://egy.voxcinemas.com/booking/0047-281978"
+                }
+            }
+        },
+        "al-deif-11-arabic": {
+            "title": "Al Deif 11",
+            "info": {
+                "rating": "18TC",
+                "language": "Arabic",
+                "duration": "100 min",
+                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013977_1798000701539.jpg"
+            },
+            "showtimes": {
+                "0047-282231": {
+                    "format": "Standard",
+                    "time": "2:00pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282231"
+                },
+                "0047-282230": {
+                    "format": "Standard",
+                    "time": "8:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282230"
                 }
             }
         },

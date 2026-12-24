@@ -16,38 +16,6 @@
                 }
             }
         },
-        "hadoota-arabic": {
-            "title": "Hadoota",
-            "info": {
-                "rating": "G",
-                "language": "Arabic",
-                "duration": "120 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
-            },
-            "showtimes": {
-                "0047-282018": {
-                    "format": "Standard",
-                    "time": "11:30pm",
-                    "url": null
-                }
-            }
-        },
-        "lela-bazit-khalis-arabic": {
-            "title": "Lela Bazit Khalis",
-            "info": {
-                "rating": "16+",
-                "language": "Arabic",
-                "duration": "105 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
-            },
-            "showtimes": {
-                "0047-281955": {
-                    "format": "Standard",
-                    "time": "11:30pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281955"
-                }
-            }
-        },
         "al-deif-11-arabic": {
             "title": "Al Deif 11",
             "info": {

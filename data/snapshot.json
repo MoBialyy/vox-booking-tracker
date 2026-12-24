@@ -12,7 +12,7 @@
                 "0047-281736": {
                     "format": "MAX",
                     "time": "3:00pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281736"
+                    "url": null
                 },
                 "0047-281737": {
                     "format": "MAX",
@@ -29,10 +29,15 @@
                     "time": "10:15pm",
                     "url": null
                 },
+                "0047-281709": {
+                    "format": "Standard",
+                    "time": "2:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-281709"
+                },
                 "0047-281710": {
                     "format": "Standard",
                     "time": "6:15pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281710"
+                    "url": null
                 },
                 "0047-281711": {
                     "format": "Standard",
@@ -147,10 +152,15 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
             },
             "showtimes": {
+                "0047-282085": {
+                    "format": "GOLD",
+                    "time": "2:30pm",
+                    "url": null
+                },
                 "0047-282168": {
                     "format": "4DX",
                     "time": "3:15pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-282168"
+                    "url": null
                 },
                 "0047-281841": {
                     "format": "Standard",
@@ -209,6 +219,11 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
             },
             "showtimes": {
+                "0047-282015": {
+                    "format": "Standard",
+                    "time": "2:30pm",
+                    "url": "https://egy.voxcinemas.com/booking/0047-282015"
+                },
                 "0047-282051": {
                     "format": "Standard",
                     "time": "5:15pm",

@@ -109,11 +109,6 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
             },
             "showtimes": {
-                "0047-282017": {
-                    "format": "Standard",
-                    "time": "8:30pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-282017"
-                },
                 "0047-282053": {
                     "format": "Standard",
                     "time": "11:15pm",
@@ -170,7 +165,7 @@
                 "0047-281954": {
                     "format": "Standard",
                     "time": "9:00pm",
-                    "url": null
+                    "url": "https://egy.voxcinemas.com/booking/0047-281954"
                 }
             }
         },

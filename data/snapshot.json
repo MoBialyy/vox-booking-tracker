@@ -3,7 +3,7 @@
         "avengers-doomsday-infinity-vision": {
             "title": "Avengers: Doomsday (Infinity Vision)",
             "info": {
-                "rating": "12+",
+                "rating": "18TC",
                 "language": "English",
                 "duration": "150 min",
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -12,7 +12,7 @@
                 "0047-281736": {
                     "format": "MAX",
                     "time": "3:00pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281736"
+                    "url": null
                 },
                 "0047-281737": {
                     "format": "MAX",
@@ -49,7 +49,7 @@
         "avengers-doomsday": {
             "title": "Avengers: Doomsday",
             "info": {
-                "rating": "12+",
+                "rating": "18TC",
                 "language": "English",
                 "duration": "150 min",
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -74,11 +74,6 @@
                     "format": "GOLD",
                     "time": "7:00pm",
                     "url": null
-                },
-                "0047-281986": {
-                    "format": "Standard",
-                    "time": "1:45pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281986"
                 },
                 "0047-281791": {
                     "format": "Standard",
@@ -120,7 +115,7 @@
         "dune-part-three": {
             "title": "Dune: Part Three",
             "info": {
-                "rating": "12+",
+                "rating": "18TC",
                 "language": "English",
                 "duration": "150 min",
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
@@ -151,7 +146,7 @@
         "jumanji-open-world": {
             "title": "Jumanji: Open World",
             "info": {
-                "rating": "12+",
+                "rating": "18TC",
                 "language": "English",
                 "duration": "125 min",
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -198,11 +193,6 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
             },
             "showtimes": {
-                "0047-281875": {
-                    "format": "Kids",
-                    "time": "1:45pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281875"
-                },
                 "0047-281876": {
                     "format": "Kids",
                     "time": "4:15pm",
@@ -228,7 +218,7 @@
         "hadoota-arabic": {
             "title": "Hadoota",
             "info": {
-                "rating": "G",
+                "rating": "18TC",
                 "language": "Arabic",
                 "duration": "120 min",
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
@@ -237,7 +227,7 @@
                 "0047-282050": {
                     "format": "Standard",
                     "time": "2:15pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-282050"
+                    "url": null
                 },
                 "0047-282015": {
                     "format": "Standard",
@@ -300,7 +290,7 @@
         "hexed": {
             "title": "Hexed",
             "info": {
-                "rating": "PG",
+                "rating": "18TC",
                 "language": "English",
                 "duration": "110 min",
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
@@ -316,7 +306,7 @@
         "wala-kan-ala-el-bal-arabic": {
             "title": "Wala Kan Ala El-Bal",
             "info": {
-                "rating": "G",
+                "rating": "18TC",
                 "language": "Arabic",
                 "duration": "90 min",
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
@@ -332,7 +322,7 @@
         "matloub-3a2eleyain-arabic": {
             "title": "Matloub 3a2eleyain",
             "info": {
-                "rating": "12+",
+                "rating": "18TC",
                 "language": "Arabic",
                 "duration": "95 min",
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"

@@ -18,11 +18,6 @@
                     "format": "4DX",
                     "time": "10:15pm",
                     "url": null
-                },
-                "0047-281711": {
-                    "format": "Standard",
-                    "time": "10:00pm",
-                    "url": null
                 }
             }
         },
@@ -129,22 +124,6 @@
                     "format": "Standard",
                     "time": "11:30pm",
                     "url": "https://egy.voxcinemas.com/booking/0047-281955"
-                }
-            }
-        },
-        "king-hindi": {
-            "title": "King",
-            "info": {
-                "rating": "16+",
-                "language": "Hindi",
-                "duration": "210 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
-            },
-            "showtimes": {
-                "0047-281920": {
-                    "format": "Standard",
-                    "time": "10:00pm",
-                    "url": null
                 }
             }
         },

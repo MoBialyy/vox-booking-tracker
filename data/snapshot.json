@@ -101,12 +101,6 @@
                         "format": "Kids",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281885"
-                    },
-                    "0047-281884": {
-                        "format": "Kids",
-                        "time": "9:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281884",
-                        "missing": 4
                     }
                 }
             },
@@ -161,24 +155,6 @@
                         "time": "10:00pm",
                         "url": null,
                         "announced": true
-                    }
-                }
-            },
-            "wala-kan-ala-el-bal-arabic": {
-                "title": "Wala Kan Ala El-Bal",
-                "info": {
-                    "rating": "G",
-                    "language": "Arabic",
-                    "duration": "90 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
-                },
-                "showtimes": {
-                    "0047-281959": {
-                        "format": "Standard",
-                        "time": "9:05pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
                     }
                 }
             }

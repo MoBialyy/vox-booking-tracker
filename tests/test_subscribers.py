@@ -40,8 +40,10 @@ def test_file_is_encrypted():
     raw = Path("data/telegram_users.enc").read_bytes()
 
     assert b"someone" not in raw and b"1039" not in raw
-    assert users.load_users() == [{"chat_id": 1039, "username": "someone",
-                                   "first_name": "Mo", "watch": []}]
+    assert users.load_users() == [{"chat_id": 1039, "username": "someone", "first_name": "Mo",
+                                   "cinemas": ["city-centre-almaza", "mall-of-egypt",
+                                               "city-centre-alexandria"],
+                                   "lang": "en", "watch": []}]
 
 
 def test_plain_text_file_is_converted():

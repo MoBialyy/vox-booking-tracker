@@ -2,8 +2,9 @@
 Subscriber list, stored encrypted because data/ is committed to a public
 repo. The key comes from the SUBSCRIBERS_KEY secret (a Fernet key).
 
-Each user: {"chat_id", "username", "first_name", "watch": [terms],
-            "formats": [formats], "new_movies": bool}
+Each user: {"chat_id", "username", "first_name", "cinemas": [slugs],
+            "watch": [terms], "formats": [formats], "new_movies": bool,
+            "lang": "en" | "ar"}
 See services/watchlist.py for what each setting means; missing settings
 mean the defaults (every movie, every format, new movies on).
 """
@@ -13,7 +14,7 @@ from pathlib import Path
 
 from cryptography.fernet import Fernet
 
-from config import SUBSCRIBERS_KEY
+from config import CINEMA_SLUGS, SUBSCRIBERS_KEY
 
 USERS_FILE = Path("data/telegram_users.enc")
 
@@ -71,7 +72,8 @@ def get_user(chat_id):
     return None
 
 
-def add_user(chat_id, username, first_name):
+def add_user(chat_id, username, first_name, lang="en"):
+    """New subscribers follow every cinema until they choose with /cinemas."""
 
     users = load_users()
 
@@ -85,6 +87,8 @@ def add_user(chat_id, username, first_name):
             "chat_id": chat_id,
             "username": username,
             "first_name": first_name,
+            "cinemas": list(CINEMA_SLUGS),
+            "lang": lang,
             "watch": [],
         }
     )

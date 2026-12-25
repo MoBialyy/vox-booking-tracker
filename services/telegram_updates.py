@@ -5,35 +5,19 @@ from pathlib import Path
 
 import requests
 
-from config import TELEGRAM_API, CINEMA, TELEGRAM_ADMIN_CHAT_ID
+from config import CINEMAS, CINEMA_SLUGS, TELEGRAM_ADMIN_CHAT_ID, TELEGRAM_API
 from services import health
-from services.messages import pretty_date, render_day
-from services.stats import load_stats
+from services.i18n import cinema_name, join_list, lang_of, pretty_date, t
+from services.messages import render_day
 from services.snapshot import CAIRO
-from services.storage import load_snapshot
-from services.telegram_users import add_user, remove_user, get_user, set_watch, set_setting, load_users
-from services.watchlist import format_ok, matches, normalize
+from services.stats import load_stats
+from services.storage import all_days, load_snapshot
+from services.telegram_users import add_user, get_user, load_users, remove_user, set_setting, set_watch
+from services.watchlist import format_ok, matches, normalize, user_cinemas
 
 OFFSET_FILE = Path("data/telegram_offset.json")
 
 MAX_WATCH = 20
-
-COMMANDS = (
-    "<b>Alerts</b>\n"
-    "/start  Turn alerts on\n"
-    "/stop  Turn alerts off\n"
-    "/status  Your settings\n"
-    "\n"
-    "<b>Showtimes</b>\n"
-    "/today  ·  /tomorrow  Add \"all\" to skip your filters\n"
-    "\n"
-    "<b>Filters</b>\n"
-    "/watch dune  Only alert me about this movie\n"
-    "/unwatch dune  Remove it (/unwatch all for every movie)\n"
-    "/list  Your watchlist\n"
-    "/formats imax 4dx  Only these formats (/formats all to reset)\n"
-    "/newmovies on|off  Hear about new movies with a watchlist"
-)
 
 
 def load_offset():
@@ -69,25 +53,15 @@ def reply(chat_id, text, buttons=None):
     )
 
 
-def current_titles():
-    """All movie titles in the latest snapshot."""
+def lang_for(chat_id, chat):
+    """The subscriber's language, or their Telegram app's language if not subscribed."""
 
-    titles = []
+    user = get_user(chat_id)
 
-    for movies in load_snapshot().values():
-        for movie in movies.values():
-            if isinstance(movie, dict) and movie["title"] not in titles:
-                titles.append(movie["title"])
+    if user and user.get("lang"):
+        return lang_of(user["lang"])
 
-    return titles
-
-
-def watchlist_text(terms):
-
-    if not terms:
-        return "Watchlist   All movies"
-
-    return "Watchlist   " + ", ".join(html.escape(t) for t in terms)
+    return "ar" if str(chat.get("language_code") or "").startswith("ar") else "en"
 
 
 def card(lines):
@@ -96,60 +70,17 @@ def card(lines):
     return "<blockquote>" + "\n".join(lines) + "</blockquote>"
 
 
-def handle_start(chat_id, chat, arg):
+def current_titles():
+    """All movie titles in the latest snapshot, every cinema."""
 
-    add_user(
-        chat_id=chat_id,
-        username=chat.get("username"),
-        first_name=chat.get("first_name"),
-    )
+    titles = []
 
-    reply(
-        chat_id,
-        "<b>You're in</b>\n"
-        f"Alerts for new showtimes at VOX {CINEMA['name']}.\n\n"
-        f"{COMMANDS}",
-    )
+    for _, _, movies in all_days(load_snapshot()):
+        for movie in movies.values():
+            if isinstance(movie, dict) and movie["title"] not in titles:
+                titles.append(movie["title"])
 
-
-def handle_stop(chat_id, chat, arg):
-
-    remove_user(chat_id)
-
-    reply(
-        chat_id,
-        "<b>Alerts off</b>\n"
-        "Send /start anytime to turn them back on.",
-    )
-
-
-def handle_status(chat_id, chat, arg):
-
-    user = get_user(chat_id)
-
-    if not user:
-        reply(chat_id, "<b>Alerts off</b>\nSend /start to turn them on.")
-        return
-
-    reply(
-        chat_id,
-        "<b>Your alerts</b>\n"
-        + card([
-            "Alerts   On",
-            watchlist_text(user.get("watch", [])),
-            formats_text(user.get("formats", [])),
-            "New movies   " + ("On" if user.get("new_movies", True) else "Off"),
-        ])
-        + f"\nVOX {CINEMA['name']} · next 14 days",
-    )
-
-
-def formats_text(formats):
-
-    if not formats:
-        return "Formats   All"
-
-    return "Formats   " + ", ".join(html.escape(f) for f in formats)
+    return titles
 
 
 def known_formats():
@@ -157,7 +88,7 @@ def known_formats():
 
     found = set()
 
-    for movies in load_snapshot().values():
+    for _, _, movies in all_days(load_snapshot()):
         for movie in movies.values():
             if isinstance(movie, dict):
                 found.update(s["format"] for s in movie["showtimes"].values())
@@ -165,31 +96,189 @@ def known_formats():
     return sorted(found)
 
 
-def handle_formats(chat_id, chat, arg):
+def watchlist_text(terms, lang):
+
+    value = join_list([html.escape(term) for term in terms], lang) if terms else t(lang, "all_movies")
+
+    return t(lang, "row_watchlist", value=value)
+
+
+def formats_text(formats, lang):
+
+    value = join_list([html.escape(f) for f in formats], lang) if formats else t(lang, "all_formats")
+
+    return t(lang, "row_formats", value=value)
+
+
+def cinemas_text(slugs, lang):
+
+    return t(lang, "row_cinemas", value=join_list([cinema_name(s, lang) for s in slugs], lang))
+
+
+def all_cinema_names(lang):
+
+    return join_list([cinema_name(s, lang, short=False) for s in CINEMA_SLUGS], lang)
+
+
+def handle_start(chat_id, chat, arg):
+
+    lang = lang_for(chat_id, chat)
+
+    add_user(
+        chat_id=chat_id,
+        username=chat.get("username"),
+        first_name=chat.get("first_name"),
+        lang=lang,
+    )
+
+    names = join_list([cinema_name(s, lang) for s in user_cinemas(get_user(chat_id))], lang)
+
+    reply(
+        chat_id,
+        f"<b>{t(lang, 'welcome')}</b>\n"
+        f"{html.escape(t(lang, 'welcome_body', cinemas=names))}\n\n"
+        f"{t(lang, 'commands')}",
+    )
+
+
+def handle_stop(chat_id, chat, arg):
+
+    lang = lang_for(chat_id, chat)
+
+    remove_user(chat_id)
+
+    reply(chat_id, f"<b>{t(lang, 'alerts_off')}</b>\n{t(lang, 'alerts_off_body')}")
+
+
+def handle_status(chat_id, chat, arg):
+
+    lang = lang_for(chat_id, chat)
 
     user = get_user(chat_id)
 
     if not user:
-        reply(chat_id, "Send /start first to subscribe.")
+        reply(chat_id, f"<b>{t(lang, 'alerts_off')}</b>\n{t(lang, 'start_first')}")
+        return
+
+    reply(
+        chat_id,
+        f"<b>{t(lang, 'your_alerts')}</b>\n"
+        + card([
+            t(lang, "row_alerts"),
+            cinemas_text(user_cinemas(user), lang),
+            watchlist_text(user.get("watch", []), lang),
+            formats_text(user.get("formats", []), lang),
+            t(lang, "row_new_movies", value=t(lang, "on" if user.get("new_movies", True) else "off")),
+            t(lang, "row_language"),
+        ])
+        + "\n" + t(lang, "next_14_days"),
+    )
+
+
+def choose_cinemas(text):
+    """
+    "almaza mall" -> (["city-centre-almaza", "mall-of-egypt"], []).
+    Multi-word names ("mall of egypt") are matched first; anything left
+    over is returned as unknown words.
+    """
+
+    rest = f" {normalize(text)} "
+
+    chosen = []
+
+    aliases = sorted(
+        ((normalize(alias), cinema["slug"]) for cinema in CINEMAS for alias in cinema["aliases"]),
+        key=lambda pair: -len(pair[0]),
+    )
+
+    for alias, slug in aliases:
+        if alias and f" {alias} " in rest:
+            rest = rest.replace(f" {alias} ", " ")
+            if slug not in chosen:
+                chosen.append(slug)
+
+    return [s for s in CINEMA_SLUGS if s in chosen], rest.split()
+
+
+def handle_cinemas(chat_id, chat, arg):
+
+    lang = lang_for(chat_id, chat)
+
+    user = get_user(chat_id)
+
+    if not user:
+        reply(chat_id, t(lang, "start_first"))
+        return
+
+    words = normalize(arg).split()
+
+    if not words:
+
+        options = [
+            f"{n}. {html.escape(cinema_name(c['slug'], lang, short=False))}"
+            + (f"   {t(lang, 'selected')}" if c["slug"] in user_cinemas(user) else "")
+            for n, c in enumerate(CINEMAS, start=1)
+        ]
+
+        reply(
+            chat_id,
+            f"<b>{t(lang, 'cinemas_title')}</b>\n"
+            + card(options)
+            + "\n" + t(lang, "cinemas_help"),
+        )
+        return
+
+    if words in (["all"], ["الكل"]):
+        chosen, unknown = list(CINEMA_SLUGS), []
+    else:
+        chosen, unknown = choose_cinemas(arg)
+
+    if unknown or not chosen:
+        reply(
+            chat_id,
+            t(lang, "cinemas_unknown", words=html.escape(", ".join(unknown) or arg.strip()))
+            + "\n" + t(lang, "cinemas_help"),
+        )
+        return
+
+    set_setting(chat_id, "cinemas", chosen)
+
+    reply(
+        chat_id,
+        f"<b>{t(lang, 'cinemas_title')}</b>\n"
+        + card([cinemas_text(chosen, lang)])
+        + "\n" + t(lang, "cinemas_saved"),
+    )
+
+
+def handle_formats(chat_id, chat, arg):
+
+    lang = lang_for(chat_id, chat)
+
+    user = get_user(chat_id)
+
+    if not user:
+        reply(chat_id, t(lang, "start_first"))
         return
 
     available = known_formats()
+
+    available_text = t(lang, "row_available", value=", ".join(html.escape(f) for f in available))
 
     words = normalize(arg).split()
 
     if not words:
         reply(
             chat_id,
-            "<b>Formats</b>\n"
-            + card([formats_text(user.get("formats", [])),
-                    "Available   " + ", ".join(html.escape(f) for f in available)])
-            + "\nExample: /formats imax 4dx\n/formats all for every format",
+            f"<b>{t(lang, 'formats_title')}</b>\n"
+            + card([formats_text(user.get("formats", []), lang), available_text])
+            + "\n" + t(lang, "formats_help"),
         )
         return
 
-    if words == ["all"]:
+    if words in (["all"], ["الكل"]):
         set_setting(chat_id, "formats", [])
-        reply(chat_id, "<b>Formats</b>\nEvery format again.")
+        reply(chat_id, f"<b>{t(lang, 'formats_title')}</b>\n{t(lang, 'formats_all')}")
         return
 
     by_name = {normalize(f): f for f in available}
@@ -200,8 +289,7 @@ def handle_formats(chat_id, chat, arg):
     if unknown:
         reply(
             chat_id,
-            f"I don't know: {html.escape(', '.join(unknown))}\n"
-            "Available   " + ", ".join(html.escape(f) for f in available),
+            t(lang, "cinemas_unknown", words=html.escape(", ".join(unknown))) + "\n" + available_text,
         )
         return
 
@@ -211,161 +299,207 @@ def handle_formats(chat_id, chat, arg):
 
     reply(
         chat_id,
-        "<b>Formats</b>\n" + card([formats_text(chosen)])
-        + "\nAlerts and /today now only show these formats.",
+        f"<b>{t(lang, 'formats_title')}</b>\n"
+        + card([formats_text(chosen, lang)])
+        + "\n" + t(lang, "formats_saved"),
     )
 
 
 def handle_newmovies(chat_id, chat, arg):
 
+    lang = lang_for(chat_id, chat)
+
     user = get_user(chat_id)
 
     if not user:
-        reply(chat_id, "Send /start first to subscribe.")
+        reply(chat_id, t(lang, "start_first"))
         return
 
     choice = normalize(arg)
 
     if choice not in ("on", "off"):
-        state = "on" if user.get("new_movies", True) else "off"
+        state = t(lang, "on" if user.get("new_movies", True) else "off")
         reply(
             chat_id,
-            "<b>New movies</b>\n" + card([f"New movies   {state.capitalize()}"])
-            + "\nWhen on, a watchlist doesn't hide brand-new movies or coming-soon "
-            "titles.\n/newmovies on or /newmovies off",
+            f"<b>{t(lang, 'newmovies_title')}</b>\n"
+            + card([t(lang, "row_new_movies", value=state)])
+            + "\n" + t(lang, "newmovies_help"),
         )
         return
 
     set_setting(chat_id, "new_movies", choice == "on")
 
-    if choice == "on":
-        text = "<b>New movies on</b>\nYou'll hear about brand-new movies even with a watchlist."
-    else:
-        text = "<b>New movies off</b>\nWith a watchlist you'll only hear about watched movies."
+    reply(chat_id, t(lang, "newmovies_on" if choice == "on" else "newmovies_off"))
 
-    reply(chat_id, text)
+
+def handle_lang(chat_id, chat, arg):
+
+    lang = lang_for(chat_id, chat)
+
+    choice = normalize(arg)
+
+    aliases = {
+        "en": "en", "english": "en", "انجليزي": "en", "الإنجليزية": "en",
+        "ar": "ar", "arabic": "ar", "عربي": "ar", "العربية": "ar",
+    }
+
+    if choice not in aliases:
+        reply(chat_id, t(lang, "lang_help"))
+        return
+
+    lang = aliases[choice]
+
+    if get_user(chat_id):
+        set_setting(chat_id, "lang", lang)
+        reply(chat_id, t(lang, "lang_set"))
+    else:
+        reply(chat_id, t(lang, "lang_set") + "\n\n" + t(lang, "start_first"))
 
 
 def handle_help(chat_id, chat, arg):
 
-    reply(chat_id, f"<b>VOX Booking Tracker</b>\nVOX {CINEMA['name']}\n\n{COMMANDS}")
+    lang = lang_for(chat_id, chat)
+
+    reply(
+        chat_id,
+        f"<b>{t(lang, 'bot_name')}</b>\n"
+        f"{html.escape(t(lang, 'cinemas_line', cinemas=all_cinema_names(lang)))}\n\n"
+        f"{t(lang, 'commands')}",
+    )
 
 
 def handle_watch(chat_id, chat, arg):
 
+    lang = lang_for(chat_id, chat)
+
     user = get_user(chat_id)
 
     if not user:
-        reply(chat_id, "Send /start first to subscribe.")
+        reply(chat_id, t(lang, "start_first"))
         return
 
     term = " ".join(arg.split())
 
     if not normalize(term):
-        reply(chat_id, "Tell me which movie, for example:\n/watch dune")
+        reply(chat_id, t(lang, "watch_which"))
         return
 
     terms = user.get("watch", [])
 
-    if any(normalize(t) == normalize(term) for t in terms):
-        reply(chat_id, f"You're already watching \"{html.escape(term)}\".")
+    if any(normalize(existing) == normalize(term) for existing in terms):
+        reply(chat_id, t(lang, "watch_already", term=html.escape(term)))
         return
 
     if len(terms) >= MAX_WATCH:
-        reply(chat_id, f"Your watchlist is full ({MAX_WATCH}). Use /unwatch first.")
+        reply(chat_id, t(lang, "watch_full", n=MAX_WATCH))
         return
 
     terms = terms + [term]
 
     set_watch(chat_id, terms)
 
-    found = [t for t in current_titles() if matches(t, [term])]
+    found = [title for title in current_titles() if matches(title, [term])]
 
     if found:
         set_setting(chat_id, "watch_seen", sorted(set(user.get("watch_seen") or []) | {term}))
-
-    if found:
-        now = "Showing now\n" + card([html.escape(t) for t in found])
+        now = t(lang, "showing_now") + "\n" + card([html.escape(title) for title in found])
     else:
-        now = "Not showing yet. You'll get an alert as soon as it appears.\n"
+        now = t(lang, "not_showing_yet") + "\n"
 
-    extra = (
-        ", plus brand-new movies (/newmovies off to stop)"
-        if user.get("new_movies", True) else ""
-    )
+    extra = t(lang, "watch_extra") if user.get("new_movies", True) else ""
 
     reply(
         chat_id,
-        f"<b>Watching {html.escape(term)}</b>\n{now}"
-        f"Alerts are now for your watchlist only{extra}.\n\n"
-        + watchlist_text(terms),
+        f"<b>{t(lang, 'watching', term=html.escape(term))}</b>\n{now}"
+        + t(lang, "watch_only", extra=extra) + "\n\n"
+        + watchlist_text(terms, lang),
     )
 
 
 def handle_unwatch(chat_id, chat, arg):
 
+    lang = lang_for(chat_id, chat)
+
     user = get_user(chat_id)
 
     if not user:
-        reply(chat_id, "Send /start first to subscribe.")
+        reply(chat_id, t(lang, "start_first"))
         return
 
     term = normalize(arg)
 
     terms = user.get("watch", [])
 
-    if term == "all":
+    if term in ("all", "الكل"):
         set_watch(chat_id, [])
-        reply(chat_id, "<b>Watchlist cleared</b>\nAlerts for every movie again.")
+        reply(chat_id, t(lang, "unwatch_cleared"))
         return
 
     if not term:
-        reply(chat_id, "Tell me which movie, for example:\n/unwatch dune\nor /unwatch all")
+        reply(chat_id, t(lang, "unwatch_which"))
         return
 
-    kept = [t for t in terms if normalize(t) != term]
+    kept = [existing for existing in terms if normalize(existing) != term]
 
     if len(kept) == len(terms):
-        reply(chat_id, f"\"{html.escape(arg.strip())}\" isn't on your watchlist.\n\n" + watchlist_text(terms))
+        reply(
+            chat_id,
+            t(lang, "unwatch_missing", term=html.escape(arg.strip())) + "\n\n" + watchlist_text(terms, lang),
+        )
         return
 
     set_watch(chat_id, kept)
 
-    reply(chat_id, f"<b>Removed {html.escape(arg.strip())}</b>\n" + watchlist_text(kept))
+    reply(
+        chat_id,
+        f"<b>{t(lang, 'removed_term', term=html.escape(arg.strip()))}</b>\n" + watchlist_text(kept, lang),
+    )
 
 
 def handle_list(chat_id, chat, arg):
 
+    lang = lang_for(chat_id, chat)
+
     user = get_user(chat_id)
 
     if not user:
-        reply(chat_id, "Send /start first to subscribe.")
+        reply(chat_id, t(lang, "start_first"))
         return
 
     terms = user.get("watch", [])
 
     if not terms:
-        reply(chat_id, "<b>Watchlist</b>\nEmpty, so you get alerts for every movie.\nAdd one with /watch dune")
+        reply(chat_id, f"<b>{t(lang, 'watchlist_title')}</b>\n{t(lang, 'watchlist_empty')}")
         return
 
-    reply(chat_id, "<b>Watchlist</b>\n" + card([html.escape(t) for t in terms]))
+    reply(chat_id, f"<b>{t(lang, 'watchlist_title')}</b>\n" + card([html.escape(term) for term in terms]))
 
 
-def show_day(chat_id, arg, days_ahead, label):
+def show_day(chat_id, chat, arg, days_ahead):
+    """/today and /tomorrow: one message per followed cinema."""
+
+    lang = lang_for(chat_id, chat)
+
+    command = "today" if days_ahead == 0 else "tomorrow"
+
+    label = t(lang, command)
 
     now = datetime.now(CAIRO)
 
     date = (now.date() + timedelta(days=days_ahead)).strftime("%Y-%m-%d")
 
-    movies = load_snapshot().get(date, {})
+    snapshot = load_snapshot()
 
     user = get_user(chat_id)
 
-    show_all = normalize(arg) == "all"
+    show_all = normalize(arg) in ("all", "الكل")
 
     terms = user.get("watch", []) if user and not show_all else []
 
     formats = user.get("formats", []) if user and not show_all else []
+
+    # Not subscribed, or "all": every cinema.
+    cinemas = user_cinemas(user) if user and not show_all else list(CINEMA_SLUGS)
 
     use_watch = bool(terms)
 
@@ -374,49 +508,64 @@ def show_day(chat_id, arg, days_ahead, label):
     if after is not None and now.hour < 6:
         after += 24 * 60
 
-    text, buttons = render_day(
-        movies,
-        date,
-        label,
-        matches_watch=(lambda title: matches(title, terms)) if use_watch else None,
-        after_minutes=after,
-        format_ok=(lambda f: format_ok(f, formats)) if formats else None,
-    )
+    sent = 0
 
-    if text is None:
+    for cinema in cinemas:
 
-        if not movies:
-            text = f"No showtimes listed for {label.lower()} yet."
-        elif use_watch or formats:
-            when = "for the rest of today" if after is not None else label.lower()
-            what = "your watchlist movies" if use_watch else "showtimes in your formats"
-            text = (
-                f"None of {what} are showing {when}.\n"
-                f"Send /{label.lower()} all to see everything."
+        movies = snapshot.get(cinema, {}).get(date, {})
+
+        text, buttons = render_day(
+            movies,
+            date,
+            label,
+            matches_watch=(lambda title: matches(title, terms)) if use_watch else None,
+            after_minutes=after,
+            format_ok=(lambda f: format_ok(f, formats)) if formats else None,
+            lang=lang,
+            cinema=cinema,
+        )
+
+        if text is None:
+            continue
+
+        if use_watch or formats:
+            what = t(lang, "and").join(
+                t(lang, key) for key, on in (("filter_watchlist", use_watch), ("filter_formats", formats)) if on
             )
-        else:
-            text = "No more showtimes today." if after is not None else f"No showtimes {label.lower()}."
+            text += "\n<i>" + t(lang, "only_filters", what=what, command=command) + "</i>"
 
-        reply(chat_id, text, buttons if movies else None)
+        reply(chat_id, text, buttons)
+
+        sent += 1
+
+    if sent:
         return
 
-    if use_watch or formats:
-        what = " and ".join(
-            w for w, on in (("watchlist", use_watch), ("formats", formats)) if on
-        )
-        text += f"\n<i>Your {what} only · /{label.lower()} all for everything</i>"
+    # Nothing to show in any followed cinema: one short explanation.
+    listed = any(snapshot.get(cinema, {}).get(date) for cinema in cinemas)
 
-    reply(chat_id, text, buttons)
+    when = t(lang, "when_today" if days_ahead == 0 else "when_tomorrow")
+
+    if not listed:
+        text = t(lang, "day_none_listed", when=when)
+    elif use_watch or formats:
+        what = t(lang, "what_watchlist" if use_watch else "what_formats")
+        when_filtered = t(lang, "when_rest_of_today") if after is not None else when
+        text = t(lang, "day_none_filtered", what=what, when=when_filtered, command=command)
+    else:
+        text = t(lang, "day_none_left") if after is not None else t(lang, "day_none", when=when)
+
+    reply(chat_id, text)
 
 
 def handle_today(chat_id, chat, arg):
 
-    show_day(chat_id, arg, 0, "Today")
+    show_day(chat_id, chat, arg, 0)
 
 
 def handle_tomorrow(chat_id, chat, arg):
 
-    show_day(chat_id, arg, 1, "Tomorrow")
+    show_day(chat_id, chat, arg, 1)
 
 
 def is_admin(chat_id):
@@ -434,7 +583,7 @@ def clock(moment):
 
 def handle_stats(chat_id, chat, arg):
 
-    # Owner only; anyone else gets no reply, as if the command didn't exist.
+    # Owner only (English); anyone else gets no reply, as if the command didn't exist.
     if not is_admin(chat_id):
         return
 
@@ -455,16 +604,26 @@ def handle_stats(chat_id, chat, arg):
         f"{esc(term)} ({n})" for term, n in sorted(counts.items(), key=lambda x: -x[1])[:10]
     ) or "nothing"
 
+    per_cinema = ", ".join(
+        f"{cinema_name(slug)} {sum(1 for u in users if slug in user_cinemas(u))}"
+        for slug in CINEMA_SLUGS
+    )
+
+    arabic = sum(1 for u in users if u.get("lang") == "ar")
+
     snapshot = load_snapshot()
 
-    dates = sorted(snapshot)
+    dates = sorted({date for _, date, _ in all_days(snapshot)})
 
-    movies = {slug for day in snapshot.values() for slug in day}
+    movies = {slug for _, _, day in all_days(snapshot) for slug in day}
 
-    showtimes = sum(len(m["showtimes"]) for day in snapshot.values() for m in day.values())
+    showtimes = sum(len(m["showtimes"]) for _, _, day in all_days(snapshot) for m in day.values())
 
     if dates:
-        scanning = f"{len(dates)} dates, {pretty_date(dates[0])} to {pretty_date(dates[-1])}"
+        scanning = (
+            f"{len(snapshot)} cinema{'' if len(snapshot) == 1 else 's'}, {len(dates)} dates, "
+            f"{pretty_date(dates[0])} to {pretty_date(dates[-1])}"
+        )
     else:
         scanning = "no dates"
 
@@ -489,7 +648,8 @@ def handle_stats(chat_id, chat, arg):
         chat_id,
         "<b>Bot stats</b>\n"
         + card([
-            f"Subscribers: {len(users)} ({len(watchers)} with a watchlist)",
+            f"Subscribers: {len(users)} ({len(watchers)} with a watchlist, {arabic} in Arabic)",
+            f"Following: {per_cinema}",
             f"Watched: {watched}",
         ])
         + card([
@@ -518,6 +678,8 @@ HANDLERS = {
     "/stats": handle_stats,
     "/formats": handle_formats,
     "/newmovies": handle_newmovies,
+    "/cinemas": handle_cinemas,
+    "/lang": handle_lang,
 }
 
 
@@ -543,7 +705,9 @@ def handle_update(update):
     if not handler:
         return
 
-    chat = message["chat"]
+    # The sender's Telegram app language picks the reply language for
+    # people who haven't chosen one with /lang.
+    chat = {**message["chat"], "language_code": (message.get("from") or {}).get("language_code")}
 
     handler(chat["id"], chat, arg)
 

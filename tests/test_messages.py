@@ -1,5 +1,6 @@
 from datetime import date
 
+from services.i18n import movies_count
 from services.messages import (
     clock_time,
     day_label,
@@ -109,9 +110,29 @@ def test_clock_time_and_day_label():
     assert clock_time("9:30pm") == "9:30 PM"
     assert clock_time("12:00am") == "12:00 AM"
     assert clock_time("odd") == "odd"
-    assert day_label("2026-12-24", date(2026, 12, 24)) == "Today · Thu 24 Dec"
-    assert day_label("2026-12-25", date(2026, 12, 24)) == "Tomorrow · Fri 25 Dec"
-    assert day_label("2026-12-26", date(2026, 12, 24)) == "Sat 26 Dec"
+    assert day_label("2026-12-24", "en", date(2026, 12, 24)) == "Today · Thu 24 Dec"
+    assert day_label("2026-12-25", "en", date(2026, 12, 24)) == "Tomorrow · Fri 25 Dec"
+    assert day_label("2026-12-26", "en", date(2026, 12, 24)) == "Sat 26 Dec"
+
+
+def test_arabic_formatting():
+
+    assert pretty_date("2026-12-26", "ar") == "السبت 26 ديسمبر"
+    assert day_label("2026-12-25", "ar", date(2026, 12, 24)) == "غدًا · الجمعة 25 ديسمبر"
+    assert clock_time("9:30pm", "ar") == "9:30 م" and clock_time("11:15am", "ar") == "11:15 ص"
+    assert details({"rating": "12+", "duration": "150 min"}, "ar") == "12+ · 2 س 30 د"
+    assert [movies_count(n, "ar") for n in (1, 2, 5, 13)] == ["فيلم واحد", "فيلمان", "5 أفلام", "13 فيلمًا"]
+
+
+def test_arabic_movie_alert(day):
+
+    event = {**movie_event(day), "cinema": "mall-of-egypt"}
+
+    text, buttons, _ = render_telegram([event], lang="ar", today=date(2026, 12, 24))[0]
+
+    assert text.startswith("<b>Dune: Part Three</b>\nمواعيد جديدة · مول مصر · 12+ · English · 2 س 30 د\n")
+    assert "<b>غدًا · الجمعة 25 ديسمبر</b>" in text and "12:30 م" in text
+    assert buttons[0][0]["text"] == "افتح في VOX"
 
 
 def test_long_alert_keeps_quote_blocks_closed(day):

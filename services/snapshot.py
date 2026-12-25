@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from config import SHOWTIMES_URL
+from config import DEFAULT_CINEMA, showtimes_url
 from services.fetcher import fetch_html
 from services.parser import parse_date_bar, parse_movies
 
@@ -16,13 +16,13 @@ def today_cairo():
     return datetime.now(CAIRO).date()
 
 
-def page_url(date):
-    """"2026-12-24" -> showtimes page URL for that date."""
+def page_url(date, cinema=DEFAULT_CINEMA):
+    """"2026-12-24" -> showtimes page URL for that date and cinema."""
 
-    return f"{SHOWTIMES_URL}&d={date.replace('-', '')}"
+    return f"{showtimes_url(cinema)}&d={date.replace('-', '')}"
 
 
-def bookable_dates():
+def bookable_dates(cinema=DEFAULT_CINEMA):
     """
     Quick check: downloads only today's page and returns
     (today's movies, [bookable dates from the date bar]).
@@ -34,18 +34,19 @@ def bookable_dates():
 
     today = today_cairo().strftime("%Y-%m-%d")
 
-    html = fetch_html(page_url(today))
+    html = fetch_html(page_url(today, cinema))
 
     dates = [d for d in parse_date_bar(html, today) if d >= today]
 
     return parse_movies(html), dates
 
 
-def build_snapshot():
+def build_snapshot(cinema=DEFAULT_CINEMA):
     """
     Returns (snapshot, failed_dates).
 
-    snapshot is {"YYYY-MM-DD": {slug: {"title", "info", "showtimes": {...}}}}.
+    snapshot is {"YYYY-MM-DD": {slug: {"title", "info", "showtimes": {...}}}}
+    for one cinema.
 
     Today's page is downloaded first; its date bar lists every bookable
     date, so only those pages are fetched. If the bar is missing (site
@@ -62,11 +63,11 @@ def build_snapshot():
     today = today_cairo()
     today_text = today.strftime("%Y-%m-%d")
 
-    print(f"Scanning {today_text}")
+    print(f"[{cinema}] Scanning {today_text}")
 
     try:
 
-        today_movies, dates = bookable_dates()
+        today_movies, dates = bookable_dates(cinema)
 
     except Exception as e:
 
@@ -100,7 +101,7 @@ def build_snapshot():
 
         try:
 
-            html = fetch_html(page_url(date))
+            html = fetch_html(page_url(date, cinema))
 
         except Exception as e:
 

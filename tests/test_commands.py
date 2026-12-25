@@ -111,12 +111,12 @@ def test_today_and_tomorrow(replies, snapshot_file, monkeypatch):
 
     today = last(replies)
 
-    assert today.startswith("<b>Today</b>\nThu 24 Dec\n")
+    assert today.startswith("<b>Today</b>\nThu 24 Dec · Almaza\n")
     assert "12:30 PM" not in today and "7:30 PM" in today         # past times hidden
     assert replies[-1]["buttons"][0][0]["text"] == "Open in VOX"
 
     send("/tomorrow")
-    assert "<b>Tomorrow</b>\nFri 25 Dec" in last(replies) and "12:30 PM" in last(replies)
+    assert "<b>Tomorrow</b>\nFri 25 Dec · Almaza" in last(replies) and "12:30 PM" in last(replies)
 
 
 def test_today_respects_watchlist(replies, snapshot_file, monkeypatch):
@@ -155,12 +155,73 @@ def test_stats_for_owner(replies, snapshot_file):
 
     text = last(replies)
 
-    assert "Subscribers: 2 (1 with a watchlist)" in text
+    assert "Subscribers: 2 (1 with a watchlist, 0 in Arabic)" in text
+    assert "Following: Almaza 2, Mall of Egypt 2, Alexandria 2" in text
     assert "Watched: dune (1)" in text
-    assert "Scanning: 2 dates, Thu 24 Dec to Fri 25 Dec" in text
+    assert "Scanning: 1 cinema, 2 dates, Thu 24 Dec to Fri 25 Dec" in text
     assert "Tracking: 11 movies, 128 showtimes" in text
     assert "Last change: Wed 23 Dec, 10:07 PM (1 new date)" in text
     assert "Health: OK" in text
+
+
+def test_cinemas_command(replies):
+
+    send("/start")
+    assert users.get_user(ME)["cinemas"] == ["city-centre-almaza", "mall-of-egypt", "city-centre-alexandria"]
+
+    send("/cinemas")
+    assert "1. City Centre Almaza   selected" in last(replies)
+
+    send("/cinemas mall of egypt, alex")
+    assert users.get_user(ME)["cinemas"] == ["mall-of-egypt", "city-centre-alexandria"]
+    assert "Cinemas   Mall of Egypt, Alexandria" in last(replies)
+
+    send("/cinemas 1")
+    assert users.get_user(ME)["cinemas"] == ["city-centre-almaza"]
+
+    send("/cinemas zamalek")
+    assert "I don't know: zamalek" in last(replies)
+    assert users.get_user(ME)["cinemas"] == ["city-centre-almaza"]
+
+    send("/cinemas all")
+    assert len(users.get_user(ME)["cinemas"]) == 3
+
+
+def test_old_subscribers_stay_on_almaza(replies):
+
+    users.add_user(ME, "u", "F")
+    data = users.load_users()
+    del data[0]["cinemas"]                  # saved before multi-cinema support
+    users.save_users(data)
+
+    send("/status")
+    assert "Cinemas   Almaza\n" in last(replies)
+
+
+def test_lang_command_and_arabic_replies(replies):
+
+    send("/start")
+    send("/lang ar")
+    assert users.get_user(ME)["lang"] == "ar"
+    assert "العربية" in last(replies)
+
+    send("/status")
+    assert "تنبيهاتك" in last(replies)
+    assert "السينما   ألماظة، مول مصر، الإسكندرية" in last(replies)
+
+    send("/list")
+    assert "قائمة المتابعة" in last(replies)
+
+    send("/lang english")
+    assert users.get_user(ME)["lang"] == "en"
+
+
+def test_arabic_telegram_app_gets_arabic_by_default(replies):
+
+    updates.handle_update({"message": {"text": "/start", "chat": {"id": 7}, "from": {"language_code": "ar"}}})
+
+    assert users.get_user(7)["lang"] == "ar"
+    assert "تم الاشتراك" in last(replies)
 
 
 def test_check_updates_keeps_offset_when_key_missing(monkeypatch):

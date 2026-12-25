@@ -58,8 +58,8 @@ def send_notification(events):
 
         chat_id = user["chat_id"]
 
-        # Users with a watchlist only get alerts for those movies.
-        messages = render_telegram(filter_events(events, user))
+        # Only this subscriber's cinemas, watchlist and formats, in their language.
+        messages = render_telegram(filter_events(events, user), lang=user.get("lang", "en"))
 
         for text, buttons, image in messages:
 

@@ -4,14 +4,14 @@ from datetime import datetime
 
 import requests
 
-from config import redact
+from config import CINEMA_SLUGS, redact
 from services import health
 from services.coming_soon import check_coming_soon, load_coming_soon
 from services.comparer import compare_snapshots, is_legacy
 from services.discord import send_notification
 from services.snapshot import CAIRO, bookable_dates, build_snapshot, today_cairo
 from services.stats import record_change
-from services.storage import load_snapshot, save_snapshot
+from services.storage import all_days, load_snapshot, save_snapshot
 from services.telegram import send_notification as send_telegram
 from services.telegram_updates import check_updates, reply
 from services.watch_cleanup import cleanup as cleanup_watchlists
@@ -61,28 +61,70 @@ def trigger_time():
 
 def has_new_date(old_snapshot, problems):
     """
-    Quick check on odd minutes: one page request. True if the date bar
-    lists a date the snapshot doesn't have yet (or the bar is missing),
-    meaning a full scan is needed now.
+    Quick check on odd minutes: one page request per cinema. True if a
+    date bar lists a date the snapshot doesn't have yet (or a bar is
+    missing, or a cinema has never been scanned), meaning a full scan is
+    needed now.
     """
 
-    try:
-        _, dates = bookable_dates()
-    except Exception as e:
-        problems.append(f"VOX unreachable ({redact(e)})")
-        return False
+    for cinema in CINEMA_SLUGS:
 
-    if not dates:
-        return True
+        try:
+            _, dates = bookable_dates(cinema)
+        except Exception as e:
+            problems.append(f"VOX unreachable for {cinema} ({redact(e)})")
+            continue
 
-    new = [d for d in dates if d not in old_snapshot]
+        if not dates:
+            return True
 
-    if new:
-        print(f"Quick check: new date(s) {', '.join(new)}; scanning now")
-    else:
-        print("Quick check: no new dates")
+        new = [d for d in dates if d not in old_snapshot.get(cinema, {})]
 
-    return bool(new)
+        if new:
+            print(f"Quick check: {cinema} has new date(s) {', '.join(new)}; scanning now")
+            return True
+
+    print("Quick check: no new dates")
+
+    return False
+
+
+def scan_cinema(cinema, old, today, now_minutes, problems):
+    """
+    Full scan of one cinema. Returns (snapshot to save or None, events,
+    complete). None means nothing usable was found: keep the old data.
+    """
+
+    new, failed_dates = build_snapshot(cinema)
+
+    if not new:
+
+        if failed_dates:
+            problems.append(f"VOX unreachable for {cinema} ({len(failed_dates)} pages failed)")
+        else:
+            problems.append(f"No movies found for {cinema}; VOX may have changed its site")
+
+        print(f"[{cinema}] No usable scan. Keeping the previous data.")
+        return None, [], False
+
+    if old is None or is_legacy(old):
+
+        # First scan of this cinema (or the old count-only format):
+        # comparing would report every showtime as new.
+        print(f"[{cinema}] First scan. Saving a baseline without alerts.")
+        return new, [], not failed_dates
+
+    # Keep the previous data for dates whose page failed to download.
+    for date in failed_dates:
+        if date in old:
+            new[date] = old[date]
+
+    events = compare_snapshots(old, new, today, now_minutes=now_minutes)
+
+    for event in events:
+        event["cinema"] = cinema
+
+    return new, events, not failed_dates
 
 
 def run(problems):
@@ -105,45 +147,44 @@ def run(problems):
     if started and started.minute % 2 == 1 and not has_new_date(old_snapshot, problems):
         return
 
-    new_snapshot, failed_dates = build_snapshot()
-
-    if not new_snapshot:
-
-        if failed_dates:
-            problems.append(f"VOX unreachable ({len(failed_dates)} pages failed)")
-        else:
-            problems.append("No movies found on any page; VOX may have changed its site")
-
-        # Keep the old snapshot and try again next run.
-        print("No usable scan. Skipping this run.")
-        return
-
-    if is_legacy(old_snapshot):
-
-        # First run after switching to showtime tracking: the old file only
-        # has counts, so comparing would report every showtime as new.
-        print("Old snapshot format found. Saving a new baseline without alerts.")
-        save_snapshot(dict(sorted(new_snapshot.items())))
-        return
-
-    # Keep the previous data for dates whose page failed to download.
-    for date in failed_dates:
-        if date in old_snapshot:
-            new_snapshot[date] = old_snapshot[date]
-
     today = today_cairo().strftime("%Y-%m-%d")
 
     now = datetime.now(CAIRO)
 
-    events = compare_snapshots(
-        old_snapshot, new_snapshot, today, now_minutes=now.hour * 60 + now.minute
-    )
+    now_minutes = now.hour * 60 + now.minute
+
+    new_snapshot = {}
+    events = []
+    complete = True
+    usable = False
+
+    for cinema in CINEMA_SLUGS:
+
+        old = old_snapshot.get(cinema)
+
+        scanned, cinema_events, cinema_complete = scan_cinema(cinema, old, today, now_minutes, problems)
+
+        if scanned is None:
+            complete = False
+            if old is not None:
+                new_snapshot[cinema] = old
+            continue
+
+        usable = True
+        new_snapshot[cinema] = scanned
+        events += cinema_events
+        complete = complete and cinema_complete
+
+    if not usable:
+        # Nothing usable from any cinema: change nothing, try again next run.
+        print("No usable scan. Skipping this run.")
+        return
 
     minute = (started or now).minute
 
     if minute % COMING_SOON_EVERY == 0 or load_coming_soon() is None:
 
-        showing = {slug for movies in new_snapshot.values() for slug in movies}
+        showing = {slug for _, _, movies in all_days(new_snapshot) for slug in movies}
 
         try:
             events += check_coming_soon(showing)
@@ -158,7 +199,8 @@ def run(problems):
         record_change(events)
 
         for event in events:
-            print(f"  {event['kind']}: {event.get('title') or event.get('date') or ''}")
+            where = f" [{event['cinema']}]" if event.get("cinema") else ""
+            print(f"  {event['kind']}{where}: {event.get('title') or event.get('date') or ''}")
 
         try:
             send_notification(events)      # Discord
@@ -176,10 +218,11 @@ def run(problems):
 
         print("No changes detected.")
 
-    save_snapshot(dict(sorted(new_snapshot.items())))
+    save_snapshot(new_snapshot)
 
-    # Only trust a complete scan to decide that a movie has finished.
-    if not failed_dates:
+    # Only trust a complete scan of every cinema to decide that a movie
+    # has finished.
+    if complete:
 
         try:
             for chat_id, text in cleanup_watchlists(new_snapshot, load_coming_soon(), now):

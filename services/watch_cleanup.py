@@ -11,6 +11,8 @@ The subscriber is told, and an empty watchlist means every alert again.
 import html
 from datetime import datetime, timedelta
 
+from services.i18n import t
+from services.storage import all_days
 from services.telegram_users import load_users, save_users
 from services.watchlist import matches
 
@@ -19,7 +21,7 @@ GRACE = timedelta(hours=24)
 
 def _titles(snapshot, coming_soon):
 
-    titles = {movie["title"] for movies in snapshot.values() for movie in movies.values()}
+    titles = {movie["title"] for _, _, movies in all_days(snapshot) for movie in movies.values()}
 
     titles.update(movie["title"] for movie in (coming_soon or {}).values())
 
@@ -28,7 +30,7 @@ def _titles(snapshot, coming_soon):
 
 def cleanup(snapshot, coming_soon, now):
     """
-    snapshot: the latest full scan. coming_soon: {slug: {...}} or None.
+    snapshot: the latest full scan of every cinema. coming_soon: {slug: {...}} or None.
     now: timezone-aware datetime. Returns [(chat_id, message), ...] to send.
     """
 
@@ -54,7 +56,7 @@ def cleanup(snapshot, coming_soon, now):
 
         for term in terms:
 
-            found = [t for t in titles if matches(t, [term])]
+            found = [title for title in titles if matches(title, [term])]
 
             if found:
 
@@ -72,23 +74,23 @@ def cleanup(snapshot, coming_soon, now):
 
         if finished:
 
-            user["watch"] = [t for t in terms if t not in finished]
+            user["watch"] = [term for term in terms if term not in finished]
 
             for term in finished:
                 seen.discard(term)
                 missing.pop(term, None)
 
-            names = ", ".join(f"\"{html.escape(t)}\"" for t in finished)
+            lang = user.get("lang", "en")
 
-            text = (
-                f"{names} {'has' if len(finished) == 1 else 'have'} finished showing, "
-                "so I removed it from your watchlist."
-            )
+            names = ", ".join(f"\"{html.escape(term)}\"" for term in finished)
+
+            text = t(lang, "finished_one" if len(finished) == 1 else "finished_many", names=names)
 
             if user["watch"]:
-                text += "\n\nStill watching: " + ", ".join(html.escape(t) for t in user["watch"])
+                still = ", ".join(html.escape(term) for term in user["watch"])
+                text += "\n\n" + t(lang, "still_watching", names=still)
             else:
-                text += "\n\nYour watchlist is empty, so you'll get alerts for every movie again."
+                text += "\n\n" + t(lang, "watchlist_now_empty")
 
             notices.append((user["chat_id"], text))
 

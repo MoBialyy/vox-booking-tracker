@@ -7,6 +7,8 @@ appears in the title, ignoring case and punctuation: "dune" and
 Avengers versions.
 
 A subscriber's settings (all optional):
+  cinemas     [slug, ...]     only these cinemas (missing = City Centre
+                              Almaza, the only one before multi-cinema)
   watch       ["dune", ...]   only these movies (empty = every movie)
   formats     ["imax", ...]   only these screen formats (empty = all)
   new_movies  True/False      with a watchlist, still hear about
@@ -15,6 +17,8 @@ A subscriber's settings (all optional):
 """
 
 import re
+
+from config import CINEMA_SLUGS, DEFAULT_CINEMA
 
 
 def normalize(text):
@@ -69,10 +73,20 @@ def _filter_movie(event, formats):
     }
 
 
+def user_cinemas(user):
+    """The cinemas a subscriber follows, in the usual order."""
+
+    chosen = (user or {}).get("cinemas") or [DEFAULT_CINEMA]
+
+    return [slug for slug in CINEMA_SLUGS if slug in chosen]
+
+
 def filter_events(events, user=None):
     """Keeps only what this subscriber cares about."""
 
     user = user or {}
+
+    cinemas = user_cinemas(user)
 
     terms = user.get("watch") or []
     formats = user.get("formats") or []
@@ -83,6 +97,10 @@ def filter_events(events, user=None):
     for event in events:
 
         kind = event["kind"]
+
+        # Coming-soon events have no cinema: that page covers all of Egypt.
+        if event.get("cinema") and event["cinema"] not in cinemas:
+            continue
 
         watched = matches(event.get("title", ""), terms)
 

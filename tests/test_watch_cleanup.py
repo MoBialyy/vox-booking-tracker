@@ -19,7 +19,7 @@ def without(day, *slugs):
     for slug in slugs:
         day.pop(slug, None)
 
-    return {"2026-12-24": day}
+    return {"city-centre-almaza": {"2026-12-24": day}}
 
 
 def watching(*terms):
@@ -32,7 +32,7 @@ def test_finished_movie_is_removed_after_grace(day):
 
     watching("dune", "hexed")
 
-    assert cleanup({"2026-12-24": day}, {}, NOW) == []          # both showing: marked seen
+    assert cleanup({"city-centre-almaza": {"2026-12-24": day}}, {}, NOW) == []          # both showing: marked seen
 
     gone = without(day, "dune-part-three")
 
@@ -51,10 +51,10 @@ def test_movie_that_returns_is_kept(day):
 
     watching("dune")
 
-    cleanup({"2026-12-24": day}, {}, NOW)
+    cleanup({"city-centre-almaza": {"2026-12-24": day}}, {}, NOW)
     cleanup(without(day, "dune-part-three"), {}, NOW)
 
-    assert cleanup({"2026-12-24": day}, {}, NOW + timedelta(hours=2)) == []
+    assert cleanup({"city-centre-almaza": {"2026-12-24": day}}, {}, NOW + timedelta(hours=2)) == []
     assert cleanup(without(day, "dune-part-three"), {}, NOW + GRACE) == []   # timer restarted
     assert users.get_user(1)["watch"] == ["dune"]
 
@@ -64,7 +64,7 @@ def test_unreleased_movie_is_never_removed(day):
     watching("spider-man 9")
 
     for hours in (0, 48, 500):
-        assert cleanup({"2026-12-24": day}, {}, NOW + timedelta(hours=hours)) == []
+        assert cleanup({"city-centre-almaza": {"2026-12-24": day}}, {}, NOW + timedelta(hours=hours)) == []
 
     assert users.get_user(1)["watch"] == ["spider-man 9"]
 
@@ -73,7 +73,7 @@ def test_coming_soon_counts_as_still_around(day):
 
     watching("dune")
 
-    cleanup({"2026-12-24": day}, {}, NOW)
+    cleanup({"city-centre-almaza": {"2026-12-24": day}}, {}, NOW)
 
     soon = {"dune-part-three": {"title": "Dune: Part Three", "release": None, "poster": None}}
 
@@ -84,7 +84,7 @@ def test_empty_watchlist_means_every_alert_again(day):
 
     watching("dune")
 
-    cleanup({"2026-12-24": day}, {}, NOW)
+    cleanup({"city-centre-almaza": {"2026-12-24": day}}, {}, NOW)
     cleanup(without(day, "dune-part-three"), {}, NOW)
 
     notices = cleanup(without(day, "dune-part-three"), {}, NOW + GRACE)
@@ -121,10 +121,10 @@ def test_full_run_skips_cleanup_after_failed_page(day, monkeypatch, telegram_out
 
     monkeypatch.setattr(app, "cleanup_watchlists", lambda *a: called.append(1) or [])
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: (copy.deepcopy({"2026-12-24": day}), ["2026-12-25"]))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: (copy.deepcopy({"2026-12-24": day}), ["2026-12-25"]))
     app.main()
     assert called == []
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: (copy.deepcopy({"2026-12-24": day}), []))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: (copy.deepcopy({"2026-12-24": day}), []))
     app.main()
     assert called == [1]

@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 import app
+from config import CINEMA_SLUGS
 import services.health as health
 import services.telegram as telegram
 import services.telegram_users as users
@@ -125,6 +126,14 @@ def write_snapshot(data):
     Path("data/snapshot.json").write_text(json.dumps(data), encoding="utf-8")
 
 
+def saved():
+
+    return json.loads(Path("data/snapshot.json").read_text(encoding="utf-8"))
+
+
+ALMAZA = "city-centre-almaza"
+
+
 def test_full_run_sends_alert_and_records_change(day, quiet_run, monkeypatch):
 
     users.add_user(1, "a", "A")
@@ -136,14 +145,17 @@ def test_full_run_sends_alert_and_records_change(day, quiet_run, monkeypatch):
 
     write_snapshot(old)
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: (copy.deepcopy(new), []))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: (copy.deepcopy(new), []))
 
     app.main()
 
     telegram_alerts = [m for m in quiet_run if m.get("chat_id") == 1]
 
+    # Only Almaza had saved data; the other two cinemas get a silent baseline.
     assert len(telegram_alerts) == 1 and "11:59 PM" in telegram_alerts[0]["text"]
-    assert json.loads(Path("data/snapshot.json").read_text()) == new
+    assert "· Almaza ·" in telegram_alerts[0]["text"]
+    assert saved()[ALMAZA] == new
+    assert set(saved()) == {ALMAZA, "mall-of-egypt", "city-centre-alexandria"}
     assert "1 movie with new showtimes" in Path("data/stats.json").read_text()
 
 
@@ -153,19 +165,19 @@ def test_old_snapshot_format_saves_baseline_quietly(day, quiet_run, monkeypatch)
 
     write_snapshot({"2099-01-01": {"Dune": 1}})
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: ({"2099-01-01": day}, []))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: ({"2099-01-01": day}, []))
 
     app.main()
 
     assert quiet_run == []
-    assert json.loads(Path("data/snapshot.json").read_text()) == {"2099-01-01": day}
+    assert saved() == {slug: {"2099-01-01": day} for slug in CINEMA_SLUGS}
 
 
 def test_site_down_changes_nothing(day, quiet_run, monkeypatch):
 
     write_snapshot({"2099-01-01": day})
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: ({}, ["2099-01-01"] * 14))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: ({}, ["2099-01-01"] * 14))
 
     app.main()
 
@@ -181,17 +193,46 @@ def test_failed_page_keeps_old_data(day, quiet_run, monkeypatch):
 
     write_snapshot(old)
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: ({"2099-01-01": copy.deepcopy(day)}, ["2099-01-02"]))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: ({"2099-01-01": copy.deepcopy(day)}, ["2099-01-02"]))
 
     app.main()
 
     assert quiet_run == []
-    assert json.loads(Path("data/snapshot.json").read_text()) == old
+    assert saved()[ALMAZA] == old
+
+
+def test_each_cinema_alerts_only_its_followers(day, quiet_run, monkeypatch):
+
+    users.add_user(1, "a", "A")                       # new: every cinema
+    users.add_user(2, "b", "B")
+    users.set_setting(2, "cinemas", [ALMAZA])         # Almaza only
+    users.add_user(3, "c", "C")
+    users.set_setting(3, "lang", "ar")
+
+    old = {slug: {"2099-01-01": copy.deepcopy(day)} for slug in CINEMA_SLUGS}
+    write_snapshot(old)
+
+    def scan(cinema=None):
+        days = copy.deepcopy(old[cinema])
+        if cinema == "mall-of-egypt":
+            days["2099-01-01"]["dune-part-three"]["showtimes"]["MOE"] = {
+                "format": "IMAX", "time": "11:59pm", "url": "https://egy.voxcinemas.com/booking/MOE"}
+        return days, []
+
+    monkeypatch.setattr(app, "build_snapshot", scan)
+
+    app.main()
+
+    to = lambda chat: [m["text"] for m in quiet_run if m.get("chat_id") == chat]
+
+    assert len(to(1)) == 1 and "· Mall of Egypt ·" in to(1)[0]
+    assert to(2) == []
+    assert "مواعيد جديدة · مول مصر" in to(3)[0] and "11:59 م" in to(3)[0]
 
 
 def test_crash_is_recorded_and_fails_the_run(quiet_run, monkeypatch):
 
-    def boom():
+    def boom(cinema=None):
         raise ValueError("boom")
 
     monkeypatch.setattr(app, "build_snapshot", boom)

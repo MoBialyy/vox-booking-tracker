@@ -5,14 +5,54 @@ load_dotenv()
 
 BASE_URL = "https://egy.voxcinemas.com"
 
-CINEMA = {
-    "name": "City Centre Almaza",
-    "slug": "city-centre-almaza"
-}
+# VOX's cinemas in Egypt. slug is VOX's own id (used in its URLs).
+# aliases: what subscribers can type after /cinemas.
+CINEMAS = [
+    {
+        "slug": "city-centre-almaza",
+        "name": "City Centre Almaza",
+        "short": "Almaza",
+        "name_ar": "سيتي سنتر ألماظة",
+        "short_ar": "ألماظة",
+        "aliases": ["1", "almaza", "city centre almaza", "city center almaza", "ألماظة", "الماظة"],
+    },
+    {
+        "slug": "mall-of-egypt",
+        "name": "Mall of Egypt",
+        "short": "Mall of Egypt",
+        "name_ar": "مول مصر",
+        "short_ar": "مول مصر",
+        "aliases": ["2", "mall", "moe", "mall of egypt", "مول مصر", "مول"],
+    },
+    {
+        "slug": "city-centre-alexandria",
+        "name": "City Centre Alexandria",
+        "short": "Alexandria",
+        "name_ar": "سيتي سنتر الإسكندرية",
+        "short_ar": "الإسكندرية",
+        "aliases": ["3", "alex", "alexandria", "city centre alexandria",
+                    "city center alexandria", "الإسكندرية", "الاسكندرية", "اسكندرية"],
+    },
+]
 
-SHOWTIMES_URL = (
-    f"{BASE_URL}/showtimes?c={CINEMA['slug']}"
-)
+CINEMA_SLUGS = [c["slug"] for c in CINEMAS]
+
+# Subscribers from before multi-cinema support stay on this one.
+DEFAULT_CINEMA = "city-centre-almaza"
+
+
+def cinema_info(slug):
+
+    for cinema in CINEMAS:
+        if cinema["slug"] == slug:
+            return cinema
+
+    return {"slug": slug, "name": slug, "short": slug, "name_ar": slug, "short_ar": slug, "aliases": []}
+
+
+def showtimes_url(slug=DEFAULT_CINEMA):
+
+    return f"{BASE_URL}/showtimes?c={slug}"
 
 HEADERS = {
     "User-Agent": (

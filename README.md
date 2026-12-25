@@ -1,7 +1,8 @@
 # VOX Booking Tracker
 
 A Python bot that watches the VOX Cinemas Egypt website for new showtimes at
-City Centre Almaza and alerts subscribers on Telegram and Discord, usually
+all three VOX cinemas in Egypt (City Centre Almaza, Mall of Egypt and City
+Centre Alexandria) and alerts subscribers on Telegram and Discord, usually
 within two minutes of VOX posting them.
 
 It runs on GitHub Actions, so no server or computer needs to stay on.
@@ -10,18 +11,22 @@ It runs on GitHub Actions, so no server or computer needs to stay on.
 
 ## Features
 
-- Tracks every individual showtime for the next 14 days: movie, screen format
-  (Standard, IMAX, MAX, 4DX, GOLD, Kids) and time
+- Tracks every individual showtime at all three VOX Egypt cinemas for the
+  next 14 days: movie, screen format (Standard, IMAX, MAX, 4DX, GOLD, Kids)
+  and time
+- Each subscriber picks their cinemas with `/cinemas`; alerts name the cinema
+- English and Arabic: `/lang ar` switches every reply and alert to Arabic
+  (people whose Telegram app is in Arabic get Arabic from the start)
 - Alerts when a booking date opens, a movie is added to a date, or new
   showtimes appear; reports movies removed from future dates
 - Highlights brand-new movies and new screen formats ("Now in IMAX")
 - Announces new titles on VOX's coming-soon page, before they have showtimes
 - Alerts show the movie's banner image and its age rating, language and
   running time
-- Telegram alerts include an **Open in VOX app** button (opens the VOX app on
+- Telegram alerts include an **Open in VOX** button (opens the VOX app on
   phones that have it, otherwise the website)
 - Discord alerts link each time straight to its booking page
-- Personal watchlists and screen-format filters per subscriber
+- Personal cinema choice, watchlists and screen-format filters per subscriber
 - `/today` and `/tomorrow` list the day's showtimes on demand
 - Health alert to the owner if scans keep failing, and a message when they
   recover
@@ -42,9 +47,10 @@ reliable at short intervals and can run hours apart.
 
 Each run reads new Telegram commands and replies, then:
 
-- **Even minutes: full scan.** Downloads today's showtimes page, reads its
-  date bar (which lists every bookable date) and downloads those dates
-  only. Compares every showtime with the previous snapshot, sends alerts
+- **Even minutes: full scan.** For each cinema, downloads today's showtimes
+  page, reads its date bar (which lists every bookable date) and downloads
+  those dates only (about 20 pages in all, roughly 15 seconds). A cinema
+  scanned for the first time is saved silently as a starting point. Compares every showtime with the previous snapshot, sends alerts
   filtered for each subscriber, and saves the snapshot. Every 10 minutes it
   also checks the coming-soon page.
 - **Odd minutes: quick check.** Downloads only today's page and checks its
@@ -77,18 +83,21 @@ These also appear in Telegram's command menu when you type `/`.
 
 | Command | Description |
 |---------|-------------|
-| `/start` | Subscribe to alerts |
+| `/start` | Subscribe to alerts (all three cinemas until you choose) |
+| `/cinemas` | Show the cinemas and which ones you follow |
+| `/cinemas almaza mall` | Only these cinemas (also `alex`, numbers `1 2 3`, or `all`) |
+| `/lang ar`, `/lang en` | Replies and alerts in Arabic or English |
 | `/watch <movie>` | Only alert me about this movie, e.g. `/watch dune` |
 | `/unwatch <movie>` | Remove a movie from the watchlist |
 | `/unwatch all` | Clear the watchlist and get every alert again |
 | `/list` | Show my watchlist |
-| `/today` | Today's remaining showtimes (watchlist only, if you have one) |
-| `/tomorrow` | Tomorrow's showtimes (watchlist only, if you have one) |
-| `/today all`, `/tomorrow all` | All movies and formats, ignoring your filters |
+| `/today` | Today's remaining showtimes, one message per cinema you follow |
+| `/tomorrow` | Tomorrow's showtimes, one message per cinema you follow |
+| `/today all`, `/tomorrow all` | Every cinema, movie and format, ignoring your filters |
 | `/formats imax 4dx` | Only these screen formats in alerts and listings |
 | `/formats all` | Every format again (`/formats` alone shows your setting) |
 | `/newmovies on` / `off` | With a watchlist, still hear about brand-new movies and coming-soon titles (on by default) |
-| `/status` | Show subscription status and watchlist |
+| `/status` | Your settings: cinemas, watchlist, formats, language |
 | `/stop` | Unsubscribe |
 | `/help` | Show all commands |
 
@@ -109,7 +118,10 @@ What each subscriber receives:
 | Coming-soon title | Yes | Yes, unless `/newmovies off` (always for watched titles) |
 | Booking date opened | Yes | Only if a watched movie is on it |
 
-A format filter (`/formats`) applies on top of all of these.
+Your cinema choice (`/cinemas`) and format filter (`/formats`) apply on top
+of all of these. Coming-soon titles are for the whole country, so they reach
+everyone regardless of cinema. Subscribers from before multi-cinema support
+stay on City Centre Almaza until they choose.
 
 When a watched movie finishes its run (it was showing, and has been gone
 from every bookable date and the coming-soon page for 24 hours), it is
@@ -125,7 +137,7 @@ Replies arrive on the next run, within about 2 minutes.
 ```
 [banner image]
 Dune: Part Three
-New showtimes · 12+ · English · 2 hr 30 min
+New showtimes · Mall of Egypt · 12+ · English · 2 hr 30 min
 
 | Tomorrow · Fri 25 Dec
 | IMAX   9:30 PM  ·  11:59 PM
@@ -242,9 +254,9 @@ fresh showtimes page over the fixture and update `services/parser.py`.
 ```
 .
 ├── app.py                      Entry point: one full run
-├── config.py                   Cinema, URLs, secrets, error scrubbing
+├── config.py                   Cinemas, URLs, secrets, error scrubbing
 ├── data/
-│   ├── snapshot.json           Last seen showtimes
+│   ├── snapshot.json           Last seen showtimes, per cinema
 │   ├── telegram_offset.json    Last Telegram update handled
 │   ├── telegram_users.enc      Subscribers and watchlists (encrypted)
 │   ├── health.json             Failure count (created when needed)
@@ -257,6 +269,7 @@ fresh showtimes page over the fixture and update `services/parser.py`.
 │   ├── coming_soon.py          Coming-soon announcements
 │   ├── comparer.py             Finds what changed
 │   ├── messages.py             Formats alerts for Telegram and Discord
+│   ├── i18n.py                 English and Arabic text, dates and times
 │   ├── telegram.py             Sends Telegram alerts
 │   ├── discord.py              Sends Discord alerts
 │   ├── telegram_updates.py     Handles Telegram commands
@@ -284,7 +297,8 @@ GitHub Actions, cron-job.org, Telegram Bot API, Discord webhooks.
 ## Ideas for later
 
 - Daily digest mode
-- Multiple cinemas
+- `/date 31` for any bookable day
+- `/remind` before a chosen showtime
 
 ---
 

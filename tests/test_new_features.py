@@ -16,6 +16,7 @@ import services.snapshot as snapshot_module
 import services.telegram_updates as updates
 import services.telegram_users as users
 from conftest import FIXTURES
+from config import CINEMA_SLUGS
 from services.comparer import compare_snapshots
 from services.messages import render_discord, render_telegram
 from services.parser import parse_coming_soon, parse_date_bar
@@ -307,12 +308,13 @@ def at_minute(monkeypatch, telegram_outbox):
 
 def test_odd_minute_without_new_date_does_not_scan(day, at_minute, monkeypatch):
 
-    Path("data/snapshot.json").write_text(json.dumps({TODAY: day}), encoding="utf-8")
+    every_cinema = {slug: {TODAY: day} for slug in CINEMA_SLUGS}
+    Path("data/snapshot.json").write_text(json.dumps(every_cinema), encoding="utf-8")
 
     at_minute(3)
 
-    monkeypatch.setattr(app, "bookable_dates", lambda: (day, [TODAY]))
-    monkeypatch.setattr(app, "build_snapshot", lambda: pytest.fail("full scan on a quiet odd minute"))
+    monkeypatch.setattr(app, "bookable_dates", lambda cinema=None: (day, [TODAY]))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: pytest.fail("full scan on a quiet odd minute"))
 
     app.main()
 
@@ -325,21 +327,41 @@ def test_odd_minute_with_new_date_scans_now(day, at_minute, monkeypatch):
 
     scanned = []
 
-    monkeypatch.setattr(app, "bookable_dates", lambda: (day, [TODAY, D2]))
+    monkeypatch.setattr(app, "bookable_dates", lambda cinema=None: (day, [TODAY, D2]))
     monkeypatch.setattr(app, "build_snapshot",
-                        lambda: scanned.append(1) or ({TODAY: day, D2: day}, []))
+                        lambda cinema=None: scanned.append(1) or ({TODAY: day, D2: day}, []))
     monkeypatch.setattr(app, "load_coming_soon", lambda: {})
 
     app.main()
 
-    assert scanned and D2 in json.loads(Path("data/snapshot.json").read_text(encoding="utf-8"))
+    assert scanned
+    assert D2 in json.loads(Path("data/snapshot.json").read_text(encoding="utf-8"))["city-centre-almaza"]
+
+
+def test_odd_minute_scans_when_a_cinema_was_never_scanned(day, at_minute, monkeypatch):
+
+    # Old single-cinema file: Mall of Egypt and Alexandria have no data yet.
+    Path("data/snapshot.json").write_text(json.dumps({TODAY: day}), encoding="utf-8")
+
+    at_minute(3)
+
+    scanned = []
+
+    monkeypatch.setattr(app, "bookable_dates", lambda cinema=None: (day, [TODAY]))
+    monkeypatch.setattr(app, "build_snapshot",
+                        lambda cinema=None: scanned.append(cinema) or ({TODAY: copy.deepcopy(day)}, []))
+    monkeypatch.setattr(app, "load_coming_soon", lambda: {})
+
+    app.main()
+
+    assert scanned == CINEMA_SLUGS
 
 
 def test_coming_soon_checked_every_ten_minutes(day, at_minute, monkeypatch):
 
     Path("data/snapshot.json").write_text(json.dumps({TODAY: day}), encoding="utf-8")
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: ({TODAY: copy.deepcopy(day)}, []))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: ({TODAY: copy.deepcopy(day)}, []))
     monkeypatch.setattr(app, "load_coming_soon", lambda: {})
 
     checks = []
@@ -472,15 +494,15 @@ def test_trigger_time_unknown_means_full_scan(day, telegram_outbox, monkeypatch)
 
     monkeypatch.setattr(app, "check_updates", lambda: None)
     monkeypatch.setattr(app, "load_coming_soon", lambda: {})
-    monkeypatch.setattr(app, "bookable_dates", lambda: pytest.fail("quick check without a trigger time"))
+    monkeypatch.setattr(app, "bookable_dates", lambda cinema=None: pytest.fail("quick check without a trigger time"))
 
     scanned = []
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: scanned.append(1) or ({TODAY: copy.deepcopy(day)}, []))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: scanned.append(1) or ({TODAY: copy.deepcopy(day)}, []))
 
     app.main()
 
-    assert scanned == [1]
+    assert scanned == [1, 1, 1]          # one full scan per cinema
 
 
 def test_even_trigger_minute_is_a_full_scan_even_if_script_starts_late(day, at_minute, monkeypatch):
@@ -491,12 +513,12 @@ def test_even_trigger_minute_is_a_full_scan_even_if_script_starts_late(day, at_m
     at_minute(34)
 
     monkeypatch.setattr(app, "load_coming_soon", lambda: {})
-    monkeypatch.setattr(app, "bookable_dates", lambda: pytest.fail("quick check on an even trigger minute"))
+    monkeypatch.setattr(app, "bookable_dates", lambda cinema=None: pytest.fail("quick check on an even trigger minute"))
 
     scanned = []
 
-    monkeypatch.setattr(app, "build_snapshot", lambda: scanned.append(1) or ({TODAY: copy.deepcopy(day)}, []))
+    monkeypatch.setattr(app, "build_snapshot", lambda cinema=None: scanned.append(1) or ({TODAY: copy.deepcopy(day)}, []))
 
     app.main()
 
-    assert scanned == [1]
+    assert scanned == [1, 1, 1]          # one full scan per cinema

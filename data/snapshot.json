@@ -19,7 +19,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281797",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -107,7 +107,7 @@
                         "format": "IMAX",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281687",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }
@@ -5972,22 +5972,6 @@
     },
     "city-centre-alexandria": {
         "2026-12-25": {
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0032-172050": {
-                        "format": "MAX",
-                        "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172050"
-                    }
-                }
-            },
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
@@ -6033,6 +6017,23 @@
                         "format": "Standard",
                         "time": "12:15am",
                         "url": "https://egy.voxcinemas.com/booking/0032-172053"
+                    }
+                }
+            },
+            "avengers-doomsday-infinity-vision": {
+                "title": "Avengers: Doomsday (Infinity Vision)",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
+                },
+                "showtimes": {
+                    "0032-172050": {
+                        "format": "MAX",
+                        "time": "11:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172050",
+                        "missing": 1
                     }
                 }
             }

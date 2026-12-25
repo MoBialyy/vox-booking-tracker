@@ -2604,65 +2604,6 @@
                         "announced": true
                     }
                 }
-            },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0028-574660": {
-                        "format": "Standard",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574660",
-                        "missing": 4
-                    }
-                }
-            },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
-                },
-                "showtimes": {
-                    "0028-574781": {
-                        "format": "Standard",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574781",
-                        "missing": 4
-                    }
-                }
-            },
-            "jumanji-open-world": {
-                "title": "Jumanji: Open World",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "125 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
-                },
-                "showtimes": {
-                    "0028-575069": {
-                        "format": "GOLD",
-                        "time": "11:30pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
-                    },
-                    "0028-574926": {
-                        "format": "Standard",
-                        "time": "11:30pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
-                    }
-                }
             }
         },
         "2026-12-26": {
@@ -5910,7 +5851,7 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172051",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

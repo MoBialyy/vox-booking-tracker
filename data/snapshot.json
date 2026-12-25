@@ -219,6 +219,11 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
             },
             "showtimes": {
+                "0047-282020": {
+                    "format": "Standard",
+                    "time": "2:45pm",
+                    "url": null
+                },
                 "0047-282056": {
                     "format": "Standard",
                     "time": "5:15pm",

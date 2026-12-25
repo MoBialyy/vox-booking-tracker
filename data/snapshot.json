@@ -209,7 +209,7 @@
                         "format": "Standard",
                         "time": "8:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282223",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -2819,11 +2819,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
                 },
                 "showtimes": {
-                    "0028-574780": {
-                        "format": "Standard",
-                        "time": "8:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574780"
-                    },
                     "0028-574464": {
                         "format": "Standard",
                         "time": "9:45pm",
@@ -2833,6 +2828,12 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574781"
+                    },
+                    "0028-574780": {
+                        "format": "Standard",
+                        "time": "8:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574780",
+                        "missing": 1
                     }
                 }
             },
@@ -2913,8 +2914,7 @@
                     "0028-574522": {
                         "format": "Standard",
                         "time": "10:45pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-574522"
                     },
                     "0028-574744": {
                         "format": "Standard",
@@ -2972,7 +2972,8 @@
                     "0028-574632": {
                         "format": "Standard",
                         "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574632"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },

@@ -27,7 +27,7 @@
                 "0047-281823": {
                     "format": "4DX",
                     "time": "10:15pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281823"
+                    "url": null
                 },
                 "0047-282206": {
                     "format": "Standard",
@@ -58,12 +58,12 @@
                 "0047-282146": {
                     "format": "GOLD",
                     "time": "7:00pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-282146"
+                    "url": null
                 },
                 "0047-281796": {
                     "format": "Standard",
                     "time": "7:15pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281796"
+                    "url": null
                 },
                 "0047-281768": {
                     "format": "Standard",
@@ -182,12 +182,12 @@
                 "0047-282021": {
                     "format": "Standard",
                     "time": "5:45pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-282021"
+                    "url": null
                 },
                 "0047-282057": {
                     "format": "Standard",
                     "time": "8:15pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-282057"
+                    "url": null
                 },
                 "0047-282022": {
                     "format": "Standard",
@@ -282,7 +282,7 @@
                 "0047-281958": {
                     "format": "Standard",
                     "time": "6:35pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281958"
+                    "url": null
                 }
             }
         },
@@ -299,22 +299,6 @@
                     "format": "Standard",
                     "time": "8:00pm",
                     "url": "https://egy.voxcinemas.com/booking/0047-282223"
-                }
-            }
-        },
-        "the-angry-birds-movie-3-arabic": {
-            "title": "The Angry Birds Movie 3 (Arabic)",
-            "info": {
-                "rating": "G",
-                "language": "Arabic",
-                "duration": "100 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
-            },
-            "showtimes": {
-                "0047-281923": {
-                    "format": "Standard",
-                    "time": "4:45pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281923"
                 }
             }
         }

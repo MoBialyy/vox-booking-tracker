@@ -2773,13 +2773,13 @@
                     "0028-575094": {
                         "format": "GOLD",
                         "time": "4:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575094"
                     },
                     "0028-575072": {
                         "format": "GOLD",
                         "time": "8:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575072"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-575154": {
                         "format": "4DX",

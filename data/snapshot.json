@@ -60,11 +60,6 @@
                     "time": "7:00pm",
                     "url": null
                 },
-                "0047-281767": {
-                    "format": "Standard",
-                    "time": "3:45pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281767"
-                },
                 "0047-282180": {
                     "format": "Standard",
                     "time": "4:15pm",
@@ -202,7 +197,7 @@
                 "0047-282021": {
                     "format": "Standard",
                     "time": "5:45pm",
-                    "url": null
+                    "url": "https://egy.voxcinemas.com/booking/0047-282021"
                 },
                 "0047-282057": {
                     "format": "Standard",

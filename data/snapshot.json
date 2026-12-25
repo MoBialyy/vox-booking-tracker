@@ -203,11 +203,6 @@
                 "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
             },
             "showtimes": {
-                "0047-281881": {
-                    "format": "Kids",
-                    "time": "1:30pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281881"
-                },
                 "0047-281882": {
                     "format": "Kids",
                     "time": "4:00pm",

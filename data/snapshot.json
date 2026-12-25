@@ -36,7 +36,7 @@
                         "time": "11:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -69,7 +69,7 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281769",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -87,7 +87,7 @@
                         "time": "11:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }
@@ -2660,7 +2660,7 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574660",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2677,7 +2677,7 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574781",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2695,66 +2695,14 @@
                         "time": "11:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     },
                     "0028-574926": {
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
-                    }
-                }
-            },
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0028-574436": {
-                        "format": "MAX",
-                        "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574436",
-                        "missing": 4
-                    }
-                }
-            },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0028-574823": {
-                        "format": "Kids",
-                        "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574823",
-                        "missing": 4
-                    }
-                }
-            },
-            "matloub-3a2eleyain-arabic": {
-                "title": "Matloub 3a2eleyain",
-                "info": {
-                    "rating": "12+",
-                    "language": "Arabic",
-                    "duration": "95 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
-                },
-                "showtimes": {
-                    "0028-574594": {
-                        "format": "Standard",
-                        "time": "11:15pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
+                        "missing": 2
                     }
                 }
             }
@@ -6004,24 +5952,7 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172051",
-                        "missing": 1
-                    }
-                }
-            },
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0032-172050": {
-                        "format": "MAX",
-                        "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172050",
-                        "missing": 4
+                        "missing": 2
                     }
                 }
             }

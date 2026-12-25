@@ -29,7 +29,7 @@
                     "format": "MAX",
                     "time": "6:45pm",
                     "url": null,
-                    "missing": 2
+                    "missing": 3
                 }
             }
         },
@@ -77,7 +77,7 @@
                     "format": "GOLD",
                     "time": "6:45pm",
                     "url": null,
-                    "missing": 2
+                    "missing": 3
                 }
             }
         },
@@ -252,23 +252,6 @@
                     "format": "Standard",
                     "time": "8:00pm",
                     "url": "https://egy.voxcinemas.com/booking/0047-282223"
-                }
-            }
-        },
-        "matloub-3a2eleyain-arabic": {
-            "title": "Matloub 3a2eleyain",
-            "info": {
-                "rating": "12+",
-                "language": "Arabic",
-                "duration": "95 min",
-                "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
-            },
-            "showtimes": {
-                "0047-281958": {
-                    "format": "Standard",
-                    "time": "6:35pm",
-                    "url": "https://egy.voxcinemas.com/booking/0047-281958",
-                    "missing": 4
                 }
             }
         }

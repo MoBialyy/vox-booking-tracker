@@ -2666,7 +2666,7 @@
                         "format": "Standard",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574492",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2770,7 +2770,7 @@
                         "time": "10:45pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -6023,22 +6023,6 @@
                     }
                 }
             },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0032-172049": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172049"
-                    }
-                }
-            },
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
@@ -6084,6 +6068,23 @@
                         "format": "Standard",
                         "time": "12:15am",
                         "url": "https://egy.voxcinemas.com/booking/0032-172053"
+                    }
+                }
+            },
+            "avengers-doomsday": {
+                "title": "Avengers: Doomsday",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
+                },
+                "showtimes": {
+                    "0032-172049": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172049",
+                        "missing": 1
                     }
                 }
             }

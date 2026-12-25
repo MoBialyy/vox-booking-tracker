@@ -10,18 +10,48 @@ render_discord  -> list of markdown strings.
 """
 
 import html
-from datetime import datetime
+import re
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from config import BASE_URL, SHOWTIMES_URL
 
 MAX_TEXT = 3800
 MAX_LIST = 25
 
+CAIRO = ZoneInfo("Africa/Cairo")
+
 
 def pretty_date(date):
     """2026-12-26 -> Sat 26 Dec"""
 
     return datetime.strptime(date, "%Y-%m-%d").strftime("%a %d %b")
+
+
+def day_label(date, today=None):
+    """2026-12-25 -> "Today · Fri 25 Dec", "Tomorrow · Sat 26 Dec" or "Sun 27 Dec"."""
+
+    today = today or datetime.now(CAIRO).date()
+    day = datetime.strptime(date, "%Y-%m-%d").date()
+
+    if day == today:
+        return f"Today · {pretty_date(date)}"
+
+    if day == today + timedelta(days=1):
+        return f"Tomorrow · {pretty_date(date)}"
+
+    return pretty_date(date)
+
+
+def clock_time(time_text):
+    """"9:30pm" -> "9:30 PM" (VOX's own text is kept if it looks different)."""
+
+    match = re.fullmatch(r"(\d{1,2}:\d{2})\s*([ap])m", time_text.strip().lower())
+
+    if not match:
+        return time_text
+
+    return f"{match.group(1)} {match.group(2).upper()}M"
 
 
 def date_url(date):
@@ -45,12 +75,29 @@ def _by_format(showtimes):
     return list(groups.items())
 
 
+def _duration(text):
+    """"150 min" -> "2 hr 30 min"."""
+
+    match = re.fullmatch(r"(\d+)\s*min", (text or "").strip())
+
+    if not match:
+        return text
+
+    hours, minutes = divmod(int(match.group(1)), 60)
+
+    if not hours:
+        return f"{minutes} min"
+
+    return f"{hours} hr {minutes} min" if minutes else f"{hours} hr"
+
+
 def details(info):
-    """{"rating": "12+", "language": "English", ...} -> "12+ · English · 150 min" """
+    """{"rating": "12+", "language": "English", "duration": "150 min"}
+    -> "12+ · English · 2 hr 30 min" """
 
     info = info or {}
 
-    parts = [info.get(key) for key in ("rating", "language", "duration")]
+    parts = [info.get("rating"), info.get("language"), _duration(info.get("duration"))]
 
     return " · ".join(p for p in parts if p)
 
@@ -60,136 +107,139 @@ def _clip(text):
     if len(text) <= MAX_TEXT:
         return text
 
-    return text[:MAX_TEXT].rsplit("\n", 1)[0] + "\n…"
+    # Never cut inside a tag: close an open quote block.
+    text = text[:MAX_TEXT].rsplit("\n", 1)[0]
+
+    if text.count("<blockquote>") > text.count("</blockquote>"):
+        text += "</blockquote>"
+
+    return text + "\n…"
+
+
+def _times(showtimes, esc=html.escape):
+    """"9:30 PM · 11:59 PM", unavailable ones marked."""
+
+    return "  ·  ".join(
+        esc(clock_time(s["time"])) if s.get("url") else f"{esc(clock_time(s['time']))} (unavailable)"
+        for s in showtimes
+    )
+
+
+def _format_lines(showtimes):
+
+    esc = html.escape
+
+    return [
+        f"{esc(screen_format)}   {_times(group)}"
+        for screen_format, group in _by_format(showtimes)
+    ]
 
 
 # ---------- Telegram ----------
+#
+# Layout (Telegram HTML): the title in bold as the first line, so phone
+# notifications read well; a quiet subtitle; then one card (quote block)
+# per day. No emoji, times as "9:30 PM".
 
 
-def _telegram_movie(event):
+def _telegram_movie(event, today=None):
 
     esc = html.escape
 
     if event.get("brand_new"):
-        lines = [f"🆕 <b>{esc(event['title'])}</b> — new movie"]
+        kind = "New movie"
+    elif event.get("new_formats"):
+        kind = f"Now in {', '.join(event['new_formats'])}"
     else:
-        lines = [f"🎬 <b>{esc(event['title'])}</b> — new showtimes"]
+        kind = "New showtimes"
 
-    if details(event.get("info")):
-        lines.append(f"<i>{esc(details(event.get('info')))}</i>")
+    subtitle = " · ".join(p for p in (kind, details(event.get("info"))) if p)
 
-    if event.get("new_formats"):
-        lines.append(f"✨ <b>Now in {esc(', '.join(event['new_formats']))}</b>")
+    lines = [f"<b>{esc(event['title'])}</b>", esc(subtitle)]
 
     for day in event["dates"]:
 
-        heading = f"\n<b>{pretty_date(day['date'])}</b>"
+        heading = f"<b>{day_label(day['date'], today)}</b>"
 
         if day["new_on_date"]:
-            heading += " (newly added)"
+            heading += "  ·  just added"
 
-        lines.append(heading)
+        card = [heading] + _format_lines(day["showtimes"])
 
-        for screen_format, showtimes in _by_format(day["showtimes"]):
-
-            times = ", ".join(
-                esc(s["time"]) if s["url"] else f"{esc(s['time'])} (unavailable)"
-                for s in showtimes
-            )
-
-            lines.append(f"{esc(screen_format)}: {times}")
+        lines.append("<blockquote>" + "\n".join(card) + "</blockquote>")
 
     # VOX's app claims /movies/* links, so on a phone with the app
     # installed this opens the movie in the app (booking links don't).
-    button = {"text": "Open in VOX app", "url": movie_url(event["slug"])}
+    button = {"text": "Open in VOX", "url": movie_url(event["slug"])}
 
     poster = (event.get("info") or {}).get("poster")
 
     return _clip("\n".join(lines)), [[button]], poster
 
 
-def _telegram_new_date(event):
+def _telegram_new_date(event, today=None):
 
     titles = event["titles"]
 
-    shown = "\n".join(f"• {html.escape(t)}" for t in titles[:MAX_LIST])
+    shown = "\n".join(html.escape(t) for t in titles[:MAX_LIST])
 
     if len(titles) > MAX_LIST:
-        shown += f"\n… and {len(titles) - MAX_LIST} more"
+        shown += f"\n+ {len(titles) - MAX_LIST} more"
+
+    count = f"{len(titles)} movie" + ("" if len(titles) == 1 else "s")
 
     text = (
-        f"🟢 <b>Booking opened: {pretty_date(event['date'])}</b>\n"
-        f"{len(titles)} movies:\n{shown}"
+        "<b>Booking opened</b>\n"
+        f"{day_label(event['date'], today)} · {count}\n"
+        f"<blockquote>{shown}</blockquote>"
     )
 
-    button = {
-        "text": f"View {pretty_date(event['date'])} showtimes",
-        "url": date_url(event["date"]),
-    }
+    button = {"text": "View showtimes", "url": date_url(event["date"])}
 
     return _clip(text), [[button]], None
 
 
-def _telegram_removed(event):
+def _telegram_removed(event, today=None):
 
-    lines = ["🔴 <b>Removed</b>"]
+    lines = [pretty_date(date) + " · whole day" for date in event["dates"]]
 
-    for date in event["dates"]:
-        lines.append(f"Booking date {pretty_date(date)}")
+    lines += [f"{html.escape(title)} · {pretty_date(date)}" for title, date in event["items"]]
 
-    for title, date in event["items"]:
-        lines.append(f"{html.escape(title)} from {pretty_date(date)}")
+    text = "<b>No longer showing</b>\n<blockquote>" + "\n".join(lines) + "</blockquote>"
 
-    return _clip("\n".join(lines)), [], None
+    return _clip(text), [], None
 
 
-def _telegram_coming_soon(event):
+def _telegram_coming_soon(event, today=None):
 
     esc = html.escape
 
-    lines = [f"🔜 <b>Coming soon: {esc(event['title'])}</b>"]
+    subtitle = "Coming soon"
 
     if event.get("release"):
-        lines.append(f"Release date: {esc(event['release'])}")
+        subtitle += f" · Out {esc(event['release'])}"
 
-    lines.append("Showtimes aren't out yet. You'll get an alert when they are.")
+    text = (
+        f"<b>{esc(event['title'])}</b>\n{subtitle}\n\n"
+        "Showtimes aren't out yet. You'll get an alert when they are."
+    )
 
-    button = {"text": "Open in VOX app", "url": movie_url(event["slug"])}
+    button = {"text": "Open in VOX", "url": movie_url(event["slug"])}
 
-    return _clip("\n".join(lines)), [[button]], event.get("poster")
-
-
-STATUS_TEXT = {"sold_out": "sold out", "back": "back on sale"}
-
-
-def _telegram_availability(event):
-
-    esc = html.escape
-
-    lines = [f"🎟️ <b>{esc(event['title'])}</b> — availability"]
-
-    for change in event["changes"]:
-        lines.append(
-            f"{pretty_date(change['date'])} · {esc(change['format'])} "
-            f"{esc(change['time'])}: <b>{STATUS_TEXT[change['status']]}</b>"
-        )
-
-    button = {"text": "Open in VOX app", "url": movie_url(event["slug"])}
-
-    return _clip("\n".join(lines)), [[button]], None
+    return _clip(text), [[button]], event.get("poster")
 
 
-def render_telegram(events):
+def render_telegram(events, today=None):
+    """today: optional date for the Today/Tomorrow labels (tests)."""
 
     renderers = {
         "new_date": _telegram_new_date,
         "movie": _telegram_movie,
         "coming_soon": _telegram_coming_soon,
-        "availability": _telegram_availability,
         "removed": _telegram_removed,
     }
 
-    return [renderers[event["kind"]](event) for event in events]
+    return [renderers[event["kind"]](event, today) for event in events]
 
 
 # ---------- Discord ----------
@@ -211,64 +261,52 @@ def _discord_event(event):
         titles = ", ".join(_md(t) for t in event["titles"][:MAX_LIST])
 
         if len(event["titles"]) > MAX_LIST:
-            titles += f" … and {len(event['titles']) - MAX_LIST} more"
+            titles += f" + {len(event['titles']) - MAX_LIST} more"
 
         return (
-            f"🟢 **Booking opened: [{pretty_date(event['date'])}]"
-            f"(<{date_url(event['date'])}>)**\n{titles}"
+            f"**Booking opened** · [{day_label(event['date'])}](<{date_url(event['date'])}>)\n"
+            f"{titles}"
         )
 
     if event["kind"] == "removed":
 
-        parts = [f"Booking date {pretty_date(d)}" for d in event["dates"]]
-        parts += [f"{_md(t)} from {pretty_date(d)}" for t, d in event["items"]]
+        parts = [f"{pretty_date(d)} (whole day)" for d in event["dates"]]
+        parts += [f"{_md(t)} · {pretty_date(d)}" for t, d in event["items"]]
 
-        return "🔴 **Removed:** " + "; ".join(parts)
+        return "**No longer showing**\n" + "\n".join(parts)
 
     if event["kind"] == "coming_soon":
 
-        release = f" (release: {event['release']})" if event.get("release") else ""
+        release = f" · Out {event['release']}" if event.get("release") else ""
 
-        return (
-            f"🔜 **Coming soon: [{_md(event['title'])}](<{movie_url(event['slug'])}>)**"
-            f"{release}"
-        )
-
-    if event["kind"] == "availability":
-
-        changes = "; ".join(
-            f"{pretty_date(c['date'])} {_md(c['format'])} {c['time']}: {STATUS_TEXT[c['status']]}"
-            for c in event["changes"]
-        )
-
-        return f"🎟️ **{_md(event['title'])}**: {changes}"
+        return f"**[{_md(event['title'])}](<{movie_url(event['slug'])}>)**\nComing soon{release}"
 
     if event.get("brand_new"):
-        lines = [f"🆕 **{_md(event['title'])}** — new movie"]
+        kind = "New movie"
+    elif event.get("new_formats"):
+        kind = f"Now in {', '.join(event['new_formats'])}"
     else:
-        lines = [f"🎬 **{_md(event['title'])}** — new showtimes"]
+        kind = "New showtimes"
 
-    if details(event.get("info")):
-        lines.append(f"*{_md(details(event.get('info')))}*")
+    subtitle = " · ".join(p for p in (kind, details(event.get("info"))) if p)
 
-    if event.get("new_formats"):
-        lines.append(f"✨ **Now in {_md(', '.join(event['new_formats']))}**")
+    lines = [f"**{_md(event['title'])}**", _md(subtitle)]
 
     for day in event["dates"]:
 
-        new = " (newly added)" if day["new_on_date"] else ""
+        new = " · just added" if day["new_on_date"] else ""
 
-        lines.append(f"**{pretty_date(day['date'])}**{new}")
+        lines.append(f"> **{day_label(day['date'])}**{new}")
 
         for screen_format, showtimes in _by_format(day["showtimes"]):
 
-            times = ", ".join(
-                f"[{s['time']}](<{s['url']}>)" if s["url"]
-                else f"{s['time']} (unavailable)"
+            times = "  ·  ".join(
+                f"[{clock_time(s['time'])}](<{s['url']}>)" if s["url"]
+                else f"{clock_time(s['time'])} (unavailable)"
                 for s in showtimes
             )
 
-            lines.append(f"{_md(screen_format)}: {times}")
+            lines.append(f"> {_md(screen_format)}   {times}")
 
     return "\n".join(lines)
 
@@ -308,11 +346,9 @@ def render_day(movies, date, label, matches_watch=None, after_minutes=None, form
     Returns (html_text, buttons).
     """
 
-    esc = html.escape
+    heading = f"<b>{label}</b>\n{pretty_date(date)}"
 
-    heading = f"🎬 <b>{label}, {pretty_date(date)}</b>"
-
-    button = [[{"text": "Open in VOX app", "url": date_url(date)}]]
+    button = [[{"text": "Open in VOX", "url": date_url(date)}]]
 
     blocks = []
 
@@ -332,22 +368,13 @@ def render_day(movies, date, label, matches_watch=None, after_minutes=None, form
         if not showtimes:
             continue
 
-        lines = [f"<b>{esc(movie['title'])}</b>"]
+        showtimes.sort(key=lambda s: minutes_after_midnight(s["time"]))
 
-        for screen_format, group in _by_format(showtimes):
+        card = [f"<b>{html.escape(movie['title'])}</b>"] + _format_lines(showtimes)
 
-            group = sorted(group, key=lambda s: minutes_after_midnight(s["time"]))
-
-            times = ", ".join(
-                esc(s["time"]) if s["url"] else f"{esc(s['time'])} (unavailable)"
-                for s in group
-            )
-
-            lines.append(f"{esc(screen_format)}: {times}")
-
-        blocks.append("\n".join(lines))
+        blocks.append("<blockquote>" + "\n".join(card) + "</blockquote>")
 
     if not blocks:
         return None, button
 
-    return _clip(heading + "\n\n" + "\n\n".join(blocks)), button
+    return _clip(heading + "\n" + "\n".join(blocks)), button

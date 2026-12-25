@@ -1,6 +1,6 @@
 import copy
 
-from services.comparer import compare_snapshots, is_legacy
+from services.comparer import MISSING_SCANS, compare_snapshots, is_legacy
 
 TODAY = "2026-12-24"
 D1, D2, D3 = "2026-12-24", "2026-12-25", "2026-12-26"
@@ -65,14 +65,52 @@ def test_new_booking_date(day):
     assert len(events[0]["titles"]) == 11
 
 
-def test_removed_from_future_date_is_reported(day):
+def scans_without(day, remove, count):
+    """Runs count scans in a row where remove(new) deletes something."""
 
-    new = snapshot(day, D1, D2)
-    del new[D2]["hadoota-arabic"]
+    saved = snapshot(day, D1, D2, D3)
+    results = []
 
-    events = compare_snapshots(snapshot(day, D1, D2), new, TODAY)
+    for _ in range(count):
+        new = snapshot(day, D1, D2, D3)
+        remove(new)
+        results.append(compare_snapshots(saved, new, TODAY))
+        saved = new
 
-    assert events == [{"kind": "removed", "items": [("Hadoota", D2)], "dates": []}]
+    return results, saved
+
+
+def test_removed_from_future_date_is_reported_after_5_scans(day):
+
+    def remove(new):
+        del new[D2]["hadoota-arabic"]
+
+    results, saved = scans_without(day, remove, MISSING_SCANS)
+
+    assert results[:-1] == [[]] * (MISSING_SCANS - 1)
+    assert results[-1] == [{"kind": "removed", "items": [("Hadoota", D2)], "dates": []}]
+    assert "hadoota-arabic" not in saved[D2]
+
+
+def test_removed_date_is_reported_after_5_scans(day):
+
+    results, saved = scans_without(day, lambda new: new.pop(D3), MISSING_SCANS)
+
+    assert results[-1] == [{"kind": "removed", "items": [], "dates": [D3]}]
+    assert D3 not in saved
+
+
+def test_movie_or_date_flapping_back_is_not_news(day):
+
+    # VOX served an old page: a movie and a whole date vanish for 2 scans.
+    def remove(new):
+        del new[D2]["hadoota-arabic"]
+        new.pop(D3)
+
+    results, saved = scans_without(day, remove, 2)
+
+    assert results == [[], []]
+    assert compare_snapshots(saved, snapshot(day, D1, D2, D3), TODAY) == []
 
 
 def test_nothing_reported_for_today_or_the_past(day):

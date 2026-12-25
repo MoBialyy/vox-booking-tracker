@@ -81,7 +81,7 @@ def cleanup(snapshot, coming_soon, now):
             names = ", ".join(f"\"{html.escape(t)}\"" for t in finished)
 
             text = (
-                f"🏁 {names} {'has' if len(finished) == 1 else 'have'} finished showing, "
+                f"{names} {'has' if len(finished) == 1 else 'have'} finished showing, "
                 "so I removed it from your watchlist."
             )
 

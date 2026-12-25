@@ -5,7 +5,7 @@ from services.messages import render_discord
 
 MAX_LENGTH = 1900
 
-HEADER = "🎬 **VOX Booking Update**\n\n"
+HEADER = "**VOX Booking Tracker**\n\n"
 
 
 def _post(content):

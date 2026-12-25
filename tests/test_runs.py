@@ -45,7 +45,7 @@ def test_alerts_follow_watchlists(day, telegram_outbox):
 
     assert len(to(1)) == 2
     assert len(to(2)) == 1 and "Dune" in to(2)[0]
-    assert telegram_outbox[0]["reply_markup"]["inline_keyboard"][0][0]["text"] == "Open in VOX app"
+    assert telegram_outbox[0]["reply_markup"]["inline_keyboard"][0][0]["text"] == "Open in VOX"
 
 
 def test_blocked_user_is_removed(monkeypatch):
@@ -142,7 +142,7 @@ def test_full_run_sends_alert_and_records_change(day, quiet_run, monkeypatch):
 
     telegram_alerts = [m for m in quiet_run if m.get("chat_id") == 1]
 
-    assert len(telegram_alerts) == 1 and "11:59pm" in telegram_alerts[0]["text"]
+    assert len(telegram_alerts) == 1 and "11:59 PM" in telegram_alerts[0]["text"]
     assert json.loads(Path("data/snapshot.json").read_text()) == new
     assert "1 movie with new showtimes" in Path("data/stats.json").read_text()
 

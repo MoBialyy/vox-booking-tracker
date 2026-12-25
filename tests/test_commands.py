@@ -45,10 +45,10 @@ def last(replies):
 def test_start_stop(replies):
 
     send("/start")
-    assert "Welcome" in last(replies) and users.get_user(ME)
+    assert "You're in" in last(replies) and users.get_user(ME)
 
     send("/stop")
-    assert "unsubscribed" in last(replies) and users.get_user(ME) is None
+    assert "Alerts off" in last(replies) and users.get_user(ME) is None
 
 
 def test_watch_flow(replies, snapshot_file):
@@ -56,16 +56,16 @@ def test_watch_flow(replies, snapshot_file):
     send("/start")
 
     send("/watch dune")
-    assert "Showing now:\n• Dune: Part Three" in last(replies)
+    assert "Showing now\n<blockquote>Dune: Part Three</blockquote>" in last(replies)
 
     send("/watch  DUNE ")
     assert "already watching" in last(replies)
 
     send("/watch@VoxBot spider-man 9")
-    assert "Not showing right now" in last(replies)
+    assert "Not showing yet" in last(replies)
 
     send("/list")
-    assert last(replies).count("•") == 2
+    assert "<blockquote>dune\nspider-man 9</blockquote>" in last(replies)
 
     send("/unwatch dune")
     assert "Removed" in last(replies) and users.get_user(ME)["watch"] == ["spider-man 9"]
@@ -111,12 +111,12 @@ def test_today_and_tomorrow(replies, snapshot_file, monkeypatch):
 
     today = last(replies)
 
-    assert today.startswith("🎬 <b>Today, Thu 24 Dec</b>")
-    assert "12:30pm" not in today and "7:30pm" in today         # past times hidden
-    assert replies[-1]["buttons"][0][0]["text"] == "Open in VOX app"
+    assert today.startswith("<b>Today</b>\nThu 24 Dec\n")
+    assert "12:30 PM" not in today and "7:30 PM" in today         # past times hidden
+    assert replies[-1]["buttons"][0][0]["text"] == "Open in VOX"
 
     send("/tomorrow")
-    assert "Tomorrow, Fri 25 Dec" in last(replies) and "12:30pm" in last(replies)
+    assert "<b>Tomorrow</b>\nFri 25 Dec" in last(replies) and "12:30 PM" in last(replies)
 
 
 def test_today_respects_watchlist(replies, snapshot_file, monkeypatch):
@@ -160,7 +160,7 @@ def test_stats_for_owner(replies, snapshot_file):
     assert "Scanning: 2 dates, Thu 24 Dec to Fri 25 Dec" in text
     assert "Tracking: 11 movies, 128 showtimes" in text
     assert "Last change: Wed 23 Dec, 10:07 PM (1 new date)" in text
-    assert "Health: ✅ OK" in text
+    assert "Health: OK" in text
 
 
 def test_check_updates_keeps_offset_when_key_missing(monkeypatch):

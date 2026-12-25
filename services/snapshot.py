@@ -27,13 +27,18 @@ def bookable_dates():
     Quick check: downloads only today's page and returns
     (today's movies, [bookable dates from the date bar]).
     Raises if the page can't be downloaded.
+
+    Just after midnight VOX still lists yesterday while its late shows
+    play. That date is dropped, or it would look newly opened every run.
     """
 
     today = today_cairo().strftime("%Y-%m-%d")
 
     html = fetch_html(page_url(today))
 
-    return parse_movies(html), parse_date_bar(html, today)
+    dates = [d for d in parse_date_bar(html, today) if d >= today]
+
+    return parse_movies(html), dates
 
 
 def build_snapshot():

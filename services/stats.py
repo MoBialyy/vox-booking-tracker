@@ -26,7 +26,6 @@ LABELS = [
     ("new_date", "new date", "new dates"),
     ("movie", "movie with new showtimes", "movies with new showtimes"),
     ("coming_soon", "coming-soon title", "coming-soon titles"),
-    ("availability", "availability change", "availability changes"),
     ("removed", "removal", "removals"),
 ]
 

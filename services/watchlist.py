@@ -102,17 +102,6 @@ def filter_events(events, user=None):
             if watched or not terms or new_movies:
                 kept.append(event)
 
-        elif kind == "availability":
-
-            # Sold-out news is only useful for movies someone is following.
-            if not terms or not watched:
-                continue
-
-            changes = [c for c in event["changes"] if format_ok(c["format"], formats)]
-
-            if changes:
-                kept.append({**event, "changes": changes})
-
         elif kind == "new_date":
 
             if not terms:

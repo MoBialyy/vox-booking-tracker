@@ -19,16 +19,20 @@ OFFSET_FILE = Path("data/telegram_offset.json")
 MAX_WATCH = 20
 
 COMMANDS = (
-    "▶️ /start - Subscribe to notifications\n"
-    "⏹️ /stop - Unsubscribe from notifications\n"
-    "👀 /watch &lt;movie&gt; - Only alert me about this movie\n"
-    "🚫 /unwatch &lt;movie&gt; - Remove it (/unwatch all = every movie again)\n"
-    "📋 /list - Show my watchlist\n"
-    "📅 /today, /tomorrow - Showtimes (add \"all\" to skip your filters)\n"
-    "🎞️ /formats imax 4dx - Only these screen formats (/formats all = every format)\n"
-    "🆕 /newmovies on|off - With a watchlist, still hear about brand-new movies\n"
-    "📊 /status - Show your subscription status\n"
-    "❓ /help - Show this message"
+    "<b>Alerts</b>\n"
+    "/start  Turn alerts on\n"
+    "/stop  Turn alerts off\n"
+    "/status  Your settings\n"
+    "\n"
+    "<b>Showtimes</b>\n"
+    "/today  ·  /tomorrow  Add \"all\" to skip your filters\n"
+    "\n"
+    "<b>Filters</b>\n"
+    "/watch dune  Only alert me about this movie\n"
+    "/unwatch dune  Remove it (/unwatch all for every movie)\n"
+    "/list  Your watchlist\n"
+    "/formats imax 4dx  Only these formats (/formats all to reset)\n"
+    "/newmovies on|off  Hear about new movies with a watchlist"
 )
 
 
@@ -81,11 +85,15 @@ def current_titles():
 def watchlist_text(terms):
 
     if not terms:
-        return "Watchlist: <b>all movies</b> (you get every alert)"
+        return "Watchlist   All movies"
 
-    lines = "\n".join(f"• {html.escape(t)}" for t in terms)
+    return "Watchlist   " + ", ".join(html.escape(t) for t in terms)
 
-    return f"Watchlist (only these movies):\n{lines}"
+
+def card(lines):
+    """Lines grouped in one quote block, like an iOS settings group."""
+
+    return "<blockquote>" + "\n".join(lines) + "</blockquote>"
 
 
 def handle_start(chat_id, chat, arg):
@@ -98,10 +106,9 @@ def handle_start(chat_id, chat, arg):
 
     reply(
         chat_id,
-        "🎬 Welcome to VOX Booking Tracker!\n\n"
-        "You are now subscribed to every new showtime. "
-        "Use /watch to only follow specific movies.\n\n"
-        f"Available commands:\n\n{COMMANDS}",
+        "<b>You're in</b>\n"
+        f"Alerts for new showtimes at VOX {CINEMA['name']}.\n\n"
+        f"{COMMANDS}",
     )
 
 
@@ -111,8 +118,8 @@ def handle_stop(chat_id, chat, arg):
 
     reply(
         chat_id,
-        "👋 You have been unsubscribed.\n\n"
-        "Send /start anytime to subscribe again.",
+        "<b>Alerts off</b>\n"
+        "Send /start anytime to turn them back on.",
     )
 
 
@@ -120,29 +127,29 @@ def handle_status(chat_id, chat, arg):
 
     user = get_user(chat_id)
 
-    status = "✅ Active" if user else "❌ Not subscribed"
+    if not user:
+        reply(chat_id, "<b>Alerts off</b>\nSend /start to turn them on.")
+        return
 
-    text = (
-        "🎬 <b>VOX Booking Tracker</b>\n\n"
-        f"📍 Cinema: {CINEMA['name']}\n"
-        "📅 Scanning: next 14 days\n\n"
-        f"Subscription: {status}"
+    reply(
+        chat_id,
+        "<b>Your alerts</b>\n"
+        + card([
+            "Alerts   On",
+            watchlist_text(user.get("watch", [])),
+            formats_text(user.get("formats", [])),
+            "New movies   " + ("On" if user.get("new_movies", True) else "Off"),
+        ])
+        + f"\nVOX {CINEMA['name']} · next 14 days",
     )
-
-    if user:
-        text += "\n" + watchlist_text(user.get("watch", []))
-        text += "\n" + formats_text(user.get("formats", []))
-        text += "\nNew movies: " + ("on" if user.get("new_movies", True) else "off")
-
-    reply(chat_id, text)
 
 
 def formats_text(formats):
 
     if not formats:
-        return "Formats: <b>all</b>"
+        return "Formats   All"
 
-    return "Formats: " + ", ".join(html.escape(f) for f in formats)
+    return "Formats   " + ", ".join(html.escape(f) for f in formats)
 
 
 def known_formats():
@@ -173,15 +180,16 @@ def handle_formats(chat_id, chat, arg):
     if not words:
         reply(
             chat_id,
-            "🎞️ " + formats_text(user.get("formats", []))
-            + "\n\nAvailable: " + ", ".join(html.escape(f) for f in available)
-            + "\n\nExample: /formats imax 4dx\n/formats all = every format",
+            "<b>Formats</b>\n"
+            + card([formats_text(user.get("formats", [])),
+                    "Available   " + ", ".join(html.escape(f) for f in available)])
+            + "\nExample: /formats imax 4dx\n/formats all for every format",
         )
         return
 
     if words == ["all"]:
         set_setting(chat_id, "formats", [])
-        reply(chat_id, "🎞️ You'll get every screen format again.")
+        reply(chat_id, "<b>Formats</b>\nEvery format again.")
         return
 
     by_name = {normalize(f): f for f in available}
@@ -193,7 +201,7 @@ def handle_formats(chat_id, chat, arg):
         reply(
             chat_id,
             f"I don't know: {html.escape(', '.join(unknown))}\n"
-            "Available: " + ", ".join(html.escape(f) for f in available),
+            "Available   " + ", ".join(html.escape(f) for f in available),
         )
         return
 
@@ -203,8 +211,8 @@ def handle_formats(chat_id, chat, arg):
 
     reply(
         chat_id,
-        "🎞️ " + formats_text(chosen)
-        + "\n\nAlerts and /today now only show these formats.",
+        "<b>Formats</b>\n" + card([formats_text(chosen)])
+        + "\nAlerts and /today now only show these formats.",
     )
 
 
@@ -222,25 +230,25 @@ def handle_newmovies(chat_id, chat, arg):
         state = "on" if user.get("new_movies", True) else "off"
         reply(
             chat_id,
-            f"🆕 New movies: <b>{state}</b>\n\n"
-            "When on, a watchlist doesn't hide brand-new movies or coming-soon "
-            "announcements.\n/newmovies on or /newmovies off",
+            "<b>New movies</b>\n" + card([f"New movies   {state.capitalize()}"])
+            + "\nWhen on, a watchlist doesn't hide brand-new movies or coming-soon "
+            "titles.\n/newmovies on or /newmovies off",
         )
         return
 
     set_setting(chat_id, "new_movies", choice == "on")
 
     if choice == "on":
-        text = "🆕 You'll hear about brand-new movies even with a watchlist."
+        text = "<b>New movies on</b>\nYou'll hear about brand-new movies even with a watchlist."
     else:
-        text = "🆕 Off. With a watchlist you'll only hear about your watched movies."
+        text = "<b>New movies off</b>\nWith a watchlist you'll only hear about watched movies."
 
     reply(chat_id, text)
 
 
 def handle_help(chat_id, chat, arg):
 
-    reply(chat_id, f"🤖 <b>VOX Booking Tracker</b>\n\nAvailable commands:\n\n{COMMANDS}")
+    reply(chat_id, f"<b>VOX Booking Tracker</b>\nVOX {CINEMA['name']}\n\n{COMMANDS}")
 
 
 def handle_watch(chat_id, chat, arg):
@@ -277,16 +285,19 @@ def handle_watch(chat_id, chat, arg):
         set_setting(chat_id, "watch_seen", sorted(set(user.get("watch_seen") or []) | {term}))
 
     if found:
-        now = "Showing now:\n" + "\n".join(f"• {html.escape(t)}" for t in found)
+        now = "Showing now\n" + card([html.escape(t) for t in found])
     else:
-        now = "Not showing right now. You'll get an alert as soon as it appears."
+        now = "Not showing yet. You'll get an alert as soon as it appears.\n"
+
+    extra = (
+        ", plus brand-new movies (/newmovies off to stop)"
+        if user.get("new_movies", True) else ""
+    )
 
     reply(
         chat_id,
-        f"👀 Watching \"{html.escape(term)}\".\n\n{now}\n\n"
-        "You'll now get full alerts only for your watchlist"
-        + (", plus a heads-up about brand-new movies (/newmovies off to stop).\n"
-           if user.get("new_movies", True) else ".\n")
+        f"<b>Watching {html.escape(term)}</b>\n{now}"
+        f"Alerts are now for your watchlist only{extra}.\n\n"
         + watchlist_text(terms),
     )
 
@@ -305,7 +316,7 @@ def handle_unwatch(chat_id, chat, arg):
 
     if term == "all":
         set_watch(chat_id, [])
-        reply(chat_id, "🔔 Watchlist cleared. You'll get alerts for every movie again.")
+        reply(chat_id, "<b>Watchlist cleared</b>\nAlerts for every movie again.")
         return
 
     if not term:
@@ -320,7 +331,7 @@ def handle_unwatch(chat_id, chat, arg):
 
     set_watch(chat_id, kept)
 
-    reply(chat_id, f"🚫 Removed \"{html.escape(arg.strip())}\".\n\n" + watchlist_text(kept))
+    reply(chat_id, f"<b>Removed {html.escape(arg.strip())}</b>\n" + watchlist_text(kept))
 
 
 def handle_list(chat_id, chat, arg):
@@ -331,7 +342,13 @@ def handle_list(chat_id, chat, arg):
         reply(chat_id, "Send /start first to subscribe.")
         return
 
-    reply(chat_id, "📋 " + watchlist_text(user.get("watch", [])))
+    terms = user.get("watch", [])
+
+    if not terms:
+        reply(chat_id, "<b>Watchlist</b>\nEmpty, so you get alerts for every movie.\nAdd one with /watch dune")
+        return
+
+    reply(chat_id, "<b>Watchlist</b>\n" + card([html.escape(t) for t in terms]))
 
 
 def show_day(chat_id, arg, days_ahead, label):
@@ -387,7 +404,7 @@ def show_day(chat_id, arg, days_ahead, label):
         what = " and ".join(
             w for w, on in (("watchlist", use_watch), ("formats", formats)) if on
         )
-        text += f"\n\n<i>Your {what} only. /{label.lower()} all shows everything.</i>"
+        text += f"\n<i>Your {what} only · /{label.lower()} all for everything</i>"
 
     reply(chat_id, text, buttons)
 
@@ -464,20 +481,26 @@ def handle_stats(chat_id, chat, arg):
     state = health.load_health()
 
     if state["failures"]:
-        status = f"⚠️ {state['failures']} failed run(s) in a row: {esc(state['last_error'])}"
+        status = f"{state['failures']} failed run(s) in a row: {esc(state['last_error'])}"
     else:
-        status = "✅ OK"
+        status = "OK"
 
     reply(
         chat_id,
-        "📊 <b>Bot stats</b>\n\n"
-        f"Subscribers: {len(users)} ({len(watchers)} with a watchlist)\n"
-        f"Watched: {watched}\n\n"
-        f"Scanning: {scanning}\n"
-        f"Tracking: {len(movies)} movies, {showtimes} showtimes\n"
-        f"Last change: {last_change}\n\n"
-        f"Health: {status}\n"
-        f"This run: {clock(datetime.now(CAIRO))}",
+        "<b>Bot stats</b>\n"
+        + card([
+            f"Subscribers: {len(users)} ({len(watchers)} with a watchlist)",
+            f"Watched: {watched}",
+        ])
+        + card([
+            f"Scanning: {scanning}",
+            f"Tracking: {len(movies)} movies, {showtimes} showtimes",
+            f"Last change: {last_change}",
+        ])
+        + card([
+            f"Health: {status}",
+            f"This run: {clock(datetime.now(CAIRO))}",
+        ]),
     )
 
 

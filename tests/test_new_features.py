@@ -1,6 +1,6 @@
 """
-Format alerts, coming soon, format filter, quick date check, sold out,
-and the /newmovies setting.
+Format alerts, coming soon, format filter, quick date check, no sold-out
+or unavailable messages, and the /newmovies setting.
 """
 
 import copy
@@ -75,7 +75,7 @@ def test_new_format_is_flagged(day):
 
     text, _, _ = render_telegram([event])[0]
 
-    assert "✨ <b>Now in 4DX</b>" in text
+    assert "\nNow in 4DX · " in text
 
 
 def test_extra_showtime_in_known_format_is_not_flagged(day):
@@ -96,13 +96,13 @@ def test_brand_new_movie(day):
     event = compare_snapshots(old, two_days(day), TODAY)[0]
 
     assert event["brand_new"] is True and event["new_formats"] == []
-    assert "🆕 <b>Hexed</b> — new movie" in render_telegram([event])[0][0]
+    assert render_telegram([event])[0][0].startswith("<b>Hexed</b>\nNew movie · ")
 
 
-# ---------- E: sold out / back on sale ----------
+# ---------- E: no sold-out or unavailable messages ----------
 
 
-def test_sold_out_and_back_on_sale(day):
+def test_sold_out_and_back_on_sale_send_nothing(day):
 
     old = two_days(day)
     new = two_days(day)
@@ -110,33 +110,91 @@ def test_sold_out_and_back_on_sale(day):
     dune = list(new[D2]["dune-part-three"]["showtimes"])
     new[D2]["dune-part-three"]["showtimes"][dune[0]]["url"] = None              # sells out
 
-    angry = "avengers-doomsday-infinity-vision"
-    gone = next(k for k, v in old[D2][angry]["showtimes"].items() if v["url"] is None)
-    new[D2][angry]["showtimes"][gone]["url"] = "https://egy.voxcinemas.com/booking/x"  # back
+    assert compare_snapshots(old, new, TODAY) == []
+    assert new[D2]["dune-part-three"]["showtimes"][dune[0]]["announced"] is True
 
-    events = {e["slug"]: e for e in compare_snapshots(old, new, TODAY) if e["kind"] == "availability"}
-
-    assert events["dune-part-three"]["changes"][0]["status"] == "sold_out"
-    assert events[angry]["changes"][0]["status"] == "back"
-
-    text, _, _ = render_telegram([events["dune-part-three"]])[0]
-    assert "<b>sold out</b>" in text and "Fri 25 Dec · IMAX" in text
+    # Back on sale the next run: it was bookable before, so still nothing.
+    again = two_days(day)
+    assert compare_snapshots(new, again, TODAY) == []
 
 
-def test_booking_closing_today_is_not_sold_out(day):
+def test_new_unavailable_times_are_left_out(day):
 
     old = two_days(day)
     new = two_days(day)
 
-    dune = new[TODAY]["dune-part-three"]["showtimes"]
+    dune = new[D2]["dune-part-three"]["showtimes"]
+    dune["new-open"] = {"format": "IMAX", "time": "1:00am", "url": "https://egy.voxcinemas.com/booking/n"}
+    dune["new-closed"] = {"format": "IMAX", "time": "2:00am", "url": None}
+
+    events = compare_snapshots(old, new, TODAY)
+
+    assert [s["id"] for s in events[0]["dates"][0]["showtimes"]] == ["new-open"]
+    assert "unavailable" not in render_telegram(events)[0][0]
+
+
+def test_only_unavailable_new_times_send_nothing_until_booking_opens(day):
+
+    old = two_days(day)
+    new = two_days(day)
+    new[D2]["dune-part-three"]["showtimes"]["later"] = {"format": "IMAX", "time": "2:00am", "url": None}
+
+    assert compare_snapshots(old, new, TODAY) == []
+    assert "announced" not in new[D2]["dune-part-three"]["showtimes"]["later"]
+
+    # Booking opens: now it is reported as a new showtime.
+    opened = copy.deepcopy(new)
+    opened[D2]["dune-part-three"]["showtimes"]["later"]["url"] = "https://egy.voxcinemas.com/booking/l"
+
+    events = compare_snapshots(new, opened, TODAY)
+
+    assert [s["id"] for s in events[0]["dates"][0]["showtimes"]] == ["later"]
+
+
+def test_started_show_coming_back_is_not_new(day):
+
+    old = two_days(day)
+    new = two_days(day)
+
+    dune = old[TODAY]["dune-part-three"]["showtimes"]
     show = next(k for k, v in dune.items() if v["time"] == "7:30pm")
-    dune[show]["url"] = None
+    del dune[show]          # VOX dropped it once it started
 
-    # 7:00 PM: the 7:30 PM show is closing, not selling out.
-    assert compare_snapshots(old, new, TODAY, now_minutes=19 * 60) == []
+    # 8:00 PM: the 7:30 PM show reappears. Not news.
+    assert compare_snapshots(old, new, TODAY, now_minutes=20 * 60) == []
 
-    # 3:00 PM: unavailable hours before the show means sold out.
-    assert compare_snapshots(old, new, TODAY, now_minutes=15 * 60)[0]["kind"] == "availability"
+    # 5:00 PM: a 7:30 PM time that is really new is still reported.
+    assert compare_snapshots(old, new, TODAY, now_minutes=17 * 60)[0]["kind"] == "movie"
+
+
+def test_yesterday_after_midnight_is_ignored(monkeypatch):
+
+    page = DATE_BAR.replace(
+        "<li><span>Today</span></li>",
+        '<li><a href="/showtimes?c=city-centre-almaza&amp;d=20261223">Wed 23 Dec</a></li>'
+        "<li><span>Today</span></li>",
+    )
+
+    monkeypatch.setattr(snapshot_module, "today_cairo", lambda: datetime(2026, 12, 24).date())
+    monkeypatch.setattr(snapshot_module, "fetch_html", lambda url: page)
+
+    _, dates = snapshot_module.bookable_dates()
+
+    assert dates == ["2026-12-24", "2026-12-25", "2026-12-26"]
+
+
+def test_brand_new_movie_with_no_bookable_times_waits(day):
+
+    old = two_days(day)
+    new = two_days(day)
+
+    for date in (TODAY, D2):
+        del old[date]["dune-part-three"]
+    del new[TODAY]["dune-part-three"]
+    for showtime in new[D2]["dune-part-three"]["showtimes"].values():
+        showtime["url"] = None
+
+    assert compare_snapshots(old, new, TODAY) == []
 
 
 # ---------- I + /newmovies: per-subscriber filtering ----------
@@ -179,18 +237,6 @@ def test_coming_soon_filtering():
     assert filter_events(event, {"watch": ["sonic"], "new_movies": False}) == event
 
 
-def test_availability_only_for_watchers():
-
-    event = [{"kind": "availability", "slug": "d", "title": "Dune", "info": {},
-              "changes": [{"date": D2, "format": "IMAX", "time": "9:00pm", "url": None,
-                           "status": "sold_out"}]}]
-
-    assert filter_events(event, {}) == []
-    assert filter_events(event, {"watch": ["hexed"]}) == []
-    assert filter_events(event, {"watch": ["dune"]}) == event
-    assert filter_events(event, {"watch": ["dune"], "formats": ["4dx"]}) == []
-
-
 # ---------- T: coming soon ----------
 
 
@@ -213,7 +259,7 @@ def test_coming_soon_baseline_then_new_titles(monkeypatch):
 
     text, buttons, image = render_telegram(events)[0]
 
-    assert "🔜 <b>Coming soon: The Beekeeper 2</b>" in text and "14 January 2027" in text
+    assert text.startswith("<b>The Beekeeper 2</b>\nComing soon · Out 14 January 2027")
     assert buttons[0][0]["url"].endswith("/movies/the-beekeeper-2")
     assert image.startswith("https://assets.voxcinemas.com/")
     assert "Coming soon" in render_discord(events)[0]
@@ -334,7 +380,7 @@ def send(text):
 def test_formats_command(replies):
 
     send("/formats")
-    assert "Formats: <b>all</b>" in replies[-1] and "IMAX" in replies[-1]
+    assert "Formats   All" in replies[-1] and "IMAX" in replies[-1]
 
     send("/formats imax 4DX")
     assert users.get_user(1)["formats"] == ["IMAX", "4DX"]
@@ -349,13 +395,13 @@ def test_formats_command(replies):
 def test_newmovies_command(replies):
 
     send("/newmovies")
-    assert "<b>on</b>" in replies[-1]
+    assert "New movies   On" in replies[-1]
 
     send("/newmovies off")
     assert users.get_user(1)["new_movies"] is False
 
     send("/status")
-    assert "New movies: off" in replies[-1] and "Formats: <b>all</b>" in replies[-1]
+    assert "New movies   Off" in replies[-1] and "Formats   All" in replies[-1]
 
     send("/newmovies on")
     assert users.get_user(1)["new_movies"] is True
@@ -363,14 +409,22 @@ def test_newmovies_command(replies):
 
 def test_tomorrow_uses_formats(replies, monkeypatch):
 
+    class FixedDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 24, 12, 0, tzinfo=CAIRO)
+
+    # The saved snapshot has fixed dates, so pin "today" to match it.
+    monkeypatch.setattr(updates, "datetime", FixedDatetime)
+
     send("/formats imax")
     send("/tomorrow")
 
-    assert "IMAX:" in replies[-1] and "Standard:" not in replies[-1]
+    assert "IMAX   " in replies[-1] and "Standard   " not in replies[-1]
     assert "Your formats only" in replies[-1]
 
     send("/tomorrow all")
-    assert "Standard:" in replies[-1]
+    assert "Standard   " in replies[-1]
 
 
 # ---------- trigger time (which minute a run belongs to) ----------

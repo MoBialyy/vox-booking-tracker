@@ -1,4 +1,8 @@
+from datetime import date
+
 from services.messages import (
+    clock_time,
+    day_label,
     details,
     minutes_after_midnight,
     pretty_date,
@@ -30,20 +34,20 @@ def test_pretty_date():
 
 def test_details_line():
 
-    assert details({"rating": "12+", "language": "English", "duration": "150 min"}) == "12+ · English · 150 min"
+    assert details({"rating": "12+", "language": "English", "duration": "150 min"}) == "12+ · English · 2 hr 30 min"
+    assert details({"duration": "120 min"}) == "2 hr"
+    assert details({"duration": "45 min"}) == "45 min"
     assert details({"rating": None, "language": "Arabic"}) == "Arabic"
     assert details(None) == ""
 
 
 def test_telegram_movie_alert(day):
 
-    text, buttons, image = render_telegram([movie_event(day)])[0]
+    text, buttons, image = render_telegram([movie_event(day)], today=date(2026, 12, 24))[0]
 
-    assert "<b>Dune: Part Three</b>" in text
-    assert "<i>12+ · English · 150 min</i>" in text
-    assert "<b>Fri 25 Dec</b>" in text
-    assert "IMAX: " in text
-    assert buttons == [[{"text": "Open in VOX app",
+    assert text.startswith("<b>Dune: Part Three</b>\nNew showtimes · 12+ · English · 2 hr 30 min\n")
+    assert "<blockquote><b>Tomorrow · Fri 25 Dec</b>\nIMAX   12:30 PM  ·  4:00 PM" in text
+    assert buttons == [[{"text": "Open in VOX",
                          "url": "https://egy.voxcinemas.com/movies/dune-part-three"}]]
     assert image.startswith("https://assets.voxcinemas.com/")
 
@@ -52,7 +56,7 @@ def test_unavailable_times_are_marked(day):
 
     text, _, _ = render_telegram([movie_event(day, "avengers-doomsday-infinity-vision")])[0]
 
-    assert "6:45pm (unavailable)" in text
+    assert "6:45 PM (unavailable)" in text
 
 
 def test_titles_are_escaped():
@@ -61,9 +65,10 @@ def test_titles_are_escaped():
              "dates": [{"date": "2026-12-25", "new_on_date": True,
                         "showtimes": [{"id": "1", "format": "4DX", "time": "1:00pm", "url": "u"}]}]}
 
-    text, _, image = render_telegram([event])[0]
+    text, _, image = render_telegram([event], today=date(2026, 12, 20))[0]
 
-    assert "Fast &amp; &lt;Furious&gt;" in text and "(newly added)" in text
+    assert "<b>Fast &amp; &lt;Furious&gt;</b>" in text
+    assert "<b>Fri 25 Dec</b>  ·  just added" in text
     assert image is None
 
 
@@ -79,10 +84,12 @@ def test_long_alerts_stay_under_telegram_limit(day):
 def test_new_date_alert():
 
     text, buttons, image = render_telegram(
-        [{"kind": "new_date", "date": "2026-12-31", "titles": ["Dune: Part Three", "Hexed"]}]
+        [{"kind": "new_date", "date": "2026-12-31", "titles": ["Dune: Part Three", "Hexed"]}],
+        today=date(2026, 12, 24),
     )[0]
 
-    assert "Booking opened: Thu 31 Dec" in text and "2 movies" in text
+    assert text == "<b>Booking opened</b>\nThu 31 Dec · 2 movies\n<blockquote>Dune: Part Three\nHexed</blockquote>"
+    assert buttons[0][0]["text"] == "View showtimes"
     assert buttons[0][0]["url"].endswith("d=20261231")
     assert image is None
 
@@ -93,7 +100,27 @@ def test_discord_links_each_time(day):
 
     assert "**Dune: Part Three**" in message
     assert "(<https://egy.voxcinemas.com/booking/" in message
-    assert "*12+ · English · 150 min*" in message
+    assert "New showtimes · 12+ · English · 2 hr 30 min" in message
+    assert "[12:30 PM](<https://egy.voxcinemas.com/booking/" in message
+
+
+def test_clock_time_and_day_label():
+
+    assert clock_time("9:30pm") == "9:30 PM"
+    assert clock_time("12:00am") == "12:00 AM"
+    assert clock_time("odd") == "odd"
+    assert day_label("2026-12-24", date(2026, 12, 24)) == "Today · Thu 24 Dec"
+    assert day_label("2026-12-25", date(2026, 12, 24)) == "Tomorrow · Fri 25 Dec"
+    assert day_label("2026-12-26", date(2026, 12, 24)) == "Sat 26 Dec"
+
+
+def test_long_alert_keeps_quote_blocks_closed(day):
+
+    event = movie_event(day, "avengers-doomsday", dates=[f"2027-01-{i:02d}" for i in range(1, 29)])
+
+    text, _, _ = render_telegram([event])[0]
+
+    assert text.count("<blockquote>") == text.count("</blockquote>")
 
 
 def test_minutes_after_midnight():
@@ -109,8 +136,8 @@ def test_day_listing(day):
 
     text, buttons = render_day(day, "2026-12-24", "Tomorrow")
 
-    assert text.startswith("🎬 <b>Tomorrow, Thu 24 Dec</b>")
-    assert text.count("\n<b>") == 11
+    assert text.startswith("<b>Tomorrow</b>\nThu 24 Dec\n<blockquote>")
+    assert text.count("<blockquote><b>") == 11
     assert buttons[0][0]["url"].endswith("d=20261224")
 
 
@@ -121,7 +148,7 @@ def test_day_listing_hides_past_times_and_applies_watchlist(day):
                          after_minutes=minutes_after_midnight("7:00pm"))
 
     assert "Dune: Part Three" in text and "Hexed" not in text
-    assert "12:30pm" not in text and "7:30pm" in text
+    assert "12:30 PM" not in text and "7:30 PM" in text
 
 
 def test_day_listing_with_nothing_left(day):

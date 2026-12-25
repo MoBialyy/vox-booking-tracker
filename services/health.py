@@ -70,7 +70,7 @@ def record(problems):
         if state["failures"] >= ALERT_AFTER and not state["alerted"]:
 
             _alert(
-                "⚠️ <b>VOX tracker needs attention</b>\n\n"
+                "<b>VOX tracker needs attention</b>\n"
                 f"The last {state['failures']} runs failed.\n"
                 f"Latest problem: {html.escape(state['last_error'])}\n\n"
                 "New showtimes may be missed until it's fixed. "
@@ -82,7 +82,7 @@ def record(problems):
     else:
 
         if state["alerted"]:
-            _alert("✅ <b>VOX tracker recovered</b>\n\nScans are working again.")
+            _alert("<b>VOX tracker recovered</b>\nScans are working again.")
 
         state = dict(DEFAULT)
 

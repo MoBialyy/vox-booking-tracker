@@ -16,7 +16,6 @@ It runs on GitHub Actions, so no server or computer needs to stay on.
   showtimes appear; reports movies removed from future dates
 - Highlights brand-new movies and new screen formats ("Now in IMAX")
 - Announces new titles on VOX's coming-soon page, before they have showtimes
-- Sold-out and back-on-sale alerts for watched movies
 - Alerts show the movie's banner image and its age rating, language and
   running time
 - Telegram alerts include an **Open in VOX app** button (opens the VOX app on
@@ -65,8 +64,9 @@ Safeguards:
 - If VOX cannot be reached at all, the run changes nothing
 - Past dates and today's removals are ignored, so showtimes passing during
   the day don't trigger alerts
-- A time that becomes unavailable within an hour of starting is booking
-  closing, not selling out, so it is not reported
+- Only times you can book are announced. A new time listed without a
+  booking link is reported once booking opens, and times selling out or
+  coming back on sale send nothing
 - Runs never overlap; a run waits until the previous one has finished
 
 ---
@@ -108,7 +108,6 @@ What each subscriber receives:
 | Brand-new movie | Yes | Yes, unless `/newmovies off` |
 | Coming-soon title | Yes | Yes, unless `/newmovies off` (always for watched titles) |
 | Booking date opened | Yes | Only if a watched movie is on it |
-| Sold out / back on sale | No (too many) | Watched movies |
 
 A format filter (`/formats`) applies on top of all of these.
 
@@ -125,18 +124,22 @@ Replies arrive on the next run, within about 2 minutes.
 
 ```
 [banner image]
-Dune: Part Three — new showtimes
-12+ · English · 150 min
+Dune: Part Three
+New showtimes · 12+ · English · 2 hr 30 min
 
-Fri 25 Dec
-IMAX: 9:30pm, 11:59pm
-Standard: 4:00pm (unavailable)
+| Tomorrow · Fri 25 Dec
+| IMAX   9:30 PM  ·  11:59 PM
+| Standard   4:00 PM
 
-[ Open in VOX app ]
+[ Open in VOX ]
 ```
 
-"(unavailable)" means VOX lists the time without a booking link: usually
-sold out, or booking closed because the show is about to start.
+Each day is a quote block, times use the 12-hour clock, and the title is
+the first line so phone notifications read well.
+
+In `/today` and `/tomorrow`, "(unavailable)" means VOX lists the time
+without a booking link: usually sold out, or booking closed because the
+show is about to start.
 
 ---
 

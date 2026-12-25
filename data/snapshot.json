@@ -2693,12 +2693,6 @@
                         "format": "Standard",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574492"
-                    },
-                    "0028-574957": {
-                        "format": "4DX",
-                        "time": "10:15pm",
-                        "url": null,
-                        "missing": 4
                     }
                 }
             },

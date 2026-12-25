@@ -1,22 +1,6 @@
 {
     "city-centre-almaza": {
         "2026-12-25": {
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0047-281885": {
-                        "format": "Kids",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281885"
-                    }
-                }
-            },
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
@@ -33,6 +17,23 @@
                     }
                 }
             },
+            "the-angry-birds-movie-3": {
+                "title": "The Angry Birds Movie 3",
+                "info": {
+                    "rating": "G",
+                    "language": "English",
+                    "duration": "100 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+                },
+                "showtimes": {
+                    "0047-281885": {
+                        "format": "Kids",
+                        "time": "11:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281885",
+                        "missing": 1
+                    }
+                }
+            },
             "lela-bazit-khalis-arabic": {
                 "title": "Lela Bazit Khalis",
                 "info": {
@@ -45,7 +46,8 @@
                     "0047-281960": {
                         "format": "Standard",
                         "time": "11:35pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281960"
+                        "url": "https://egy.voxcinemas.com/booking/0047-281960",
+                        "missing": 1
                     }
                 }
             }
@@ -5851,7 +5853,7 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172051",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }

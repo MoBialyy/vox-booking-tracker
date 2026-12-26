@@ -1,5 +1,5 @@
 {
-    "failures": 1,
+    "failures": 0,
     "alerted": false,
-    "last_error": "Telegram commands could not be read (HTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot<hidden>/getUpdates?offset=107232752&timeout=0 (Caused by NewConnectionError(\"HTTPSConnection(host='api.telegram.org', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")))"
+    "last_error": ""
 }

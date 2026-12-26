@@ -2675,7 +2675,7 @@
                         "format": "Kids",
                         "time": "4:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574866",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -3022,7 +3022,8 @@
                     "0028-575155": {
                         "format": "4DX",
                         "time": "3:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575155"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-575140": {
                         "format": "Standard",

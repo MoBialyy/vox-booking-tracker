@@ -2635,8 +2635,7 @@
                     "0028-575011": {
                         "format": "GOLD",
                         "time": "6:00pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575011"
                     },
                     "0028-574983": {
                         "format": "GOLD",
@@ -2651,8 +2650,7 @@
                     "0028-574984": {
                         "format": "GOLD",
                         "time": "11:00pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-574984"
                     },
                     "0028-574688": {
                         "format": "Standard",

@@ -1,5 +1,5 @@
 {
-    "failures": 1,
+    "failures": 0,
     "alerted": false,
-    "last_error": "VOX unreachable for city-centre-almaza (HTTP Error 403: ); VOX unreachable for mall-of-egypt (HTTP Error 403: ); VOX unreachable for city-centre-alexandria (HTTP Error 403: )"
+    "last_error": ""
 }

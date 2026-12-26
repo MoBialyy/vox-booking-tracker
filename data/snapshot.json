@@ -2782,11 +2782,6 @@
                         "time": "3:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575154"
                     },
-                    "0028-575146": {
-                        "format": "Standard",
-                        "time": "10:30am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575146"
-                    },
                     "0028-574927": {
                         "format": "Standard",
                         "time": "11:30am",
@@ -2831,6 +2826,12 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574931"
+                    },
+                    "0028-575146": {
+                        "format": "Standard",
+                        "time": "10:30am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575146",
+                        "missing": 1
                     }
                 }
             },
@@ -2889,11 +2890,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0028-575092": {
-                        "format": "GOLD",
-                        "time": "10:30am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575092"
-                    },
                     "0028-575093": {
                         "format": "GOLD",
                         "time": "1:30pm",
@@ -2948,6 +2944,12 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574749"
+                    },
+                    "0028-575092": {
+                        "format": "GOLD",
+                        "time": "10:30am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575092",
+                        "missing": 1
                     }
                 }
             },
@@ -2996,11 +2998,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
                 },
                 "showtimes": {
-                    "0028-574864": {
-                        "format": "Kids",
-                        "time": "10:30am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574864"
-                    },
                     "0028-574865": {
                         "format": "Kids",
                         "time": "1:30pm",
@@ -3020,6 +3017,12 @@
                         "format": "Kids",
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574868"
+                    },
+                    "0028-574864": {
+                        "format": "Kids",
+                        "time": "10:30am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574864",
+                        "missing": 1
                     }
                 }
             },
@@ -5768,11 +5771,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
-                    "0032-171898": {
-                        "format": "Standard",
-                        "time": "10:30am",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171898"
-                    },
                     "0032-171871": {
                         "format": "Standard",
                         "time": "11:00am",
@@ -5827,6 +5825,12 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171846"
+                    },
+                    "0032-171898": {
+                        "format": "Standard",
+                        "time": "10:30am",
+                        "url": "https://egy.voxcinemas.com/booking/0032-171898",
+                        "missing": 1
                     }
                 }
             },

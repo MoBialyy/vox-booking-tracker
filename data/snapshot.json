@@ -2654,12 +2654,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574931"
-                    },
-                    "0028-574928": {
-                        "format": "Standard",
-                        "time": "2:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574928",
-                        "missing": 4
                     }
                 }
             },
@@ -2915,23 +2909,6 @@
                         "format": "Kids",
                         "time": "6:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574827"
-                    }
-                }
-            },
-            "a-mouse-hunt-for-christmas": {
-                "title": "A Mouse Hunt For Christmas",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "80 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013964_1797404692259.png"
-                },
-                "showtimes": {
-                    "0028-574524": {
-                        "format": "Standard",
-                        "time": "2:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574524",
-                        "missing": 4
                     }
                 }
             }
@@ -5567,7 +5544,7 @@
                         "format": "Standard",
                         "time": "2:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171872",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },

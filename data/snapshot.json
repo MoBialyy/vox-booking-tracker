@@ -5615,12 +5615,6 @@
                         "format": "MAX",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171818"
-                    },
-                    "0032-171815": {
-                        "format": "MAX",
-                        "time": "12:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171815",
-                        "missing": 4
                     }
                 }
             },

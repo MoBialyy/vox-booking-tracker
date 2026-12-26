@@ -151,7 +151,7 @@
                         "time": "10:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }
@@ -2209,7 +2209,7 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574496",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2242,7 +2242,7 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574691",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2286,7 +2286,7 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575139",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2330,7 +2330,7 @@
                         "time": "10:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -4986,23 +4986,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171932"
-                    }
-                }
-            },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0032-171846": {
-                        "format": "Standard",
-                        "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171846",
-                        "missing": 4
                     }
                 }
             }

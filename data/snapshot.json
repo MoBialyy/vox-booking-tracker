@@ -72,12 +72,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281773"
-                    },
-                    "0047-281800": {
-                        "format": "Standard",
-                        "time": "7:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281800",
-                        "missing": 4
                     }
                 }
             },
@@ -2329,7 +2323,7 @@
                         "format": "MAX",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574439",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2378,7 +2372,7 @@
                         "format": "Standard",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574899",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2400,12 +2394,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574468"
-                    },
-                    "0028-574467": {
-                        "format": "Standard",
-                        "time": "7:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574467",
-                        "missing": 4
                     }
                 }
             },
@@ -2443,7 +2431,7 @@
                         "format": "Standard",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575138",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2507,7 +2495,7 @@
                         "time": "7:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },

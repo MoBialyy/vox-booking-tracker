@@ -291,7 +291,7 @@
                         "format": "Standard",
                         "time": "5:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282224",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -2515,12 +2515,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574931"
-                    },
-                    "0028-574929": {
-                        "format": "Standard",
-                        "time": "5:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574929",
-                        "missing": 4
                     }
                 }
             },
@@ -2542,12 +2536,6 @@
                         "format": "Kids",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574829"
-                    },
-                    "0028-574785": {
-                        "format": "Standard",
-                        "time": "5:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574785",
-                        "missing": 4
                     }
                 }
             },
@@ -2594,7 +2582,7 @@
                         "format": "Standard",
                         "time": "5:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574747",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2616,12 +2604,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574562"
-                    },
-                    "0028-574560": {
-                        "format": "Standard",
-                        "time": "5:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574560",
-                        "missing": 4
                     }
                 }
             },

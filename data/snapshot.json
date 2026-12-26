@@ -170,7 +170,8 @@
                     "0047-282170": {
                         "format": "4DX",
                         "time": "3:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282170"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-281851": {
                         "format": "Standard",
@@ -2732,12 +2733,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574749"
-                    },
-                    "0028-574746": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574746",
-                        "missing": 4
                     }
                 }
             },
@@ -2764,12 +2759,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574562"
-                    },
-                    "0028-574559": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574559",
-                        "missing": 4
                     }
                 }
             },
@@ -5610,23 +5599,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171932"
-                    }
-                }
-            },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0032-171929": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171929",
-                        "missing": 4
                     }
                 }
             }

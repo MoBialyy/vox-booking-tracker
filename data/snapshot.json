@@ -24,13 +24,6 @@
                         "format": "Standard",
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282215"
-                    },
-                    "0047-282218": {
-                        "format": "MAX",
-                        "time": "6:45pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
                     }
                 }
             },
@@ -2393,7 +2386,7 @@
                         "time": "7:00pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2563,7 +2556,7 @@
                         "format": "Kids",
                         "time": "7:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574867",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },

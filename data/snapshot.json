@@ -4978,6 +4978,22 @@
                     }
                 }
             },
+            "dune-part-three": {
+                "title": "Dune: Part Three",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                },
+                "showtimes": {
+                    "0032-171967": {
+                        "format": "Standard",
+                        "time": "10:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-171967"
+                    }
+                }
+            },
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
@@ -5007,23 +5023,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171932"
-                    }
-                }
-            },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
-                },
-                "showtimes": {
-                    "0032-171967": {
-                        "format": "Standard",
-                        "time": "10:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171967",
-                        "missing": 1
                     }
                 }
             }

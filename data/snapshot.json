@@ -191,12 +191,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0047-282026": {
-                        "format": "Standard",
-                        "time": "5:45pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0047-282062": {
                         "format": "Standard",
                         "time": "8:15pm",
@@ -217,6 +211,13 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282028"
+                    },
+                    "0047-282026": {
+                        "format": "Standard",
+                        "time": "5:45pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -232,7 +233,8 @@
                     "0047-281963": {
                         "format": "Standard",
                         "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281963"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-281965": {
                         "format": "Standard",
@@ -2574,7 +2576,7 @@
                         "format": "Standard",
                         "time": "5:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574747",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -5335,7 +5337,7 @@
                         "format": "Standard",
                         "time": "5:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171900",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },

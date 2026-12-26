@@ -31,7 +31,7 @@
                         "time": "10:45pm",
                         "url": null,
                         "announced": true,
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -63,7 +63,8 @@
                     "0047-281853": {
                         "format": "Standard",
                         "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281853"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },
@@ -2280,16 +2281,15 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
+                    "0028-574527": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574527"
+                    },
                     "0028-574749": {
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574749"
-                    },
-                    "0028-574527": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574527",
-                        "missing": 1
                     }
                 }
             },
@@ -2309,6 +2309,22 @@
                     }
                 }
             },
+            "the-hunger-games-sunrise-on-the-reaping": {
+                "title": "The Hunger Games: Sunrise on the Reaping",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "160 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013542_1790335424415.png"
+                },
+                "showtimes": {
+                    "0028-574636": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574636"
+                    }
+                }
+            },
             "wala-kan-ala-el-bal-arabic": {
                 "title": "Wala Kan Ala El-Bal",
                 "info": {
@@ -2322,23 +2338,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574600"
-                    }
-                }
-            },
-            "the-hunger-games-sunrise-on-the-reaping": {
-                "title": "The Hunger Games: Sunrise on the Reaping",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "160 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013542_1790335424415.png"
-                },
-                "showtimes": {
-                    "0028-574636": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574636",
-                        "missing": 1
                     }
                 }
             }
@@ -4904,7 +4903,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -4920,7 +4919,7 @@
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "120 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
@@ -4946,7 +4945,7 @@
                         "format": "MAX",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171818",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }

@@ -2542,13 +2542,13 @@
                         "time": "4:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     },
                     "0028-575137": {
                         "format": "Standard",
                         "time": "4:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575137",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },

@@ -2204,12 +2204,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574668"
-                    },
-                    "0028-575013": {
-                        "format": "GOLD",
-                        "time": "10:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575013",
-                        "missing": 4
                     }
                 }
             },
@@ -2379,12 +2373,6 @@
                         "format": "Standard",
                         "time": "5:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574791"
-                    },
-                    "0028-574788": {
-                        "format": "Standard",
-                        "time": "10:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574788",
-                        "missing": 4
                     }
                 }
             },
@@ -4772,6 +4760,11 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
                 },
                 "showtimes": {
+                    "0032-172055": {
+                        "format": "Standard",
+                        "time": "10:15am",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172055"
+                    },
                     "0032-172062": {
                         "format": "Standard",
                         "time": "12:45pm",
@@ -4781,12 +4774,6 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172066"
-                    },
-                    "0032-172055": {
-                        "format": "Standard",
-                        "time": "10:15am",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172055",
-                        "missing": 1
                     }
                 }
             },

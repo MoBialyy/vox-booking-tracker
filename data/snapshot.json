@@ -140,13 +140,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282033"
-                    },
-                    "0047-282032": {
-                        "format": "Standard",
-                        "time": "8:45pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
                     }
                 }
             },

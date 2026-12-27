@@ -10,11 +10,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
                 },
                 "showtimes": {
-                    "0047-281747": {
-                        "format": "MAX",
-                        "time": "10:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281747"
-                    },
                     "0047-281748": {
                         "format": "MAX",
                         "time": "2:30pm",
@@ -65,6 +60,12 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281723"
+                    },
+                    "0047-281747": {
+                        "format": "MAX",
+                        "time": "10:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281747",
+                        "missing": 1
                     }
                 }
             },
@@ -1531,7 +1532,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -1597,7 +1598,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -1703,7 +1704,7 @@
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
@@ -1744,7 +1745,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -1913,7 +1914,7 @@
             "hexed": {
                 "title": "Hexed",
                 "info": {
-                    "rating": "PG",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "110 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
@@ -1960,7 +1961,7 @@
             "wala-kan-ala-el-bal-arabic": {
                 "title": "Wala Kan Ala El-Bal",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "90 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
@@ -1976,7 +1977,7 @@
             "matloub-3a2eleyain-arabic": {
                 "title": "Matloub 3a2eleyain",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "95 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
@@ -2513,15 +2514,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013542_1790335424415.png"
                 },
                 "showtimes": {
-                    "0028-574637": {
-                        "format": "Standard",
-                        "time": "10:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574637"
-                    },
                     "0028-574639": {
                         "format": "Standard",
                         "time": "6:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574639"
+                    },
+                    "0028-574637": {
+                        "format": "Standard",
+                        "time": "10:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574637",
+                        "missing": 1
                     }
                 }
             },
@@ -2618,15 +2620,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013977_1798000701539.jpg"
                 },
                 "showtimes": {
-                    "0028-575177": {
-                        "format": "Standard",
-                        "time": "10:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575177"
-                    },
                     "0028-575178": {
                         "format": "Standard",
                         "time": "6:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575178"
+                    },
+                    "0028-575177": {
+                        "format": "Standard",
+                        "time": "10:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575177",
+                        "missing": 1
                     }
                 }
             },
@@ -2639,15 +2642,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"
                 },
                 "showtimes": {
-                    "0028-574830": {
-                        "format": "Kids",
-                        "time": "10:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574830"
-                    },
                     "0028-574832": {
                         "format": "Kids",
                         "time": "3:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574832"
+                    },
+                    "0028-574830": {
+                        "format": "Kids",
+                        "time": "10:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574830",
+                        "missing": 1
                     }
                 }
             }
@@ -3273,7 +3277,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -3339,7 +3343,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -3435,7 +3439,7 @@
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
@@ -3476,7 +3480,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -3613,7 +3617,7 @@
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "G",
                     "language": "Arabic",
                     "duration": "120 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
@@ -3720,7 +3724,7 @@
             "hexed": {
                 "title": "Hexed",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "PG",
                     "language": "English",
                     "duration": "110 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
@@ -3756,7 +3760,7 @@
             "the-hunger-games-sunrise-on-the-reaping": {
                 "title": "The Hunger Games: Sunrise on the Reaping",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "160 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013542_1790335424415.png"
@@ -3777,7 +3781,7 @@
             "bts-world-tour-arirang-in-jakarta-live-viewing": {
                 "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "R12",
                     "language": "English",
                     "duration": "200 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013816_1793880312324.jpg"
@@ -3798,7 +3802,7 @@
             "king-hindi": {
                 "title": "King",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "16+",
                     "language": "Hindi",
                     "duration": "210 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
@@ -3819,7 +3823,7 @@
             "wala-kan-ala-el-bal-arabic": {
                 "title": "Wala Kan Ala El-Bal",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "G",
                     "language": "Arabic",
                     "duration": "90 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
@@ -3840,7 +3844,7 @@
             "matloub-3a2eleyain-arabic": {
                 "title": "Matloub 3a2eleyain",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "Arabic",
                     "duration": "95 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
@@ -4570,7 +4574,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -4601,7 +4605,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -4667,7 +4671,7 @@
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
@@ -4698,7 +4702,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -4723,12 +4727,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172084"
-                    },
-                    "0032-172057": {
-                        "format": "Standard",
-                        "time": "10:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172057",
-                        "missing": 4
                     }
                 }
             },
@@ -4756,7 +4754,7 @@
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "120 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"

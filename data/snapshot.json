@@ -30,7 +30,7 @@
                         "format": "Standard",
                         "time": "6:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281722",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1836,7 +1836,7 @@
                         "format": "Standard",
                         "time": "6:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574499",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1895,7 +1895,7 @@
                         "format": "Standard",
                         "time": "6:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574694",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -4076,7 +4076,7 @@
                         "format": "Standard",
                         "time": "6:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172075",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -4098,7 +4098,7 @@
                         "format": "Standard",
                         "time": "6:40pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172074",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -4149,7 +4149,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -4180,7 +4180,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -4251,7 +4251,7 @@
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
@@ -4282,7 +4282,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -4318,7 +4318,7 @@
             "the-angry-birds-movie-3": {
                 "title": "The Angry Birds Movie 3",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "G",
                     "language": "English",
                     "duration": "100 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
@@ -4344,7 +4344,7 @@
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "G",
                     "language": "Arabic",
                     "duration": "120 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"

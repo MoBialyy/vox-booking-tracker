@@ -104,18 +104,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281777"
-                    },
-                    "0047-282153": {
-                        "format": "GOLD",
-                        "time": "3:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282153",
-                        "missing": 4
-                    },
-                    "0047-281775": {
-                        "format": "Standard",
-                        "time": "3:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281775",
-                        "missing": 4
                     }
                 }
             },
@@ -267,12 +255,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281970"
-                    },
-                    "0047-281967": {
-                        "format": "Standard",
-                        "time": "3:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281967",
-                        "missing": 4
                     }
                 }
             },
@@ -1945,7 +1927,7 @@
                         "format": "MAX",
                         "time": "3:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574442",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2019,7 +2001,7 @@
                         "format": "Standard",
                         "time": "3:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574902",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2291,7 +2273,7 @@
                         "format": "Standard",
                         "time": "3:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574603",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2340,7 +2322,7 @@
                         "format": "Kids",
                         "time": "3:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574832",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

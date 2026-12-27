@@ -1760,15 +1760,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0028-574532": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574532"
-                    },
                     "0028-574754": {
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574754"
+                    },
+                    "0028-574532": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574532",
+                        "missing": 1
                     }
                 }
             },
@@ -3761,7 +3762,7 @@
                         "format": "MAX",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172083",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

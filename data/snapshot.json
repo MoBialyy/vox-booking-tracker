@@ -183,7 +183,8 @@
                     "0047-282098": {
                         "format": "GOLD",
                         "time": "6:35pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282098"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-282171": {
                         "format": "4DX",
@@ -210,7 +211,7 @@
                         "format": "Standard",
                         "time": "2:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281855",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -294,7 +295,7 @@
                         "time": "2:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2131,13 +2132,7 @@
                     "0028-575155": {
                         "format": "4DX",
                         "time": "3:15pm",
-                        "url": null,
-                        "announced": true
-                    },
-                    "0028-574933": {
-                        "format": "Standard",
-                        "time": "2:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574933"
+                        "url": "https://egy.voxcinemas.com/booking/0028-575155"
                     },
                     "0028-575131": {
                         "format": "Standard",
@@ -2168,6 +2163,12 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574936"
+                    },
+                    "0028-574933": {
+                        "format": "Standard",
+                        "time": "2:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574933",
+                        "missing": 1
                     }
                 }
             },
@@ -2394,22 +2395,6 @@
                     }
                 }
             },
-            "a-mouse-hunt-for-christmas": {
-                "title": "A Mouse Hunt For Christmas",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "80 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013964_1797404692259.png"
-                },
-                "showtimes": {
-                    "0028-574529": {
-                        "format": "Standard",
-                        "time": "2:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574529"
-                    }
-                }
-            },
             "al-deif-11-arabic": {
                 "title": "Al Deif 11",
                 "info": {
@@ -2439,6 +2424,23 @@
                         "format": "Kids",
                         "time": "3:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574832"
+                    }
+                }
+            },
+            "a-mouse-hunt-for-christmas": {
+                "title": "A Mouse Hunt For Christmas",
+                "info": {
+                    "rating": "G",
+                    "language": "English",
+                    "duration": "80 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013964_1797404692259.png"
+                },
+                "showtimes": {
+                    "0028-574529": {
+                        "format": "Standard",
+                        "time": "2:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574529",
+                        "missing": 1
                     }
                 }
             }

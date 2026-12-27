@@ -921,7 +921,8 @@
                     "0047-278481": {
                         "format": "Standard",
                         "time": "1:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-278481"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },

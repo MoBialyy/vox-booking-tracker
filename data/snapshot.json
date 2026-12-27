@@ -2238,7 +2238,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574751",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2270,7 +2270,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574564",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -4441,22 +4441,6 @@
                     }
                 }
             },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0032-172066": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172066"
-                    }
-                }
-            },
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
@@ -4480,6 +4464,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172085"
+                    }
+                }
+            },
+            "the-angry-birds-movie-3": {
+                "title": "The Angry Birds Movie 3",
+                "info": {
+                    "rating": "G",
+                    "language": "English",
+                    "duration": "100 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+                },
+                "showtimes": {
+                    "0032-172066": {
+                        "format": "Standard",
+                        "time": "2:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172066",
+                        "missing": 1
                     }
                 }
             }

@@ -1,22 +1,6 @@
 {
     "city-centre-almaza": {
         "2026-12-27": {
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0047-281723": {
-                        "format": "Standard",
-                        "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281723"
-                    }
-                }
-            },
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
@@ -137,6 +121,23 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281970"
+                    }
+                }
+            },
+            "avengers-doomsday-infinity-vision": {
+                "title": "Avengers: Doomsday (Infinity Vision)",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
+                },
+                "showtimes": {
+                    "0047-281723": {
+                        "format": "Standard",
+                        "time": "10:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281723",
+                        "missing": 1
                     }
                 }
             }
@@ -1687,7 +1688,8 @@
                     "0028-574500": {
                         "format": "Standard",
                         "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574500"
+                        "url": "https://egy.voxcinemas.com/booking/0028-574500",
+                        "missing": 1
                     }
                 }
             },
@@ -1703,12 +1705,8 @@
                     "0028-574988": {
                         "format": "GOLD",
                         "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574988"
-                    },
-                    "0028-574695": {
-                        "format": "Standard",
-                        "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574695"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-574904": {
                         "format": "Standard",
@@ -1719,6 +1717,12 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574668"
+                    },
+                    "0028-574695": {
+                        "format": "Standard",
+                        "time": "10:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574695",
+                        "missing": 1
                     }
                 }
             },
@@ -1753,15 +1757,16 @@
                         "url": null,
                         "announced": true
                     },
-                    "0028-575133": {
-                        "format": "Standard",
-                        "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575133"
-                    },
                     "0028-574936": {
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574936"
+                    },
+                    "0028-575133": {
+                        "format": "Standard",
+                        "time": "10:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575133",
+                        "missing": 1
                     }
                 }
             },
@@ -1790,12 +1795,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0028-575101": {
-                        "format": "GOLD",
-                        "time": "10:30pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0028-574532": {
                         "format": "Standard",
                         "time": "10:45pm",
@@ -1805,6 +1804,13 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574754"
+                    },
+                    "0028-575101": {
+                        "format": "GOLD",
+                        "time": "10:30pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -3813,7 +3819,7 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172082",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }

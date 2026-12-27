@@ -30,7 +30,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281805",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -116,7 +116,7 @@
                         "format": "IMAX",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281695",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }
@@ -1685,13 +1685,13 @@
                         "time": "11:00pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     },
                     "0028-574904": {
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574904",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1778,7 +1778,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574472",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1795,7 +1795,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574567",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -3724,23 +3724,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172085"
-                    }
-                }
-            },
-            "jumanji-open-world": {
-                "title": "Jumanji: Open World",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "125 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
-                },
-                "showtimes": {
-                    "0032-172084": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172084",
-                        "missing": 4
                     }
                 }
             }

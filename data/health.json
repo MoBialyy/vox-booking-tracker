@@ -1,5 +1,5 @@
 {
-    "failures": 1,
+    "failures": 2,
     "alerted": false,
     "last_error": "Telegram commands could not be read (HTTPSConnectionPool(host='api.telegram.org', port=443): Read timed out. (read timeout=30))"
 }

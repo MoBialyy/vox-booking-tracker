@@ -81,7 +81,7 @@
                         "format": "GOLD",
                         "time": "7:00pm",
                         "url": null,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2781,7 +2781,7 @@
                         "format": "MAX",
                         "time": "7:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172107",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },

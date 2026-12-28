@@ -1277,8 +1277,7 @@
                     "0028-575159": {
                         "format": "4DX",
                         "time": "10:15pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575159"
                     },
                     "0028-575127": {
                         "format": "Standard",
@@ -2657,7 +2656,7 @@
                         "format": "Standard",
                         "time": "9:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172110",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },

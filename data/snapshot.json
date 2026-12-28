@@ -1472,11 +1472,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
                 },
                 "showtimes": {
-                    "0028-574445": {
-                        "format": "MAX",
-                        "time": "10:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574445"
-                    },
                     "0028-574446": {
                         "format": "MAX",
                         "time": "1:45pm",
@@ -1516,6 +1511,12 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574504"
+                    },
+                    "0028-574445": {
+                        "format": "MAX",
+                        "time": "10:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574445",
+                        "missing": 1
                     }
                 }
             },
@@ -1619,11 +1620,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
                 },
                 "showtimes": {
-                    "0028-575170": {
-                        "format": "GOLD",
-                        "time": "10:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575170"
-                    },
                     "0028-575079": {
                         "format": "GOLD",
                         "time": "2:00pm",
@@ -1653,6 +1649,12 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574799"
+                    },
+                    "0028-575170": {
+                        "format": "GOLD",
+                        "time": "10:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575170",
+                        "missing": 1
                     }
                 }
             },
@@ -1771,11 +1773,6 @@
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574841"
                     },
-                    "0028-574794": {
-                        "format": "Standard",
-                        "time": "10:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574794"
-                    },
                     "0028-574795": {
                         "format": "Standard",
                         "time": "12:30pm",
@@ -1790,6 +1787,12 @@
                         "format": "Standard",
                         "time": "5:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574797"
+                    },
+                    "0028-574794": {
+                        "format": "Standard",
+                        "time": "10:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574794",
+                        "missing": 1
                     }
                 }
             },
@@ -1899,11 +1902,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
                 },
                 "showtimes": {
-                    "0028-574874": {
-                        "format": "Kids",
-                        "time": "10:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574874"
-                    },
                     "0028-574875": {
                         "format": "Kids",
                         "time": "1:30pm",
@@ -1923,6 +1921,12 @@
                         "format": "Kids",
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574878"
+                    },
+                    "0028-574874": {
+                        "format": "Kids",
+                        "time": "10:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574874",
+                        "missing": 1
                     }
                 }
             },

@@ -1,6 +1,22 @@
 {
     "city-centre-almaza": {
         "2026-12-28": {
+            "al-deif-11-arabic": {
+                "title": "Al Deif 11",
+                "info": {
+                    "rating": "18TC",
+                    "language": "Arabic",
+                    "duration": "100 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013977_1798000701539.jpg"
+                },
+                "showtimes": {
+                    "0047-282229": {
+                        "format": "Standard",
+                        "time": "12:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282229"
+                    }
+                }
+            },
             "the-angry-birds-movie-3": {
                 "title": "The Angry Birds Movie 3",
                 "info": {
@@ -13,7 +29,8 @@
                     "0047-281903": {
                         "format": "Kids",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281903"
+                        "url": "https://egy.voxcinemas.com/booking/0047-281903",
+                        "missing": 1
                     }
                 }
             },
@@ -29,14 +46,15 @@
                     "0047-282038": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282038"
+                        "url": "https://egy.voxcinemas.com/booking/0047-282038",
+                        "missing": 1
                     },
                     "0047-282073": {
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -52,23 +70,8 @@
                     "0047-281975": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281975"
-                    }
-                }
-            },
-            "al-deif-11-arabic": {
-                "title": "Al Deif 11",
-                "info": {
-                    "rating": "18TC",
-                    "language": "Arabic",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013977_1798000701539.jpg"
-                },
-                "showtimes": {
-                    "0047-282229": {
-                        "format": "Standard",
-                        "time": "12:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282229"
+                        "url": "https://egy.voxcinemas.com/booking/0047-281975",
+                        "missing": 1
                     }
                 }
             },
@@ -86,13 +89,13 @@
                         "time": "11:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 2
+                        "missing": 3
                     },
                     "0047-281781": {
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281781",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -109,7 +112,7 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281863",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }
@@ -1216,7 +1219,7 @@
                         "format": "Kids",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574841",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -1233,7 +1236,7 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574612",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }

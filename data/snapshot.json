@@ -96,18 +96,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281781"
-                    },
-                    "0047-282157": {
-                        "format": "GOLD",
-                        "time": "3:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282157",
-                        "missing": 4
-                    },
-                    "0047-281779": {
-                        "format": "Standard",
-                        "time": "3:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281779",
-                        "missing": 4
                     }
                 }
             },
@@ -349,23 +337,6 @@
                         "format": "Standard",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281939"
-                    }
-                }
-            },
-            "wala-kan-ala-el-bal-arabic": {
-                "title": "Wala Kan Ala El-Bal",
-                "info": {
-                    "rating": "G",
-                    "language": "Arabic",
-                    "duration": "90 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
-                },
-                "showtimes": {
-                    "0047-281972": {
-                        "format": "Standard",
-                        "time": "3:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281972",
-                        "missing": 4
                     }
                 }
             }
@@ -1303,6 +1274,22 @@
                     }
                 }
             },
+            "al-deif-11-arabic": {
+                "title": "Al Deif 11",
+                "info": {
+                    "rating": "18TC",
+                    "language": "Arabic",
+                    "duration": "100 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013977_1798000701539.jpg"
+                },
+                "showtimes": {
+                    "0047-282241": {
+                        "format": "Standard",
+                        "time": "5:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282241"
+                    }
+                }
+            },
             "the-angry-birds-movie-3-arabic": {
                 "title": "The Angry Birds Movie 3 (Arabic)",
                 "info": {
@@ -1412,7 +1399,7 @@
                         "format": "Standard",
                         "time": "4:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574670",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },

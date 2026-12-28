@@ -13,7 +13,8 @@
                     "0047-281754": {
                         "format": "MAX",
                         "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281754"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-281832": {
                         "format": "4DX",

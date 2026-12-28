@@ -10,12 +10,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
                 },
                 "showtimes": {
-                    "0047-281754": {
-                        "format": "MAX",
-                        "time": "10:00pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0047-281832": {
                         "format": "4DX",
                         "time": "10:15pm",
@@ -25,6 +19,13 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281727"
+                    },
+                    "0047-281754": {
+                        "format": "MAX",
+                        "time": "10:00pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -87,13 +88,13 @@
                     "0047-282103": {
                         "format": "GOLD",
                         "time": "10:15pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282103"
                     },
                     "0047-281863": {
                         "format": "Standard",
                         "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281863"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },
@@ -130,8 +131,7 @@
                     "0047-282038": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282038"
                     }
                 }
             },
@@ -151,22 +151,6 @@
                     }
                 }
             },
-            "king-hindi": {
-                "title": "King",
-                "info": {
-                    "rating": "16+",
-                    "language": "Hindi",
-                    "duration": "210 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
-                },
-                "showtimes": {
-                    "0047-281940": {
-                        "format": "Standard",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281940"
-                    }
-                }
-            },
             "al-deif-11-arabic": {
                 "title": "Al Deif 11",
                 "info": {
@@ -180,6 +164,23 @@
                         "format": "Standard",
                         "time": "12:00am",
                         "url": "https://egy.voxcinemas.com/booking/0047-282229"
+                    }
+                }
+            },
+            "king-hindi": {
+                "title": "King",
+                "info": {
+                    "rating": "16+",
+                    "language": "Hindi",
+                    "duration": "210 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
+                },
+                "showtimes": {
+                    "0047-281940": {
+                        "format": "Standard",
+                        "time": "10:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281940",
+                        "missing": 1
                     }
                 }
             }

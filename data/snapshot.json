@@ -327,7 +327,7 @@
                         "format": "Standard",
                         "time": "4:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281938",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }
@@ -1463,12 +1463,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574941"
-                    },
-                    "0028-575125": {
-                        "format": "Standard",
-                        "time": "4:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575125",
-                        "missing": 4
                     }
                 }
             },

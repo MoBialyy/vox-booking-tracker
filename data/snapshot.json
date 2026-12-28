@@ -1176,24 +1176,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281817"
-                    },
-                    "0047-281786": {
-                        "format": "Standard",
-                        "time": "12:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281786",
-                        "missing": 4
-                    },
-                    "0047-282195": {
-                        "format": "Standard",
-                        "time": "1:40pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282195",
-                        "missing": 4
-                    },
-                    "0047-281789": {
-                        "format": "Standard",
-                        "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281789",
-                        "missing": 4
                     }
                 }
             },
@@ -1373,18 +1355,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282083"
-                    },
-                    "0047-282081": {
-                        "format": "Standard",
-                        "time": "5:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282081",
-                        "missing": 4
-                    },
-                    "0047-282048": {
-                        "format": "Standard",
-                        "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282048",
-                        "missing": 4
                     }
                 }
             },
@@ -1427,12 +1397,6 @@
                         "format": "Standard",
                         "time": "4:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281948"
-                    },
-                    "0047-282196": {
-                        "format": "Standard",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282196",
-                        "missing": 4
                     }
                 }
             },
@@ -1491,48 +1455,6 @@
                         "format": "Standard",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281949"
-                    }
-                }
-            },
-            "matloub-3a2eleyain-arabic": {
-                "title": "Matloub 3a2eleyain",
-                "info": {
-                    "rating": "12+",
-                    "language": "Arabic",
-                    "duration": "95 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
-                },
-                "showtimes": {
-                    "0047-281984": {
-                        "format": "Standard",
-                        "time": "9:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281984",
-                        "missing": 4
-                    }
-                }
-            },
-            "al-deif-11-arabic": {
-                "title": "Al Deif 11",
-                "info": {
-                    "rating": "18TC",
-                    "language": "Arabic",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013977_1798000701539.jpg"
-                },
-                "showtimes": {
-                    "0047-282232": {
-                        "format": "Standard",
-                        "time": "5:30pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
-                    },
-                    "0047-282233": {
-                        "format": "Standard",
-                        "time": "12:00am",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
                     }
                 }
             }

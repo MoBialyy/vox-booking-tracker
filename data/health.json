@@ -1,5 +1,5 @@
 {
-    "failures": 1,
+    "failures": 0,
     "alerted": false,
-    "last_error": "Telegram commands could not be read (('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+    "last_error": ""
 }

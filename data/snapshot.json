@@ -1242,7 +1242,7 @@
                         "format": "Standard",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574537",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1291,7 +1291,7 @@
                         "format": "Standard",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574644",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -2522,7 +2522,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"

@@ -35,7 +35,7 @@
                         "time": "6:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -120,7 +120,7 @@
                         "format": "GOLD",
                         "time": "6:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282102",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -173,7 +173,7 @@
                         "format": "Kids",
                         "time": "6:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281901",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },

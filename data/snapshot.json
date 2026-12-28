@@ -1324,22 +1324,6 @@
                     }
                 }
             },
-            "hexed": {
-                "title": "Hexed",
-                "info": {
-                    "rating": "PG",
-                    "language": "English",
-                    "duration": "110 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
-                },
-                "showtimes": {
-                    "0028-574878": {
-                        "format": "Kids",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574878"
-                    }
-                }
-            },
             "the-hunger-games-sunrise-on-the-reaping": {
                 "title": "The Hunger Games: Sunrise on the Reaping",
                 "info": {
@@ -1369,6 +1353,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574612"
+                    }
+                }
+            },
+            "hexed": {
+                "title": "Hexed",
+                "info": {
+                    "rating": "PG",
+                    "language": "English",
+                    "duration": "110 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+                },
+                "showtimes": {
+                    "0028-574878": {
+                        "format": "Kids",
+                        "time": "10:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574878",
+                        "missing": 1
                     }
                 }
             }
@@ -2625,12 +2626,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172113"
-                    },
-                    "0032-172111": {
-                        "format": "Standard",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172111",
-                        "missing": 4
                     }
                 }
             },

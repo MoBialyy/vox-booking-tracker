@@ -1573,11 +1573,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
                 },
                 "showtimes": {
-                    "0028-574876": {
-                        "format": "Kids",
-                        "time": "4:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574876"
-                    },
                     "0028-574877": {
                         "format": "Kids",
                         "time": "7:00pm",
@@ -1587,6 +1582,12 @@
                         "format": "Kids",
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574878"
+                    },
+                    "0028-574876": {
+                        "format": "Kids",
+                        "time": "4:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574876",
+                        "missing": 1
                     }
                 }
             },

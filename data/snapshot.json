@@ -61,7 +61,7 @@
                         "format": "Standard",
                         "time": "8:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282186",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -107,7 +107,7 @@
                         "time": "8:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -163,7 +163,7 @@
                         "time": "8:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1406,12 +1406,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574572"
-                    },
-                    "0028-574571": {
-                        "format": "Standard",
-                        "time": "8:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574571",
-                        "missing": 4
                     }
                 }
             },
@@ -2795,7 +2789,7 @@
                         "format": "Standard",
                         "time": "8:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172109",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

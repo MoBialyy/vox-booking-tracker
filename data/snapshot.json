@@ -64,7 +64,7 @@
                         "format": "MAX",
                         "time": "10:45am",
                         "url": "https://egy.voxcinemas.com/booking/0047-281751",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1721,7 +1721,7 @@
                         "format": "GOLD",
                         "time": "10:45am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575078",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1768,7 +1768,7 @@
                         "format": "Kids",
                         "time": "10:45am",
                         "url": "https://egy.voxcinemas.com/booking/0028-574836",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1939,7 +1939,7 @@
                         "format": "Standard",
                         "time": "10:45am",
                         "url": "https://egy.voxcinemas.com/booking/0028-574641",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2024,7 +2024,7 @@
                         "format": "Standard",
                         "time": "10:45am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575179",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -3434,7 +3434,7 @@
                         "format": "Standard",
                         "time": "10:45am",
                         "url": "https://egy.voxcinemas.com/booking/0032-172088",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -3490,7 +3490,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -3521,7 +3521,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -3582,7 +3582,7 @@
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
@@ -3613,7 +3613,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -3675,7 +3675,7 @@
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "120 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
@@ -3701,7 +3701,7 @@
             "bts-world-tour-arirang-in-jakarta-live-viewing": {
                 "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
                 "info": {
-                    "rating": "R12",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "200 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013816_1793880312324.jpg"
@@ -3805,25 +3805,25 @@
                         "format": "Standard",
                         "time": "10:30am",
                         "url": "https://egy.voxcinemas.com/booking/0032-172118",
-                        "missing": 2
+                        "missing": 3
                     },
                     "0032-172126": {
                         "format": "Standard",
                         "time": "2:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172126",
-                        "missing": 2
+                        "missing": 3
                     },
                     "0032-172134": {
                         "format": "Standard",
                         "time": "5:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172134",
-                        "missing": 2
+                        "missing": 3
                     },
                     "0032-172142": {
                         "format": "Standard",
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172142",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },

@@ -2770,12 +2770,6 @@
                         "format": "MAX",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172114"
-                    },
-                    "0032-172107": {
-                        "format": "MAX",
-                        "time": "7:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172107",
-                        "missing": 4
                     }
                 }
             },

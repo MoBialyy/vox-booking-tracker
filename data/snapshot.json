@@ -25,7 +25,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281809",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -128,7 +128,7 @@
                         "format": "IMAX",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281699",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -1240,12 +1240,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574759"
-                    },
-                    "0028-574537": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574537",
-                        "missing": 4
                     }
                 }
             },
@@ -1278,23 +1272,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574612"
-                    }
-                }
-            },
-            "the-hunger-games-sunrise-on-the-reaping": {
-                "title": "The Hunger Games: Sunrise on the Reaping",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "160 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013542_1790335424415.png"
-                },
-                "showtimes": {
-                    "0028-574644": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574644",
-                        "missing": 4
                     }
                 }
             }
@@ -2522,22 +2499,6 @@
     },
     "city-centre-alexandria": {
         "2026-12-28": {
-            "jumanji-open-world": {
-                "title": "Jumanji: Open World",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "125 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
-                },
-                "showtimes": {
-                    "0032-172115": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172115"
-                    }
-                }
-            },
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
@@ -2551,6 +2512,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172116"
+                    }
+                }
+            },
+            "jumanji-open-world": {
+                "title": "Jumanji: Open World",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "125 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+                },
+                "showtimes": {
+                    "0032-172115": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172115",
+                        "missing": 1
                     }
                 }
             }

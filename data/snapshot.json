@@ -1144,15 +1144,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
-                    "0028-574908": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574908"
-                    },
                     "0028-574672": {
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574672"
+                    },
+                    "0028-574908": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574908",
+                        "missing": 1
                     }
                 }
             },
@@ -1220,22 +1221,6 @@
                     }
                 }
             },
-            "lela-bazit-khalis-arabic": {
-                "title": "Lela Bazit Khalis",
-                "info": {
-                    "rating": "16+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
-                },
-                "showtimes": {
-                    "0028-574572": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574572"
-                    }
-                }
-            },
             "wala-kan-ala-el-bal-arabic": {
                 "title": "Wala Kan Ala El-Bal",
                 "info": {
@@ -1249,6 +1234,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574612"
+                    }
+                }
+            },
+            "lela-bazit-khalis-arabic": {
+                "title": "Lela Bazit Khalis",
+                "info": {
+                    "rating": "16+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+                },
+                "showtimes": {
+                    "0028-574572": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574572",
+                        "missing": 1
                     }
                 }
             }
@@ -2489,23 +2491,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172116"
-                    }
-                }
-            },
-            "jumanji-open-world": {
-                "title": "Jumanji: Open World",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "125 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
-                },
-                "showtimes": {
-                    "0032-172115": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172115",
-                        "missing": 4
                     }
                 }
             }

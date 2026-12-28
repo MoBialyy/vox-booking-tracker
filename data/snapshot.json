@@ -165,7 +165,7 @@
                         "format": "Standard",
                         "time": "11:00am",
                         "url": "https://egy.voxcinemas.com/booking/0047-282193",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -207,7 +207,7 @@
                         "format": "GOLD",
                         "time": "11:00am",
                         "url": "https://egy.voxcinemas.com/booking/0047-282100",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -300,7 +300,7 @@
                         "format": "Kids",
                         "time": "11:00am",
                         "url": "https://egy.voxcinemas.com/booking/0047-281898",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -404,7 +404,7 @@
                         "format": "Standard",
                         "time": "11:00am",
                         "url": "https://egy.voxcinemas.com/booking/0047-282188",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -1510,7 +1510,7 @@
                         "format": "Standard",
                         "time": "11:00am",
                         "url": "https://egy.voxcinemas.com/booking/0028-574501",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3336,12 +3336,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172113"
-                    },
-                    "0032-172089": {
-                        "format": "Standard",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172089",
-                        "missing": 4
                     }
                 }
             },

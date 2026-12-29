@@ -145,7 +145,7 @@
                         "format": "Standard",
                         "time": "8:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282042",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -195,23 +195,6 @@
                         "format": "Standard",
                         "time": "9:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281979"
-                    }
-                }
-            },
-            "al-deif-11-arabic": {
-                "title": "Al Deif 11",
-                "info": {
-                    "rating": "18TC",
-                    "language": "Arabic",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013977_1798000701539.jpg"
-                },
-                "showtimes": {
-                    "0047-282230": {
-                        "format": "Standard",
-                        "time": "8:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282230",
-                        "missing": 4
                     }
                 }
             }
@@ -3562,7 +3545,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -3589,7 +3572,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -3627,7 +3610,7 @@
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
@@ -3643,7 +3626,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -3685,14 +3668,14 @@
                         "format": "Kids",
                         "time": "8:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574846",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "G",
                     "language": "Arabic",
                     "duration": "120 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
@@ -3717,7 +3700,7 @@
                         "format": "Standard",
                         "time": "8:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574763",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -3740,7 +3723,7 @@
             "hexed": {
                 "title": "Hexed",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "PG",
                     "language": "English",
                     "duration": "110 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
@@ -3756,7 +3739,7 @@
             "king-hindi": {
                 "title": "King",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "16+",
                     "language": "Hindi",
                     "duration": "210 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
@@ -3772,7 +3755,7 @@
             "matloub-3a2eleyain-arabic": {
                 "title": "Matloub 3a2eleyain",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "Arabic",
                     "duration": "95 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013664_1791446236173.jpg"
@@ -3798,7 +3781,7 @@
                         "format": "Standard",
                         "time": "8:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574617",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

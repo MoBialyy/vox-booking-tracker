@@ -1191,7 +1191,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574761",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -1223,7 +1223,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574574",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -2066,23 +2066,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171947"
-                    }
-                }
-            },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0032-171944": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171944",
-                        "missing": 4
                     }
                 }
             }

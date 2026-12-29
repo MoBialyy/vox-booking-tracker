@@ -14,19 +14,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281730"
-                    },
-                    "0047-281757": {
-                        "format": "MAX",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281757",
-                        "missing": 4
-                    },
-                    "0047-281835": {
-                        "format": "4DX",
-                        "time": "10:00pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
                     }
                 }
             },
@@ -155,23 +142,6 @@
                         "time": "11:30pm",
                         "url": null,
                         "announced": true
-                    }
-                }
-            },
-            "king-hindi": {
-                "title": "King",
-                "info": {
-                    "rating": "16+",
-                    "language": "Hindi",
-                    "duration": "210 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
-                },
-                "showtimes": {
-                    "0047-281945": {
-                        "format": "Standard",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281945",
-                        "missing": 4
                     }
                 }
             }
@@ -3574,12 +3544,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574675"
-                    },
-                    "0028-575024": {
-                        "format": "GOLD",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575024",
-                        "missing": 4
                     }
                 }
             },
@@ -3697,40 +3661,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574618"
-                    }
-                }
-            },
-            "hexed": {
-                "title": "Hexed",
-                "info": {
-                    "rating": "PG",
-                    "language": "English",
-                    "duration": "110 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
-                },
-                "showtimes": {
-                    "0028-574883": {
-                        "format": "Kids",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574883",
-                        "missing": 4
-                    }
-                }
-            },
-            "king-hindi": {
-                "title": "King",
-                "info": {
-                    "rating": "16+",
-                    "language": "Hindi",
-                    "duration": "210 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
-                },
-                "showtimes": {
-                    "0028-574648": {
-                        "format": "Standard",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574648",
-                        "missing": 4
                     }
                 }
             }

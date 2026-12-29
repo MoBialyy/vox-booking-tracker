@@ -1,22 +1,6 @@
 {
     "city-centre-almaza": {
         "2026-12-29": {
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0047-281730": {
-                        "format": "Standard",
-                        "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281730"
-                    }
-                }
-            },
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
@@ -34,8 +18,7 @@
                     "0047-282163": {
                         "format": "GOLD",
                         "time": "11:15pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282163"
                     },
                     "0047-281813": {
                         "format": "Standard",
@@ -139,6 +122,23 @@
                         "time": "11:30pm",
                         "url": null,
                         "announced": true
+                    }
+                }
+            },
+            "avengers-doomsday-infinity-vision": {
+                "title": "Avengers: Doomsday (Infinity Vision)",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
+                },
+                "showtimes": {
+                    "0047-281730": {
+                        "format": "Standard",
+                        "time": "10:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281730",
+                        "missing": 1
                     }
                 }
             }

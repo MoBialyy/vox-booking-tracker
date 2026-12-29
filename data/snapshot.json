@@ -140,12 +140,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282043"
-                    },
-                    "0047-282042": {
-                        "format": "Standard",
-                        "time": "8:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282042",
-                        "missing": 4
                     }
                 }
             },
@@ -3663,12 +3657,6 @@
                         "format": "Kids",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574847"
-                    },
-                    "0028-574846": {
-                        "format": "Kids",
-                        "time": "8:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574846",
-                        "missing": 4
                     }
                 }
             },
@@ -3695,12 +3683,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574764"
-                    },
-                    "0028-574763": {
-                        "format": "Standard",
-                        "time": "8:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574763",
-                        "missing": 4
                     }
                 }
             },
@@ -3765,23 +3747,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574618"
-                    }
-                }
-            },
-            "wala-kan-ala-el-bal-arabic": {
-                "title": "Wala Kan Ala El-Bal",
-                "info": {
-                    "rating": "G",
-                    "language": "Arabic",
-                    "duration": "90 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
-                },
-                "showtimes": {
-                    "0028-574617": {
-                        "format": "Standard",
-                        "time": "8:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574617",
-                        "missing": 4
                     }
                 }
             }

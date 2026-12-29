@@ -13,12 +13,8 @@
                     "0047-282163": {
                         "format": "GOLD",
                         "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282163"
-                    },
-                    "0047-281813": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281813"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-281785": {
                         "format": "Standard",
@@ -29,22 +25,12 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282198"
-                    }
-                }
-            },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
-                },
-                "showtimes": {
-                    "0047-281703": {
-                        "format": "IMAX",
+                    },
+                    "0047-281813": {
+                        "format": "Standard",
                         "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281703"
+                        "url": "https://egy.voxcinemas.com/booking/0047-281813",
+                        "missing": 1
                     }
                 }
             },
@@ -116,6 +102,23 @@
                         "time": "11:30pm",
                         "url": null,
                         "announced": true
+                    }
+                }
+            },
+            "dune-part-three": {
+                "title": "Dune: Part Three",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                },
+                "showtimes": {
+                    "0047-281703": {
+                        "format": "IMAX",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281703",
+                        "missing": 1
                     }
                 }
             }
@@ -4208,23 +4211,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171947"
-                    }
-                }
-            },
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0032-171830": {
-                        "format": "MAX",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171830",
-                        "missing": 4
                     }
                 }
             }

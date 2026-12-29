@@ -4236,23 +4236,6 @@
                         "url": "https://egy.voxcinemas.com/booking/0032-171947"
                     }
                 }
-            },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0032-171858": {
-                        "format": "Standard",
-                        "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171858",
-                        "missing": 4
-                    }
-                }
             }
         },
         "2026-12-30": {

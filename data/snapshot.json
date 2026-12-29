@@ -1282,13 +1282,13 @@
                         "format": "GOLD",
                         "time": "10:30am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575107",
-                        "missing": 1
+                        "missing": 2
                     },
                     "0028-575128": {
                         "format": "Standard",
                         "time": "10:30am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575128",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1483,7 +1483,7 @@
                         "format": "Kids",
                         "time": "10:30am",
                         "url": "https://egy.voxcinemas.com/booking/0028-574879",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },

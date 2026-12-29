@@ -13,8 +13,12 @@
                     "0047-282163": {
                         "format": "GOLD",
                         "time": "11:15pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282163"
+                    },
+                    "0047-281813": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281813"
                     },
                     "0047-281785": {
                         "format": "Standard",
@@ -25,18 +29,22 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282198"
-                    },
-                    "0047-281813": {
-                        "format": "Standard",
+                    }
+                }
+            },
+            "dune-part-three": {
+                "title": "Dune: Part Three",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                },
+                "showtimes": {
+                    "0047-281703": {
+                        "format": "IMAX",
                         "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281813",
-                        "missing": 1
-                    },
-                    "0047-282135": {
-                        "format": "GOLD",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282135",
-                        "missing": 4
+                        "url": "https://egy.voxcinemas.com/booking/0047-281703"
                     }
                 }
             },
@@ -108,23 +116,6 @@
                         "time": "11:30pm",
                         "url": null,
                         "announced": true
-                    }
-                }
-            },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
-                },
-                "showtimes": {
-                    "0047-281703": {
-                        "format": "IMAX",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281703",
-                        "missing": 1
                     }
                 }
             }
@@ -3496,23 +3487,37 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
-                    "0028-574675": {
-                        "format": "Standard",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574675"
-                    },
                     "0028-574996": {
                         "format": "GOLD",
                         "time": "11:00pm",
                         "url": null,
-                        "announced": true,
-                        "missing": 1
+                        "announced": true
                     },
                     "0028-574912": {
                         "format": "Standard",
                         "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574912",
-                        "missing": 1
+                        "url": "https://egy.voxcinemas.com/booking/0028-574912"
+                    },
+                    "0028-574675": {
+                        "format": "Standard",
+                        "time": "11:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574675"
+                    }
+                }
+            },
+            "dune-part-three": {
+                "title": "Dune: Part Three",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                },
+                "showtimes": {
+                    "0028-574480": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574480"
                     }
                 }
             },
@@ -3567,12 +3572,22 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574764"
-                    },
-                    "0028-574542": {
+                    }
+                }
+            },
+            "lela-bazit-khalis-arabic": {
+                "title": "Lela Bazit Khalis",
+                "info": {
+                    "rating": "16+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+                },
+                "showtimes": {
+                    "0028-574577": {
                         "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574542",
-                        "missing": 4
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574577"
                     }
                 }
             },
@@ -3589,40 +3604,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574618"
-                    }
-                }
-            },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
-                },
-                "showtimes": {
-                    "0028-574480": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574480",
-                        "missing": 1
-                    }
-                }
-            },
-            "lela-bazit-khalis-arabic": {
-                "title": "Lela Bazit Khalis",
-                "info": {
-                    "rating": "16+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
-                },
-                "showtimes": {
-                    "0028-574577": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574577",
-                        "missing": 1
                     }
                 }
             }
@@ -3843,7 +3824,8 @@
                     "0028-575114": {
                         "format": "GOLD",
                         "time": "4:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575114"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-575088": {
                         "format": "GOLD",
@@ -4226,7 +4208,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172017",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -4243,7 +4225,7 @@
                         "format": "MAX",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171830",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }

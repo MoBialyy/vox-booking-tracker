@@ -124,23 +124,6 @@
                         "announced": true
                     }
                 }
-            },
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0047-281730": {
-                        "format": "Standard",
-                        "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281730",
-                        "missing": 4
-                    }
-                }
             }
         },
         "2026-12-30": {
@@ -4267,7 +4250,7 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171858",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }

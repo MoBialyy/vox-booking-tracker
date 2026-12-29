@@ -150,12 +150,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281868"
-                    },
-                    "0047-281866": {
-                        "format": "Standard",
-                        "time": "5:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281866",
-                        "missing": 4
                     }
                 }
             },
@@ -219,13 +213,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282043"
-                    },
-                    "0047-282076": {
-                        "format": "Standard",
-                        "time": "5:15pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
                     }
                 }
             },
@@ -1895,11 +1882,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0032-171945": {
-                        "format": "Standard",
-                        "time": "5:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171945"
-                    },
                     "0032-171946": {
                         "format": "Standard",
                         "time": "8:15pm",
@@ -1909,6 +1891,12 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171947"
+                    },
+                    "0032-171945": {
+                        "format": "Standard",
+                        "time": "5:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-171945",
+                        "missing": 1
                     }
                 }
             }

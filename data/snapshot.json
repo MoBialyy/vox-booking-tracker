@@ -210,11 +210,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
                 },
                 "showtimes": {
-                    "0047-281905": {
-                        "format": "Kids",
-                        "time": "1:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281905"
-                    },
                     "0047-281906": {
                         "format": "Kids",
                         "time": "4:00pm",
@@ -234,6 +229,12 @@
                         "format": "Kids",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281909"
+                    },
+                    "0047-281905": {
+                        "format": "Kids",
+                        "time": "1:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281905",
+                        "missing": 1
                     }
                 }
             },
@@ -333,7 +334,7 @@
             "bts-world-tour-arirang-in-jakarta-live-viewing": {
                 "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
                 "info": {
-                    "rating": "R12",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "200 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013816_1793880312324.jpg"
@@ -1170,7 +1171,7 @@
                         "format": "Standard",
                         "time": "1:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575129",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -1273,7 +1274,7 @@
                         "format": "GOLD",
                         "time": "1:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575108",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -1336,7 +1337,7 @@
                         "format": "Kids",
                         "time": "1:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574880",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2228,7 +2229,7 @@
             "bts-world-tour-arirang-in-jakarta-live-viewing": {
                 "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
                 "info": {
-                    "rating": "R12",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "200 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013816_1793880312324.jpg"

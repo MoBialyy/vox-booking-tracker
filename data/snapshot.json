@@ -139,7 +139,7 @@
                         "time": "6:35pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -166,7 +166,7 @@
                         "format": "Kids",
                         "time": "6:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281907",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -295,7 +295,7 @@
                         "format": "Standard",
                         "time": "6:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281978",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -3661,11 +3661,6 @@
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574452"
                     },
-                    "0028-574968": {
-                        "format": "4DX",
-                        "time": "6:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574968"
-                    },
                     "0028-574969": {
                         "format": "4DX",
                         "time": "10:15pm",
@@ -3680,6 +3675,12 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574508"
+                    },
+                    "0028-574968": {
+                        "format": "4DX",
+                        "time": "6:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574968",
+                        "missing": 1
                     }
                 }
             },
@@ -3752,8 +3753,7 @@
                     "0028-575084": {
                         "format": "GOLD",
                         "time": "7:45pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575084"
                     },
                     "0028-574479": {
                         "format": "Standard",
@@ -3908,22 +3908,6 @@
                     }
                 }
             },
-            "the-hunger-games-sunrise-on-the-reaping": {
-                "title": "The Hunger Games: Sunrise on the Reaping",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "160 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013542_1790335424415.png"
-                },
-                "showtimes": {
-                    "0028-574647": {
-                        "format": "Standard",
-                        "time": "6:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574647"
-                    }
-                }
-            },
             "king-hindi": {
                 "title": "King",
                 "info": {
@@ -3969,6 +3953,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574618"
+                    }
+                }
+            },
+            "the-hunger-games-sunrise-on-the-reaping": {
+                "title": "The Hunger Games: Sunrise on the Reaping",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "160 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013542_1790335424415.png"
+                },
+                "showtimes": {
+                    "0028-574647": {
+                        "format": "Standard",
+                        "time": "6:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574647",
+                        "missing": 1
                     }
                 }
             }

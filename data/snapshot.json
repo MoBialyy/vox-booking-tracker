@@ -34,13 +34,13 @@
                         "format": "MAX",
                         "time": "6:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281756",
-                        "missing": 3
+                        "missing": 4
                     },
                     "0047-281834": {
                         "format": "4DX",
                         "time": "6:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281834",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -1737,7 +1737,7 @@
                         "format": "MAX",
                         "time": "6:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171829",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },

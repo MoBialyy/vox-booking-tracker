@@ -228,12 +228,6 @@
                         "format": "Kids",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281909"
-                    },
-                    "0047-281905": {
-                        "format": "Kids",
-                        "time": "1:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281905",
-                        "missing": 4
                     }
                 }
             },
@@ -429,14 +423,14 @@
                         "time": "1:45pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     },
                     "0047-278481": {
                         "format": "Standard",
                         "time": "1:45pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -1340,28 +1334,6 @@
                     }
                 }
             },
-            "bts-world-tour-arirang-in-jakarta-live-viewing": {
-                "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
-                "info": {
-                    "rating": "18TC",
-                    "language": "English",
-                    "duration": "200 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013816_1793880312324.jpg"
-                },
-                "showtimes": {
-                    "0028-574420": {
-                        "format": "Standard",
-                        "time": "1:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574420"
-                    },
-                    "0028-570707": {
-                        "format": "Standard",
-                        "time": "1:45pm",
-                        "url": null,
-                        "announced": true
-                    }
-                }
-            },
             "king-hindi": {
                 "title": "King",
                 "info": {
@@ -1465,6 +1437,30 @@
                         "format": "Kids",
                         "time": "3:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574844"
+                    }
+                }
+            },
+            "bts-world-tour-arirang-in-jakarta-live-viewing": {
+                "title": "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING",
+                "info": {
+                    "rating": "18TC",
+                    "language": "English",
+                    "duration": "200 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013816_1793880312324.jpg"
+                },
+                "showtimes": {
+                    "0028-574420": {
+                        "format": "Standard",
+                        "time": "1:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574420",
+                        "missing": 1
+                    },
+                    "0028-570707": {
+                        "format": "Standard",
+                        "time": "1:45pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             }
@@ -2221,12 +2217,14 @@
                     "0032-170414": {
                         "format": "Standard",
                         "time": "1:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-170414"
+                        "url": "https://egy.voxcinemas.com/booking/0032-170414",
+                        "missing": 1
                     },
                     "0032-170416": {
                         "format": "Standard",
                         "time": "1:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-170416"
+                        "url": "https://egy.voxcinemas.com/booking/0032-170416",
+                        "missing": 1
                     }
                 }
             }

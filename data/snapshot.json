@@ -3977,7 +3977,8 @@
                     "0028-575158": {
                         "format": "4DX",
                         "time": "3:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575158"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-575122": {
                         "format": "Standard",

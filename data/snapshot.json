@@ -37,12 +37,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
-                    "0047-282162": {
-                        "format": "GOLD",
-                        "time": "7:30pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0047-282135": {
                         "format": "GOLD",
                         "time": "10:45pm",
@@ -52,11 +46,6 @@
                         "format": "GOLD",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282163"
-                    },
-                    "0047-281784": {
-                        "format": "Standard",
-                        "time": "7:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281784"
                     },
                     "0047-281813": {
                         "format": "Standard",
@@ -72,6 +61,19 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282198"
+                    },
+                    "0047-282162": {
+                        "format": "GOLD",
+                        "time": "7:30pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
+                    },
+                    "0047-281784": {
+                        "format": "Standard",
+                        "time": "7:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281784",
+                        "missing": 1
                     }
                 }
             },
@@ -84,11 +86,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
                 },
                 "showtimes": {
-                    "0047-281702": {
-                        "format": "IMAX",
-                        "time": "7:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281702"
-                    },
                     "0047-281703": {
                         "format": "IMAX",
                         "time": "11:00pm",
@@ -98,6 +95,12 @@
                         "format": "GOLD",
                         "time": "10:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282107"
+                    },
+                    "0047-281702": {
+                        "format": "IMAX",
+                        "time": "7:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281702",
+                        "missing": 1
                     }
                 }
             },
@@ -2168,7 +2171,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -2229,7 +2232,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -2280,7 +2283,7 @@
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
@@ -2321,7 +2324,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -2418,7 +2421,7 @@
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "120 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
@@ -2515,7 +2518,7 @@
             "hexed": {
                 "title": "Hexed",
                 "info": {
-                    "rating": "PG",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "110 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
@@ -2541,7 +2544,7 @@
             "king-hindi": {
                 "title": "King",
                 "info": {
-                    "rating": "16+",
+                    "rating": "18TC",
                     "language": "Hindi",
                     "duration": "210 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
@@ -3611,7 +3614,7 @@
                         "format": "MAX",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574451",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3659,7 +3662,7 @@
                         "format": "Standard",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574911",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3718,7 +3721,7 @@
                         "format": "Standard",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575120",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3782,7 +3785,7 @@
                         "time": "7:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },

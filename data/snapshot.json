@@ -4332,12 +4332,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171858"
-                    },
-                    "0032-171913": {
-                        "format": "Standard",
-                        "time": "9:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-171913",
-                        "missing": 4
                     }
                 }
             },

@@ -167,8 +167,7 @@
                     "0047-282106": {
                         "format": "GOLD",
                         "time": "6:35pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282106"
                     },
                     "0047-281866": {
                         "format": "Standard",
@@ -934,7 +933,7 @@
                         "format": "Standard",
                         "time": "3:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574506",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1007,7 +1006,7 @@
                         "format": "GOLD",
                         "time": "3:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574994",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1060,8 +1059,7 @@
                     "0028-575085": {
                         "format": "GOLD",
                         "time": "11:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575085"
                     },
                     "0028-575157": {
                         "format": "4DX",
@@ -1134,7 +1132,7 @@
                         "format": "Standard",
                         "time": "3:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574802",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -1940,7 +1938,7 @@
                         "format": "MAX",
                         "time": "3:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-171828",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },

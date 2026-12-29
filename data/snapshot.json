@@ -30,7 +30,7 @@
                         "format": "Kids",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281909",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -48,7 +48,7 @@
                         "time": "11:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -3395,6 +3395,22 @@
     },
     "mall-of-egypt": {
         "2026-12-29": {
+            "hadoota-arabic": {
+                "title": "Hadoota",
+                "info": {
+                    "rating": "G",
+                    "language": "Arabic",
+                    "duration": "120 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
+                },
+                "showtimes": {
+                    "0028-574764": {
+                        "format": "Standard",
+                        "time": "11:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574764"
+                    }
+                }
+            },
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
@@ -3407,7 +3423,8 @@
                     "0028-574675": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574675"
+                        "url": "https://egy.voxcinemas.com/booking/0028-574675",
+                        "missing": 1
                     }
                 }
             },
@@ -3424,28 +3441,14 @@
                         "format": "GOLD",
                         "time": "11:30pm",
                         "url": null,
-                        "announced": true
+                        "announced": true,
+                        "missing": 1
                     },
                     "0028-574946": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574946"
-                    }
-                }
-            },
-            "hadoota-arabic": {
-                "title": "Hadoota",
-                "info": {
-                    "rating": "G",
-                    "language": "Arabic",
-                    "duration": "120 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
-                },
-                "showtimes": {
-                    "0028-574764": {
-                        "format": "Standard",
-                        "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574764"
+                        "url": "https://egy.voxcinemas.com/booking/0028-574946",
+                        "missing": 1
                     }
                 }
             }

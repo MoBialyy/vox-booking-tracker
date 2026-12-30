@@ -3490,12 +3490,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574916"
-                    },
-                    "0028-575025": {
-                        "format": "GOLD",
-                        "time": "10:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575025",
-                        "missing": 4
                     }
                 }
             },

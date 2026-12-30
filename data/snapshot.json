@@ -19,7 +19,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281817",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -130,7 +130,7 @@
                         "format": "IMAX",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281707",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

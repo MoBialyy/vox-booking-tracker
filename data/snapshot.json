@@ -10,6 +10,11 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
                 },
                 "showtimes": {
+                    "0047-281761": {
+                        "format": "MAX",
+                        "time": "10:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281761"
+                    },
                     "0047-281838": {
                         "format": "4DX",
                         "time": "10:15pm",
@@ -20,12 +25,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281734"
-                    },
-                    "0047-281761": {
-                        "format": "MAX",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281761",
-                        "missing": 1
                     }
                 }
             },
@@ -183,8 +182,7 @@
                         "format": "Standard",
                         "time": "10:00pm",
                         "url": null,
-                        "announced": true,
-                        "missing": 1
+                        "announced": true
                     }
                 }
             }
@@ -4646,6 +4644,22 @@
                     }
                 }
             },
+            "mamsous-arabic": {
+                "title": "Mamsous",
+                "info": {
+                    "rating": "18+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
+                },
+                "showtimes": {
+                    "0032-172148": {
+                        "format": "Standard",
+                        "time": "10:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172148"
+                    }
+                }
+            },
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
@@ -4691,23 +4705,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172147"
-                    }
-                }
-            },
-            "mamsous-arabic": {
-                "title": "Mamsous",
-                "info": {
-                    "rating": "18+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
-                },
-                "showtimes": {
-                    "0032-172148": {
-                        "format": "Standard",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172148",
-                        "missing": 2
                     }
                 }
             }

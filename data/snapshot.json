@@ -18,17 +18,19 @@
                     "0047-281838": {
                         "format": "4DX",
                         "time": "10:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281838"
-                    },
-                    "0047-281733": {
-                        "format": "Standard",
-                        "time": "6:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281733"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-281734": {
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281734"
+                    },
+                    "0047-281733": {
+                        "format": "Standard",
+                        "time": "6:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281733",
+                        "missing": 1
                     }
                 }
             },
@@ -3123,15 +3125,16 @@
                         "url": null,
                         "announced": true
                     },
-                    "0028-574511": {
-                        "format": "Standard",
-                        "time": "6:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574511"
-                    },
                     "0028-574512": {
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574512"
+                    },
+                    "0028-574511": {
+                        "format": "Standard",
+                        "time": "6:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574511",
+                        "missing": 1
                     }
                 }
             },
@@ -3161,11 +3164,6 @@
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575000"
                     },
-                    "0028-574705": {
-                        "format": "Standard",
-                        "time": "6:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574705"
-                    },
                     "0028-574915": {
                         "format": "Standard",
                         "time": "7:30pm",
@@ -3180,6 +3178,12 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574916"
+                    },
+                    "0028-574705": {
+                        "format": "Standard",
+                        "time": "6:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574705",
+                        "missing": 1
                     }
                 }
             },
@@ -3289,8 +3293,7 @@
                     "0028-575115": {
                         "format": "GOLD",
                         "time": "7:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575115"
                     },
                     "0028-575116": {
                         "format": "GOLD",
@@ -3479,7 +3482,7 @@
                         "format": "Standard",
                         "time": "6:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172137",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -3501,7 +3504,7 @@
                         "format": "Standard",
                         "time": "6:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172150",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },

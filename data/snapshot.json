@@ -202,7 +202,7 @@
                         "time": "2:45pm",
                         "url": null,
                         "announced": true,
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -276,7 +276,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282045",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3463,12 +3463,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574951"
-                    },
-                    "0028-574948": {
-                        "format": "Standard",
-                        "time": "2:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574948",
-                        "missing": 4
                     }
                 }
             },
@@ -3562,7 +3556,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574766",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3630,7 +3624,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574579",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3763,23 +3757,6 @@
                         "format": "Kids",
                         "time": "6:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574851"
-                    }
-                }
-            },
-            "a-mouse-hunt-for-christmas": {
-                "title": "A Mouse Hunt For Christmas",
-                "info": {
-                    "rating": "18TC",
-                    "language": "English",
-                    "duration": "80 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013964_1797404692259.png"
-                },
-                "showtimes": {
-                    "0028-574544": {
-                        "format": "Standard",
-                        "time": "2:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574544",
-                        "missing": 4
                     }
                 }
             }

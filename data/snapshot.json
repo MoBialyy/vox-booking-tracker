@@ -3146,8 +3146,7 @@
                     "0028-574971": {
                         "format": "4DX",
                         "time": "6:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-574971"
                     },
                     "0028-574972": {
                         "format": "4DX",
@@ -3325,7 +3324,8 @@
                     "0028-575115": {
                         "format": "GOLD",
                         "time": "7:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575115"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-575116": {
                         "format": "GOLD",
@@ -3495,7 +3495,8 @@
                     "0028-575184": {
                         "format": "Standard",
                         "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575184"
+                        "url": "https://egy.voxcinemas.com/booking/0028-575184",
+                        "missing": 1
                     }
                 }
             },
@@ -3511,7 +3512,8 @@
                     "0028-574851": {
                         "format": "Kids",
                         "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574851"
+                        "url": "https://egy.voxcinemas.com/booking/0028-574851",
+                        "missing": 1
                     }
                 }
             }
@@ -3549,11 +3551,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
-                    "0032-172135": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172135"
-                    },
                     "0032-172137": {
                         "format": "Standard",
                         "time": "6:45pm",
@@ -3568,6 +3565,12 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172144"
+                    },
+                    "0032-172135": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172135",
+                        "missing": 1
                     }
                 }
             },

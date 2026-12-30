@@ -1,23 +1,8 @@
 {
-    "monster-mia": {
-        "title": "Monster Mia",
-        "release": "31 December 2026",
-        "poster": null
-    },
-    "scorpion": {
-        "title": "Scorpion",
-        "release": "31 December 2026",
-        "poster": "https://assets.voxcinemas.com/posters/P_HO00013877_1795010121138.jpg"
-    },
-    "pendulum": {
-        "title": "Pendulum",
-        "release": "31 December 2026",
-        "poster": "https://assets.voxcinemas.com/posters/P_HO00013979_1798621209123.jpg"
-    },
     "artificial": {
         "title": "Artificial",
         "release": "07 January 2027",
-        "poster": "https://assets.voxcinemas.com/posters/P_HO00013972_1798536524571.png"
+        "poster": null
     },
     "children-of-blood-and-bone": {
         "title": "Children of Blood and Bone",

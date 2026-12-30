@@ -363,8 +363,7 @@
                     "0047-282679": {
                         "format": "GOLD",
                         "time": "7:15pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282679"
                     },
                     "0047-282397": {
                         "format": "4DX",
@@ -4570,22 +4569,6 @@
                     }
                 }
             },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0032-172144": {
-                        "format": "Standard",
-                        "time": "10:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172144"
-                    }
-                }
-            },
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
@@ -4615,6 +4598,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172147"
+                    }
+                }
+            },
+            "avengers-doomsday": {
+                "title": "Avengers: Doomsday",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
+                },
+                "showtimes": {
+                    "0032-172144": {
+                        "format": "Standard",
+                        "time": "10:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172144",
+                        "missing": 1
                     }
                 }
             }

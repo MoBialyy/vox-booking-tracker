@@ -3380,6 +3380,11 @@
                         "time": "10:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574972"
                     },
+                    "0028-574509": {
+                        "format": "Standard",
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574509"
+                    },
                     "0028-574510": {
                         "format": "Standard",
                         "time": "3:00pm",
@@ -3394,12 +3399,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574512"
-                    },
-                    "0028-574509": {
-                        "format": "Standard",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574509",
-                        "missing": 1
                     }
                 }
             },
@@ -3412,6 +3411,11 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
+                    "0028-574997": {
+                        "format": "GOLD",
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574997"
+                    },
                     "0028-575026": {
                         "format": "GOLD",
                         "time": "2:00pm",
@@ -3481,12 +3485,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574916"
-                    },
-                    "0028-574997": {
-                        "format": "GOLD",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574997",
-                        "missing": 1
                     }
                 }
             },

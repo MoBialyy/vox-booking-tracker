@@ -3059,12 +3059,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
-                    "0028-575028": {
-                        "format": "GOLD",
-                        "time": "10:00pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0028-575000": {
                         "format": "GOLD",
                         "time": "11:00pm",
@@ -3079,6 +3073,13 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574916"
+                    },
+                    "0028-575028": {
+                        "format": "GOLD",
+                        "time": "10:00pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -3204,22 +3205,6 @@
                     }
                 }
             },
-            "hexed": {
-                "title": "Hexed",
-                "info": {
-                    "rating": "PG",
-                    "language": "English",
-                    "duration": "110 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
-                },
-                "showtimes": {
-                    "0028-574888": {
-                        "format": "Kids",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574888"
-                    }
-                }
-            },
             "the-hunger-games-sunrise-on-the-reaping": {
                 "title": "The Hunger Games: Sunrise on the Reaping",
                 "info": {
@@ -3249,6 +3234,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574624"
+                    }
+                }
+            },
+            "hexed": {
+                "title": "Hexed",
+                "info": {
+                    "rating": "PG",
+                    "language": "English",
+                    "duration": "110 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
+                },
+                "showtimes": {
+                    "0028-574888": {
+                        "format": "Kids",
+                        "time": "10:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574888",
+                        "missing": 1
                     }
                 }
             }
@@ -4644,22 +4646,6 @@
                     }
                 }
             },
-            "mamsous-arabic": {
-                "title": "Mamsous",
-                "info": {
-                    "rating": "18+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
-                },
-                "showtimes": {
-                    "0032-172148": {
-                        "format": "Standard",
-                        "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172148"
-                    }
-                }
-            },
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
@@ -4705,6 +4691,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172147"
+                    }
+                }
+            },
+            "mamsous-arabic": {
+                "title": "Mamsous",
+                "info": {
+                    "rating": "18+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
+                },
+                "showtimes": {
+                    "0032-172148": {
+                        "format": "Standard",
+                        "time": "10:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172148",
+                        "missing": 1
                     }
                 }
             }

@@ -13,13 +13,13 @@
                     "0047-282167": {
                         "format": "GOLD",
                         "time": "11:15pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282167"
                     },
                     "0047-281817": {
                         "format": "Standard",
                         "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281817"
+                        "url": "https://egy.voxcinemas.com/booking/0047-281817",
+                        "missing": 1
                     }
                 }
             },
@@ -35,7 +35,8 @@
                     "0047-282240": {
                         "format": "Standard",
                         "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282240"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-282247": {
                         "format": "Standard",
@@ -56,23 +57,8 @@
                     "0047-281873": {
                         "format": "Standard",
                         "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281873"
-                    }
-                }
-            },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
-                },
-                "showtimes": {
-                    "0047-281707": {
-                        "format": "IMAX",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-281707"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },
@@ -128,6 +114,23 @@
                         "time": "11:30pm",
                         "url": null,
                         "announced": true
+                    }
+                }
+            },
+            "dune-part-three": {
+                "title": "Dune: Part Three",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                },
+                "showtimes": {
+                    "0047-281707": {
+                        "format": "IMAX",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-281707",
+                        "missing": 1
                     }
                 }
             }
@@ -4512,23 +4515,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172147"
-                    }
-                }
-            },
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0032-172145": {
-                        "format": "MAX",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172145",
-                        "missing": 4
                     }
                 }
             }

@@ -29,8 +29,7 @@
                     "0047-281838": {
                         "format": "4DX",
                         "time": "10:15pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-281838"
                     },
                     "0047-281733": {
                         "format": "Standard",
@@ -127,7 +126,7 @@
                         "time": "5:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -194,12 +193,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0047-282046": {
-                        "format": "Standard",
-                        "time": "5:45pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0047-282082": {
                         "format": "Standard",
                         "time": "8:15pm",
@@ -219,6 +212,13 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282248"
+                    },
+                    "0047-282046": {
+                        "format": "Standard",
+                        "time": "5:45pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -282,8 +282,7 @@
                     "0047-281950": {
                         "format": "Standard",
                         "time": "10:00pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-281950"
                     }
                 }
             },
@@ -316,7 +315,7 @@
                         "format": "Standard",
                         "time": "5:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282241",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }
@@ -3371,11 +3370,6 @@
                         "url": null,
                         "announced": true
                     },
-                    "0028-574767": {
-                        "format": "Standard",
-                        "time": "5:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574767"
-                    },
                     "0028-574546": {
                         "format": "Standard",
                         "time": "7:45pm",
@@ -3395,13 +3389,19 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574769"
+                    },
+                    "0028-574767": {
+                        "format": "Standard",
+                        "time": "5:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574767",
+                        "missing": 1
                     }
                 }
             },
             "the-angry-birds-movie-3": {
                 "title": "The Angry Birds Movie 3",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "100 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
@@ -3422,7 +3422,7 @@
             "lela-bazit-khalis-arabic": {
                 "title": "Lela Bazit Khalis",
                 "info": {
-                    "rating": "16+",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "105 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
@@ -3529,7 +3529,7 @@
             "al-deif-11-arabic": {
                 "title": "Al Deif 11",
                 "info": {
-                    "rating": "16+",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "100 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013977_1798000701539.jpg"
@@ -3545,7 +3545,7 @@
             "the-angry-birds-movie-3-arabic": {
                 "title": "The Angry Birds Movie 3 (Arabic)",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "100 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013963_1797433092138.jpg"

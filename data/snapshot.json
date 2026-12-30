@@ -20,7 +20,7 @@
                         "time": "10:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -94,7 +94,7 @@
                         "time": "10:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -377,7 +377,8 @@
                     "0047-282679": {
                         "format": "GOLD",
                         "time": "7:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282679"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-282397": {
                         "format": "4DX",

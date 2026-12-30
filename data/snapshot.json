@@ -1091,79 +1091,44 @@
                     }
                 }
             },
-            "mamsous-arabic": {
-                "title": "Mamsous",
+            "dune-part-three": {
+                "title": "Dune: Part Three",
                 "info": {
-                    "rating": "18+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
                 },
                 "showtimes": {
-                    "0047-282343": {
+                    "0047-282254": {
                         "format": "IMAX",
-                        "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282343"
+                        "time": "12:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282254"
                     },
-                    "0047-282710": {
+                    "0047-282255": {
+                        "format": "IMAX",
+                        "time": "4:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282255"
+                    },
+                    "0047-282256": {
+                        "format": "IMAX",
+                        "time": "7:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282256"
+                    },
+                    "0047-282257": {
+                        "format": "IMAX",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282257"
+                    },
+                    "0047-282681": {
                         "format": "GOLD",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282710"
+                        "time": "12:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282681"
                     },
-                    "0047-282712": {
+                    "0047-282683": {
                         "format": "GOLD",
-                        "time": "5:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282712"
-                    },
-                    "0047-282714": {
-                        "format": "GOLD",
-                        "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282714"
-                    },
-                    "0047-282549": {
-                        "format": "Standard",
-                        "time": "11:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282549"
-                    },
-                    "0047-282339": {
-                        "format": "Standard",
-                        "time": "12:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282339"
-                    },
-                    "0047-282550": {
-                        "format": "Standard",
-                        "time": "2:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282550"
-                    },
-                    "0047-282340": {
-                        "format": "Standard",
-                        "time": "3:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282340"
-                    },
-                    "0047-282551": {
-                        "format": "Standard",
-                        "time": "5:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282551"
-                    },
-                    "0047-282341": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282341"
-                    },
-                    "0047-282552": {
-                        "format": "Standard",
-                        "time": "8:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282552"
-                    },
-                    "0047-282342": {
-                        "format": "Standard",
-                        "time": "9:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282342"
-                    },
-                    "0047-282553": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282553"
+                        "time": "7:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282683"
                     }
                 }
             },
@@ -1223,44 +1188,44 @@
                     }
                 }
             },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
+            "the-angry-birds-movie-3": {
+                "title": "The Angry Birds Movie 3",
                 "info": {
-                    "rating": "12+",
+                    "rating": "G",
                     "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                    "duration": "100 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
                 },
                 "showtimes": {
-                    "0047-282254": {
-                        "format": "IMAX",
-                        "time": "12:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282254"
+                    "0047-282466": {
+                        "format": "Kids",
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282466"
                     },
-                    "0047-282255": {
-                        "format": "IMAX",
+                    "0047-282467": {
+                        "format": "Kids",
+                        "time": "1:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282467"
+                    },
+                    "0047-282468": {
+                        "format": "Kids",
                         "time": "4:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282255"
+                        "url": "https://egy.voxcinemas.com/booking/0047-282468"
                     },
-                    "0047-282256": {
-                        "format": "IMAX",
-                        "time": "7:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282256"
+                    "0047-282469": {
+                        "format": "Kids",
+                        "time": "6:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282469"
                     },
-                    "0047-282257": {
-                        "format": "IMAX",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282257"
+                    "0047-282470": {
+                        "format": "Kids",
+                        "time": "9:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282470"
                     },
-                    "0047-282681": {
-                        "format": "GOLD",
-                        "time": "12:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282681"
-                    },
-                    "0047-282683": {
-                        "format": "GOLD",
-                        "time": "7:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282683"
+                    "0047-282471": {
+                        "format": "Kids",
+                        "time": "11:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282471"
                     }
                 }
             },
@@ -1335,47 +1300,6 @@
                     }
                 }
             },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0047-282466": {
-                        "format": "Kids",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282466"
-                    },
-                    "0047-282467": {
-                        "format": "Kids",
-                        "time": "1:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282467"
-                    },
-                    "0047-282468": {
-                        "format": "Kids",
-                        "time": "4:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282468"
-                    },
-                    "0047-282469": {
-                        "format": "Kids",
-                        "time": "6:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282469"
-                    },
-                    "0047-282470": {
-                        "format": "Kids",
-                        "time": "9:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282470"
-                    },
-                    "0047-282471": {
-                        "format": "Kids",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282471"
-                    }
-                }
-            },
             "lela-bazit-khalis-arabic": {
                 "title": "Lela Bazit Khalis",
                 "info": {
@@ -1446,6 +1370,82 @@
                         "format": "Standard",
                         "time": "7:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282585"
+                    }
+                }
+            },
+            "mamsous-arabic": {
+                "title": "Mamsous",
+                "info": {
+                    "rating": "18+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
+                },
+                "showtimes": {
+                    "0047-282343": {
+                        "format": "IMAX",
+                        "time": "11:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282343"
+                    },
+                    "0047-282710": {
+                        "format": "GOLD",
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282710"
+                    },
+                    "0047-282712": {
+                        "format": "GOLD",
+                        "time": "5:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282712"
+                    },
+                    "0047-282714": {
+                        "format": "GOLD",
+                        "time": "11:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282714"
+                    },
+                    "0047-282549": {
+                        "format": "Standard",
+                        "time": "11:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282549"
+                    },
+                    "0047-282339": {
+                        "format": "Standard",
+                        "time": "12:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282339"
+                    },
+                    "0047-282550": {
+                        "format": "Standard",
+                        "time": "2:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282550"
+                    },
+                    "0047-282340": {
+                        "format": "Standard",
+                        "time": "3:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282340"
+                    },
+                    "0047-282551": {
+                        "format": "Standard",
+                        "time": "5:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282551"
+                    },
+                    "0047-282341": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282341"
+                    },
+                    "0047-282552": {
+                        "format": "Standard",
+                        "time": "8:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282552"
+                    },
+                    "0047-282342": {
+                        "format": "Standard",
+                        "time": "9:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282342"
+                    },
+                    "0047-282553": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282553"
                     }
                 }
             }
@@ -2979,44 +2979,79 @@
                     }
                 }
             },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
+            "mamsous-arabic": {
+                "title": "Mamsous",
                 "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                    "rating": "18+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
                 },
                 "showtimes": {
-                    "0047-282270": {
-                        "format": "IMAX",
-                        "time": "12:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282270"
-                    },
-                    "0047-282271": {
-                        "format": "IMAX",
-                        "time": "4:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282271"
-                    },
-                    "0047-282272": {
-                        "format": "IMAX",
-                        "time": "7:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282272"
-                    },
-                    "0047-282273": {
-                        "format": "IMAX",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282273"
-                    },
-                    "0047-282820": {
+                    "0047-282824": {
                         "format": "GOLD",
-                        "time": "12:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282820"
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282824"
                     },
-                    "0047-282822": {
+                    "0047-282826": {
                         "format": "GOLD",
-                        "time": "7:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282822"
+                        "time": "5:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282826"
+                    },
+                    "0047-282828": {
+                        "format": "GOLD",
+                        "time": "11:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282828"
+                    },
+                    "0047-282569": {
+                        "format": "Standard",
+                        "time": "11:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282569"
+                    },
+                    "0047-282359": {
+                        "format": "Standard",
+                        "time": "12:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282359"
+                    },
+                    "0047-282570": {
+                        "format": "Standard",
+                        "time": "2:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282570"
+                    },
+                    "0047-282360": {
+                        "format": "Standard",
+                        "time": "3:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282360"
+                    },
+                    "0047-282571": {
+                        "format": "Standard",
+                        "time": "5:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282571"
+                    },
+                    "0047-282361": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282361"
+                    },
+                    "0047-282572": {
+                        "format": "Standard",
+                        "time": "8:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282572"
+                    },
+                    "0047-282362": {
+                        "format": "Standard",
+                        "time": "9:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282362"
+                    },
+                    "0047-282573": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282573"
+                    },
+                    "0047-282363": {
+                        "format": "Standard",
+                        "time": "11:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282363"
                     }
                 }
             },
@@ -3076,44 +3111,44 @@
                     }
                 }
             },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
+            "dune-part-three": {
+                "title": "Dune: Part Three",
                 "info": {
-                    "rating": "G",
+                    "rating": "12+",
                     "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
                 },
                 "showtimes": {
-                    "0047-282490": {
-                        "format": "Kids",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282490"
+                    "0047-282270": {
+                        "format": "IMAX",
+                        "time": "12:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282270"
                     },
-                    "0047-282491": {
-                        "format": "Kids",
-                        "time": "1:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282491"
-                    },
-                    "0047-282492": {
-                        "format": "Kids",
+                    "0047-282271": {
+                        "format": "IMAX",
                         "time": "4:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282492"
+                        "url": "https://egy.voxcinemas.com/booking/0047-282271"
                     },
-                    "0047-282493": {
-                        "format": "Kids",
-                        "time": "6:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282493"
+                    "0047-282272": {
+                        "format": "IMAX",
+                        "time": "7:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282272"
                     },
-                    "0047-282494": {
-                        "format": "Kids",
-                        "time": "9:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282494"
+                    "0047-282273": {
+                        "format": "IMAX",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282273"
                     },
-                    "0047-282495": {
-                        "format": "Kids",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282495"
+                    "0047-282820": {
+                        "format": "GOLD",
+                        "time": "12:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282820"
+                    },
+                    "0047-282822": {
+                        "format": "GOLD",
+                        "time": "7:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282822"
                     }
                 }
             },
@@ -3188,6 +3223,47 @@
                     }
                 }
             },
+            "the-angry-birds-movie-3": {
+                "title": "The Angry Birds Movie 3",
+                "info": {
+                    "rating": "G",
+                    "language": "English",
+                    "duration": "100 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
+                },
+                "showtimes": {
+                    "0047-282490": {
+                        "format": "Kids",
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282490"
+                    },
+                    "0047-282491": {
+                        "format": "Kids",
+                        "time": "1:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282491"
+                    },
+                    "0047-282492": {
+                        "format": "Kids",
+                        "time": "4:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282492"
+                    },
+                    "0047-282493": {
+                        "format": "Kids",
+                        "time": "6:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282493"
+                    },
+                    "0047-282494": {
+                        "format": "Kids",
+                        "time": "9:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282494"
+                    },
+                    "0047-282495": {
+                        "format": "Kids",
+                        "time": "11:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282495"
+                    }
+                }
+            },
             "lela-bazit-khalis-arabic": {
                 "title": "Lela Bazit Khalis",
                 "info": {
@@ -3258,82 +3334,6 @@
                         "format": "Standard",
                         "time": "7:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282601"
-                    }
-                }
-            },
-            "mamsous-arabic": {
-                "title": "Mamsous",
-                "info": {
-                    "rating": "18+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
-                },
-                "showtimes": {
-                    "0047-282824": {
-                        "format": "GOLD",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282824"
-                    },
-                    "0047-282826": {
-                        "format": "GOLD",
-                        "time": "5:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282826"
-                    },
-                    "0047-282828": {
-                        "format": "GOLD",
-                        "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282828"
-                    },
-                    "0047-282569": {
-                        "format": "Standard",
-                        "time": "11:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282569"
-                    },
-                    "0047-282359": {
-                        "format": "Standard",
-                        "time": "12:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282359"
-                    },
-                    "0047-282570": {
-                        "format": "Standard",
-                        "time": "2:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282570"
-                    },
-                    "0047-282360": {
-                        "format": "Standard",
-                        "time": "3:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282360"
-                    },
-                    "0047-282571": {
-                        "format": "Standard",
-                        "time": "5:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282571"
-                    },
-                    "0047-282361": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282361"
-                    },
-                    "0047-282572": {
-                        "format": "Standard",
-                        "time": "8:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282572"
-                    },
-                    "0047-282362": {
-                        "format": "Standard",
-                        "time": "9:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282362"
-                    },
-                    "0047-282573": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282573"
-                    },
-                    "0047-282363": {
-                        "format": "Standard",
-                        "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282363"
                     }
                 }
             }
@@ -3498,6 +3498,47 @@
                     }
                 }
             },
+            "dune-part-three": {
+                "title": "Dune: Part Three",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                },
+                "showtimes": {
+                    "0028-575087": {
+                        "format": "GOLD",
+                        "time": "4:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575087"
+                    },
+                    "0028-575089": {
+                        "format": "GOLD",
+                        "time": "11:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575089"
+                    },
+                    "0028-574481": {
+                        "format": "Standard",
+                        "time": "11:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574481"
+                    },
+                    "0028-574482": {
+                        "format": "Standard",
+                        "time": "3:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574482"
+                    },
+                    "0028-574483": {
+                        "format": "Standard",
+                        "time": "7:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574483"
+                    },
+                    "0028-574484": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574484"
+                    }
+                }
+            },
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
@@ -3580,44 +3621,19 @@
                     }
                 }
             },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
+            "the-angry-birds-movie-3": {
+                "title": "The Angry Birds Movie 3",
                 "info": {
-                    "rating": "12+",
+                    "rating": "G",
                     "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                    "duration": "100 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
                 },
                 "showtimes": {
-                    "0028-575087": {
-                        "format": "GOLD",
-                        "time": "4:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575087"
-                    },
-                    "0028-575089": {
-                        "format": "GOLD",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575089"
-                    },
-                    "0028-574481": {
-                        "format": "Standard",
-                        "time": "11:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574481"
-                    },
-                    "0028-574482": {
-                        "format": "Standard",
-                        "time": "3:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574482"
-                    },
-                    "0028-574483": {
-                        "format": "Standard",
-                        "time": "7:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574483"
-                    },
-                    "0028-574484": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574484"
+                    "0028-574853": {
+                        "format": "Kids",
+                        "time": "11:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574853"
                     }
                 }
             },
@@ -3689,22 +3705,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574769"
-                    }
-                }
-            },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0028-574853": {
-                        "format": "Kids",
-                        "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574853"
                     }
                 }
             },
@@ -3780,27 +3780,6 @@
                     }
                 }
             },
-            "king-hindi": {
-                "title": "King",
-                "info": {
-                    "rating": "16+",
-                    "language": "Hindi",
-                    "duration": "210 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
-                },
-                "showtimes": {
-                    "0028-574649": {
-                        "format": "Standard",
-                        "time": "10:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574649"
-                    },
-                    "0028-574651": {
-                        "format": "Standard",
-                        "time": "6:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574651"
-                    }
-                }
-            },
             "the-hunger-games-sunrise-on-the-reaping": {
                 "title": "The Hunger Games: Sunrise on the Reaping",
                 "info": {
@@ -3819,6 +3798,27 @@
                         "format": "Standard",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574652"
+                    }
+                }
+            },
+            "king-hindi": {
+                "title": "King",
+                "info": {
+                    "rating": "16+",
+                    "language": "Hindi",
+                    "duration": "210 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
+                },
+                "showtimes": {
+                    "0028-574649": {
+                        "format": "Standard",
+                        "time": "10:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574649"
+                    },
+                    "0028-574651": {
+                        "format": "Standard",
+                        "time": "6:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574651"
                     }
                 }
             },
@@ -3992,6 +3992,37 @@
                     }
                 }
             },
+            "dune-part-three": {
+                "title": "Dune: Part Three",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                },
+                "showtimes": {
+                    "0032-172121": {
+                        "format": "Standard",
+                        "time": "11:15am",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172121"
+                    },
+                    "0032-172130": {
+                        "format": "Standard",
+                        "time": "3:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172130"
+                    },
+                    "0032-172136": {
+                        "format": "Standard",
+                        "time": "6:40pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172136"
+                    },
+                    "0032-172143": {
+                        "format": "Standard",
+                        "time": "10:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172143"
+                    }
+                }
+            },
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
@@ -4028,34 +4059,29 @@
                     }
                 }
             },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
+            "the-angry-birds-movie-3": {
+                "title": "The Angry Birds Movie 3",
                 "info": {
-                    "rating": "12+",
+                    "rating": "G",
                     "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                    "duration": "100 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
                 },
                 "showtimes": {
-                    "0032-172121": {
+                    "0032-172117": {
                         "format": "Standard",
-                        "time": "11:15am",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172121"
+                        "time": "10:15am",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172117"
                     },
-                    "0032-172130": {
+                    "0032-172124": {
                         "format": "Standard",
-                        "time": "3:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172130"
+                        "time": "12:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172124"
                     },
-                    "0032-172136": {
+                    "0032-172128": {
                         "format": "Standard",
-                        "time": "6:40pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172136"
-                    },
-                    "0032-172143": {
-                        "format": "Standard",
-                        "time": "10:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172143"
+                        "time": "2:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172128"
                     }
                 }
             },
@@ -4082,32 +4108,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172147"
-                    }
-                }
-            },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0032-172117": {
-                        "format": "Standard",
-                        "time": "10:15am",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172117"
-                    },
-                    "0032-172124": {
-                        "format": "Standard",
-                        "time": "12:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172124"
-                    },
-                    "0032-172128": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172128"
                     }
                 }
             }

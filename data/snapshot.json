@@ -3010,12 +3010,6 @@
                         "format": "GOLD",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575089"
-                    },
-                    "0028-574484": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574484",
-                        "missing": 4
                     }
                 }
             },
@@ -3064,46 +3058,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574624"
-                    }
-                }
-            },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0028-575000": {
-                        "format": "GOLD",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575000",
-                        "missing": 4
-                    },
-                    "0028-574916": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574916",
-                        "missing": 4
-                    }
-                }
-            },
-            "lela-bazit-khalis-arabic": {
-                "title": "Lela Bazit Khalis",
-                "info": {
-                    "rating": "16+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
-                },
-                "showtimes": {
-                    "0028-574582": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574582",
-                        "missing": 4
                     }
                 }
             }
@@ -4496,7 +4450,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172146",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }
@@ -4739,7 +4693,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -4770,7 +4724,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -4847,7 +4801,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -4893,7 +4847,7 @@
             "dune-part-three": {
                 "title": "Dune: Part Three",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"

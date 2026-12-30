@@ -1,8 +1,18 @@
 {
+    "monster-mia": {
+        "title": "Monster Mia",
+        "release": "31 December 2026",
+        "poster": null
+    },
+    "scorpion": {
+        "title": "Scorpion",
+        "release": "31 December 2026",
+        "poster": "https://assets.voxcinemas.com/posters/P_HO00013877_1795010121138.jpg"
+    },
     "pendulum": {
         "title": "Pendulum",
         "release": "31 December 2026",
-        "poster": null
+        "poster": "https://assets.voxcinemas.com/posters/P_HO00013979_1798610042441.png"
     },
     "artificial": {
         "title": "Artificial",

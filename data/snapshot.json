@@ -19,7 +19,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281817",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -130,7 +130,7 @@
                         "format": "IMAX",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-281707",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }
@@ -2988,27 +2988,6 @@
                     }
                 }
             },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0028-575000": {
-                        "format": "GOLD",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575000"
-                    },
-                    "0028-574916": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574916"
-                    }
-                }
-            },
             "mamsous-arabic": {
                 "title": "Mamsous",
                 "info": {
@@ -3058,7 +3037,8 @@
                     "0028-574484": {
                         "format": "Standard",
                         "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574484"
+                        "url": "https://egy.voxcinemas.com/booking/0028-574484",
+                        "missing": 1
                     }
                 }
             },
@@ -3094,22 +3074,6 @@
                     }
                 }
             },
-            "lela-bazit-khalis-arabic": {
-                "title": "Lela Bazit Khalis",
-                "info": {
-                    "rating": "16+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
-                },
-                "showtimes": {
-                    "0028-574582": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-574582"
-                    }
-                }
-            },
             "wala-kan-ala-el-bal-arabic": {
                 "title": "Wala Kan Ala El-Bal",
                 "info": {
@@ -3123,6 +3087,46 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-574624"
+                    }
+                }
+            },
+            "avengers-doomsday": {
+                "title": "Avengers: Doomsday",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
+                },
+                "showtimes": {
+                    "0028-575000": {
+                        "format": "GOLD",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575000",
+                        "missing": 1
+                    },
+                    "0028-574916": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574916",
+                        "missing": 1
+                    }
+                }
+            },
+            "lela-bazit-khalis-arabic": {
+                "title": "Lela Bazit Khalis",
+                "info": {
+                    "rating": "16+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+                },
+                "showtimes": {
+                    "0028-574582": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-574582",
+                        "missing": 1
                     }
                 }
             }

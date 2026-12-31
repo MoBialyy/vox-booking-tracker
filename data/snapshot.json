@@ -4227,12 +4227,6 @@
                         "format": "Standard",
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172212"
-                    },
-                    "0032-172330": {
-                        "format": "Standard",
-                        "time": "12:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172330",
-                        "missing": 4
                     }
                 }
             },

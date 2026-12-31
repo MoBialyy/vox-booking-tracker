@@ -33,40 +33,6 @@
                         "url": "https://egy.voxcinemas.com/booking/0047-282507"
                     }
                 }
-            },
-            "hadoota-arabic": {
-                "title": "Hadoota",
-                "info": {
-                    "rating": "G",
-                    "language": "Arabic",
-                    "duration": "120 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
-                },
-                "showtimes": {
-                    "0047-282611": {
-                        "format": "Standard",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282611",
-                        "missing": 4
-                    }
-                }
-            },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0047-282465": {
-                        "format": "Kids",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282465",
-                        "missing": 4
-                    }
-                }
             }
         },
         "2027-01-01": {
@@ -2561,7 +2527,7 @@
                         "time": "11:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2595,7 +2561,7 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575659",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2612,7 +2578,7 @@
                         "format": "Kids",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575588",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

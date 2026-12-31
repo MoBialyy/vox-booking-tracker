@@ -53,14 +53,14 @@
                         "time": "7:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     },
                     "0047-282371": {
                         "format": "Standard",
                         "time": "7:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -150,7 +150,7 @@
                         "format": "IMAX",
                         "time": "7:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282252",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },

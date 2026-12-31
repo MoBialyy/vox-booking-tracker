@@ -2610,41 +2610,6 @@
                         "url": "https://egy.voxcinemas.com/booking/0028-575588"
                     }
                 }
-            },
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0028-575198": {
-                        "format": "MAX",
-                        "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575198",
-                        "missing": 4
-                    }
-                }
-            },
-            "wala-kan-ala-el-bal-arabic": {
-                "title": "Wala Kan Ala El-Bal",
-                "info": {
-                    "rating": "G",
-                    "language": "Arabic",
-                    "duration": "90 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013648_1792992663959.jpg"
-                },
-                "showtimes": {
-                    "0028-575351": {
-                        "format": "Standard",
-                        "time": "11:15pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
-                    }
-                }
             }
         },
         "2027-01-01": {
@@ -3328,22 +3293,6 @@
     },
     "city-centre-alexandria": {
         "2026-12-31": {
-            "avengers-doomsday-infinity-vision": {
-                "title": "Avengers: Doomsday (Infinity Vision)",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
-                },
-                "showtimes": {
-                    "0032-172154": {
-                        "format": "MAX",
-                        "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172154"
-                    }
-                }
-            },
             "mamsous-arabic": {
                 "title": "Mamsous",
                 "info": {
@@ -3373,6 +3322,23 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172271"
+                    }
+                }
+            },
+            "avengers-doomsday-infinity-vision": {
+                "title": "Avengers: Doomsday (Infinity Vision)",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
+                },
+                "showtimes": {
+                    "0032-172154": {
+                        "format": "MAX",
+                        "time": "11:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172154",
+                        "missing": 1
                     }
                 }
             }

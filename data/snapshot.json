@@ -18,6 +18,22 @@
                     }
                 }
             },
+            "lela-bazit-khalis-arabic": {
+                "title": "Lela Bazit Khalis",
+                "info": {
+                    "rating": "16+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+                },
+                "showtimes": {
+                    "0047-282507": {
+                        "format": "Standard",
+                        "time": "11:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282507"
+                    }
+                }
+            },
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
@@ -30,7 +46,8 @@
                     "0047-282611": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282611"
+                        "url": "https://egy.voxcinemas.com/booking/0047-282611",
+                        "missing": 1
                     }
                 }
             },
@@ -46,23 +63,8 @@
                     "0047-282465": {
                         "format": "Kids",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282465"
-                    }
-                }
-            },
-            "lela-bazit-khalis-arabic": {
-                "title": "Lela Bazit Khalis",
-                "info": {
-                    "rating": "16+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
-                },
-                "showtimes": {
-                    "0047-282507": {
-                        "format": "Standard",
-                        "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282507"
+                        "url": "https://egy.voxcinemas.com/booking/0047-282465",
+                        "missing": 1
                     }
                 }
             }
@@ -3338,7 +3340,7 @@
                         "format": "MAX",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172154",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

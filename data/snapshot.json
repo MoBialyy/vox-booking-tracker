@@ -44,7 +44,7 @@
                         "time": "10:45pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -105,7 +105,7 @@
                         "time": "10:45pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2631,22 +2631,6 @@
                     }
                 }
             },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0028-575693": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575693"
-                    }
-                }
-            },
             "mamsous-arabic": {
                 "title": "Mamsous",
                 "info": {
@@ -2665,8 +2649,7 @@
                     "0028-575421": {
                         "format": "Standard",
                         "time": "11:00pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575421"
                     },
                     "0028-575487": {
                         "format": "Standard",
@@ -2704,7 +2687,8 @@
                     "0028-575840": {
                         "format": "GOLD",
                         "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575840"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },
@@ -2717,15 +2701,17 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0028-575457": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575457"
-                    },
                     "0028-575551": {
                         "format": "Standard",
                         "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575551"
+                        "url": null,
+                        "announced": true
+                    },
+                    "0028-575457": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575457",
+                        "missing": 1
                     }
                 }
             },
@@ -2774,6 +2760,23 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575351"
+                    }
+                }
+            },
+            "avengers-doomsday": {
+                "title": "Avengers: Doomsday",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
+                },
+                "showtimes": {
+                    "0028-575693": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575693",
+                        "missing": 1
                     }
                 }
             }

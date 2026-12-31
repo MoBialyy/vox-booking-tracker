@@ -2882,24 +2882,7 @@
                         "format": "Standard",
                         "time": "9:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575285",
-                        "missing": 2
-                    }
-                }
-            },
-            "the-hunger-games-sunrise-on-the-reaping": {
-                "title": "The Hunger Games: Sunrise on the Reaping",
-                "info": {
-                    "rating": "18TC",
-                    "language": "English",
-                    "duration": "160 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013542_1790335424415.png"
-                },
-                "showtimes": {
-                    "0028-575391": {
-                        "format": "Standard",
-                        "time": "9:35pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575391",
-                        "missing": 4
+                        "missing": 3
                     }
                 }
             }

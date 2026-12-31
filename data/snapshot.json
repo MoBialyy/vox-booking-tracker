@@ -94,13 +94,6 @@
                         "time": "11:15pm",
                         "url": null,
                         "announced": true
-                    },
-                    "0047-282428": {
-                        "format": "Standard",
-                        "time": "8:15pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
                     }
                 }
             },

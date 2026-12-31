@@ -74,7 +74,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282646",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -123,7 +123,7 @@
                         "format": "IMAX",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282253",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }
@@ -430,7 +430,8 @@
                     "0047-282711": {
                         "format": "GOLD",
                         "time": "1:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282711"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-282713": {
                         "format": "GOLD",
@@ -2631,16 +2632,17 @@
                         "url": null,
                         "announced": true
                     },
-                    "0028-575421": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575421"
-                    },
                     "0028-575487": {
                         "format": "Standard",
                         "time": "12:00am",
                         "url": null,
                         "announced": true
+                    },
+                    "0028-575421": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575421",
+                        "missing": 1
                     }
                 }
             },
@@ -2657,23 +2659,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575659"
-                    }
-                }
-            },
-            "dune-part-three": {
-                "title": "Dune: Part Three",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
-                },
-                "showtimes": {
-                    "0028-575840": {
-                        "format": "GOLD",
-                        "time": "11:00pm",
-                        "url": null,
-                        "announced": true
                     }
                 }
             },
@@ -2710,22 +2695,6 @@
                     }
                 }
             },
-            "lela-bazit-khalis-arabic": {
-                "title": "Lela Bazit Khalis",
-                "info": {
-                    "rating": "16+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
-                },
-                "showtimes": {
-                    "0028-575315": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575315"
-                    }
-                }
-            },
             "wala-kan-ala-el-bal-arabic": {
                 "title": "Wala Kan Ala El-Bal",
                 "info": {
@@ -2740,6 +2709,41 @@
                         "time": "11:15pm",
                         "url": null,
                         "announced": true
+                    }
+                }
+            },
+            "dune-part-three": {
+                "title": "Dune: Part Three",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013132_1795009859554.jpg"
+                },
+                "showtimes": {
+                    "0028-575840": {
+                        "format": "GOLD",
+                        "time": "11:00pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
+                    }
+                }
+            },
+            "lela-bazit-khalis-arabic": {
+                "title": "Lela Bazit Khalis",
+                "info": {
+                    "rating": "16+",
+                    "language": "Arabic",
+                    "duration": "105 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
+                },
+                "showtimes": {
+                    "0028-575315": {
+                        "format": "Standard",
+                        "time": "11:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575315",
+                        "missing": 1
                     }
                 }
             }
@@ -3502,7 +3506,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172305",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }

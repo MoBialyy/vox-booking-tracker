@@ -2740,8 +2740,7 @@
                     "0028-575486": {
                         "format": "Standard",
                         "time": "9:15pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575486"
                     },
                     "0028-575421": {
                         "format": "Standard",
@@ -2812,11 +2811,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0028-575550": {
-                        "format": "Standard",
-                        "time": "8:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575550"
-                    },
                     "0028-575457": {
                         "format": "Standard",
                         "time": "10:45pm",
@@ -2826,6 +2820,12 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575551"
+                    },
+                    "0028-575550": {
+                        "format": "Standard",
+                        "time": "8:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575550",
+                        "missing": 1
                     }
                 }
             },
@@ -2942,7 +2942,8 @@
                     "0028-575350": {
                         "format": "Standard",
                         "time": "8:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575350"
+                        "url": "https://egy.voxcinemas.com/booking/0028-575350",
+                        "missing": 1
                     }
                 }
             }
@@ -3727,15 +3728,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0032-172270": {
-                        "format": "Standard",
-                        "time": "8:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172270"
-                    },
                     "0032-172271": {
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172271"
+                    },
+                    "0032-172270": {
+                        "format": "Standard",
+                        "time": "8:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172270",
+                        "missing": 1
                     }
                 }
             }
@@ -4673,7 +4675,7 @@
             "mamsous-arabic": {
                 "title": "Mamsous",
                 "info": {
-                    "rating": "18+",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "105 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
@@ -4709,7 +4711,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
@@ -4750,7 +4752,7 @@
             "hadoota-arabic": {
                 "title": "Hadoota",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "Arabic",
                     "duration": "120 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
@@ -4781,7 +4783,7 @@
             "the-angry-birds-movie-3": {
                 "title": "The Angry Birds Movie 3",
                 "info": {
-                    "rating": "G",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "100 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"

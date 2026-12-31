@@ -131,7 +131,7 @@
                         "time": "7:00pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2886,13 +2886,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575659"
-                    },
-                    "0028-575811": {
-                        "format": "GOLD",
-                        "time": "7:00pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 4
                     }
                 }
             },
@@ -2914,12 +2907,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575521"
-                    },
-                    "0028-575520": {
-                        "format": "Standard",
-                        "time": "7:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575520",
-                        "missing": 4
                     }
                 }
             },
@@ -3084,23 +3071,6 @@
                         "format": "Standard",
                         "time": "8:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575350"
-                    }
-                }
-            },
-            "pendulum": {
-                "title": "Pendulum",
-                "info": {
-                    "rating": "18+",
-                    "language": "English",
-                    "duration": "110 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013979_1798621217283.png"
-                },
-                "showtimes": {
-                    "0028-575390": {
-                        "format": "Standard",
-                        "time": "6:50pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575390",
-                        "missing": 4
                     }
                 }
             }

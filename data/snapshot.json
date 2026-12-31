@@ -25,7 +25,8 @@
                     "0047-282281": {
                         "format": "Standard",
                         "time": "10:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282281"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },
@@ -125,8 +126,7 @@
                     "0047-282709": {
                         "format": "GOLD",
                         "time": "10:45pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282709"
                     },
                     "0047-282646": {
                         "format": "Standard",
@@ -136,8 +136,7 @@
                     "0047-282611": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282611"
                     }
                 }
             },
@@ -2853,22 +2852,6 @@
                     }
                 }
             },
-            "king-hindi": {
-                "title": "King",
-                "info": {
-                    "rating": "16+",
-                    "language": "Hindi",
-                    "duration": "210 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
-                },
-                "showtimes": {
-                    "0028-575285": {
-                        "format": "Standard",
-                        "time": "9:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575285"
-                    }
-                }
-            },
             "wala-kan-ala-el-bal-arabic": {
                 "title": "Wala Kan Ala El-Bal",
                 "info": {
@@ -2885,6 +2868,23 @@
                     }
                 }
             },
+            "king-hindi": {
+                "title": "King",
+                "info": {
+                    "rating": "16+",
+                    "language": "Hindi",
+                    "duration": "210 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
+                },
+                "showtimes": {
+                    "0028-575285": {
+                        "format": "Standard",
+                        "time": "9:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575285",
+                        "missing": 1
+                    }
+                }
+            },
             "the-hunger-games-sunrise-on-the-reaping": {
                 "title": "The Hunger Games: Sunrise on the Reaping",
                 "info": {
@@ -2898,7 +2898,7 @@
                         "format": "Standard",
                         "time": "9:35pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575391",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }

@@ -85,18 +85,6 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282376"
-                    },
-                    "0047-282744": {
-                        "format": "GOLD",
-                        "time": "12:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282744",
-                        "missing": 4
-                    },
-                    "0047-282373": {
-                        "format": "Standard",
-                        "time": "12:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282373",
-                        "missing": 4
                     }
                 }
             },
@@ -421,12 +409,6 @@
                         "format": "Standard",
                         "time": "7:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282585"
-                    },
-                    "0047-282583": {
-                        "format": "Standard",
-                        "time": "12:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282583",
-                        "missing": 4
                     }
                 }
             },
@@ -3061,6 +3043,11 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
+                    "0032-172334": {
+                        "format": "Standard",
+                        "time": "12:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172334"
+                    },
                     "0032-172214": {
                         "format": "Standard",
                         "time": "3:00pm",
@@ -3080,12 +3067,6 @@
                         "format": "Standard",
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172216"
-                    },
-                    "0032-172334": {
-                        "format": "Standard",
-                        "time": "12:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172334",
-                        "missing": 1
                     }
                 }
             },
@@ -3225,23 +3206,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172276"
-                    }
-                }
-            },
-            "the-angry-birds-movie-3": {
-                "title": "The Angry Birds Movie 3",
-                "info": {
-                    "rating": "G",
-                    "language": "English",
-                    "duration": "100 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013882_1795009624652.jpg"
-                },
-                "showtimes": {
-                    "0032-172272": {
-                        "format": "Standard",
-                        "time": "12:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172272",
-                        "missing": 4
                     }
                 }
             }

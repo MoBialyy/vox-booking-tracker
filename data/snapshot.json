@@ -222,8 +222,7 @@
                     "0047-282683": {
                         "format": "GOLD",
                         "time": "7:00pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282683"
                     }
                 }
             },
@@ -5662,7 +5661,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172273",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             }

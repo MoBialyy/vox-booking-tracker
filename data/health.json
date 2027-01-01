@@ -1,5 +1,5 @@
 {
-    "failures": 0,
+    "failures": 1,
     "alerted": false,
-    "last_error": ""
+    "last_error": "Telegram commands could not be read (('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); VOX unreachable for city-centre-almaza (HTTP Error 403: ); VOX unreachable for mall-of-egypt (HTTP Error 403: ); VOX unreachable for city-centre-alexandria (HTTP Error 403: )"
 }

@@ -86,13 +86,13 @@
                         "time": "11:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     },
                     "0047-282376": {
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282376",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -109,7 +109,7 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282434",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -126,7 +126,7 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282586",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -2206,7 +2206,7 @@
                         "format": "MAX",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575202",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2224,7 +2224,7 @@
                         "time": "11:15pm",
                         "url": null,
                         "announced": true,
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -4885,7 +4885,7 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172188",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

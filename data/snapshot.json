@@ -85,7 +85,8 @@
                     "0047-282684": {
                         "format": "GOLD",
                         "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282684"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-282404": {
                         "format": "4DX",
@@ -96,7 +97,8 @@
                     "0047-282434": {
                         "format": "Standard",
                         "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282434"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },
@@ -2216,8 +2218,7 @@
                     "0028-575755": {
                         "format": "GOLD",
                         "time": "11:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575755"
                     },
                     "0028-575492": {
                         "format": "Standard",
@@ -2249,8 +2250,7 @@
                     "0028-575725": {
                         "format": "4DX",
                         "time": "10:00pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575725"
                     },
                     "0028-575260": {
                         "format": "Standard",
@@ -2354,23 +2354,6 @@
                     }
                 }
             },
-            "king-hindi": {
-                "title": "King",
-                "info": {
-                    "rating": "16+",
-                    "language": "Hindi",
-                    "duration": "210 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
-                },
-                "showtimes": {
-                    "0028-575290": {
-                        "format": "Standard",
-                        "time": "9:45pm",
-                        "url": null,
-                        "announced": true
-                    }
-                }
-            },
             "matloub-3a2eleyain-arabic": {
                 "title": "Matloub 3a2eleyain",
                 "info": {
@@ -2401,6 +2384,24 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575395"
+                    }
+                }
+            },
+            "king-hindi": {
+                "title": "King",
+                "info": {
+                    "rating": "16+",
+                    "language": "Hindi",
+                    "duration": "210 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
+                },
+                "showtimes": {
+                    "0028-575290": {
+                        "format": "Standard",
+                        "time": "9:45pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             }

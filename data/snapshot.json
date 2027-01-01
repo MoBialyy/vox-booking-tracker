@@ -2500,7 +2500,7 @@
                         "format": "Standard",
                         "time": "5:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575555",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -5393,6 +5393,11 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
+                    "0032-172274": {
+                        "format": "Standard",
+                        "time": "5:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172274"
+                    },
                     "0032-172275": {
                         "format": "Standard",
                         "time": "8:45pm",
@@ -5402,12 +5407,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172276"
-                    },
-                    "0032-172274": {
-                        "format": "Standard",
-                        "time": "5:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172274",
-                        "missing": 1
                     }
                 }
             }
@@ -6147,7 +6146,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"

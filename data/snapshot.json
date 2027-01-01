@@ -2693,7 +2693,8 @@
                     "0028-575814": {
                         "format": "GOLD",
                         "time": "3:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575814"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-575815": {
                         "format": "GOLD",

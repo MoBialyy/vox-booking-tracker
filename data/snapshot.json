@@ -68,8 +68,7 @@
                     "0047-282343": {
                         "format": "Standard",
                         "time": "11:45pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282343"
                     }
                 }
             },
@@ -163,15 +162,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
                 },
                 "showtimes": {
-                    "0047-282512": {
-                        "format": "Standard",
-                        "time": "9:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282512"
-                    },
                     "0047-282513": {
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282513"
+                    },
+                    "0047-282512": {
+                        "format": "Standard",
+                        "time": "9:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282512",
+                        "missing": 1
                     }
                 }
             },
@@ -2225,11 +2225,6 @@
                         "url": null,
                         "announced": true
                     },
-                    "0028-575426": {
-                        "format": "Standard",
-                        "time": "9:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575426"
-                    },
                     "0028-575492": {
                         "format": "Standard",
                         "time": "11:00pm",
@@ -2239,6 +2234,12 @@
                         "format": "Standard",
                         "time": "12:00am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575427"
+                    },
+                    "0028-575426": {
+                        "format": "Standard",
+                        "time": "9:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575426",
+                        "missing": 1
                     }
                 }
             },
@@ -5051,15 +5052,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
                 },
                 "showtimes": {
-                    "0032-172240": {
-                        "format": "Standard",
-                        "time": "9:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172240"
-                    },
                     "0032-172241": {
                         "format": "Standard",
                         "time": "12:00am",
                         "url": "https://egy.voxcinemas.com/booking/0032-172241"
+                    },
+                    "0032-172240": {
+                        "format": "Standard",
+                        "time": "9:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172240",
+                        "missing": 1
                     }
                 }
             },

@@ -53,7 +53,7 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282616",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -70,7 +70,7 @@
                         "format": "Kids",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282471",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }
@@ -2059,33 +2059,18 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013818_1797924811271.jpg"
                 },
                 "showtimes": {
-                    "0028-575755": {
-                        "format": "GOLD",
-                        "time": "11:30pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0028-575427": {
                         "format": "Standard",
                         "time": "12:00am",
                         "url": null,
                         "announced": true
-                    }
-                }
-            },
-            "jumanji-open-world": {
-                "title": "Jumanji: Open World",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "125 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
-                },
-                "showtimes": {
-                    "0028-575664": {
-                        "format": "Standard",
+                    },
+                    "0028-575755": {
+                        "format": "GOLD",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575664"
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -2106,6 +2091,23 @@
                     }
                 }
             },
+            "jumanji-open-world": {
+                "title": "Jumanji: Open World",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "125 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
+                },
+                "showtimes": {
+                    "0028-575664": {
+                        "format": "Standard",
+                        "time": "11:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575664",
+                        "missing": 1
+                    }
+                }
+            },
             "the-angry-birds-movie-3": {
                 "title": "The Angry Birds Movie 3",
                 "info": {
@@ -2118,7 +2120,8 @@
                     "0028-575594": {
                         "format": "Kids",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575594"
+                        "url": "https://egy.voxcinemas.com/booking/0028-575594",
+                        "missing": 1
                     }
                 }
             },
@@ -2134,7 +2137,8 @@
                     "0028-575395": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575395"
+                        "url": "https://egy.voxcinemas.com/booking/0028-575395",
+                        "missing": 1
                     }
                 }
             }
@@ -4779,7 +4783,7 @@
                         "format": "MAX",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172158",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             }

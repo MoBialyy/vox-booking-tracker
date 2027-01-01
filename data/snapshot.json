@@ -2109,14 +2109,12 @@
                     "0028-575758": {
                         "format": "GOLD",
                         "time": "5:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575758"
                     },
                     "0028-575759": {
                         "format": "GOLD",
                         "time": "8:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575759"
                     },
                     "0028-575760": {
                         "format": "GOLD",
@@ -5305,7 +5303,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"

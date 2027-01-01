@@ -163,8 +163,7 @@
                     "0047-282684": {
                         "format": "GOLD",
                         "time": "10:45pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282684"
                     },
                     "0047-282402": {
                         "format": "4DX",
@@ -2417,12 +2416,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
-                    "0028-575786": {
-                        "format": "GOLD",
-                        "time": "3:00pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0028-575787": {
                         "format": "GOLD",
                         "time": "6:30pm",
@@ -2432,8 +2425,7 @@
                     "0028-575788": {
                         "format": "GOLD",
                         "time": "10:00pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575788"
                     },
                     "0028-575695": {
                         "format": "Standard",
@@ -2449,6 +2441,13 @@
                         "format": "Standard",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575697"
+                    },
+                    "0028-575786": {
+                        "format": "GOLD",
+                        "time": "3:00pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -2516,7 +2515,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575489",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2543,11 +2542,6 @@
                         "format": "GOLD",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575816"
-                    },
-                    "0028-575723": {
-                        "format": "4DX",
-                        "time": "3:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575723"
                     },
                     "0028-575725": {
                         "format": "4DX",
@@ -2583,6 +2577,12 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575664"
+                    },
+                    "0028-575723": {
+                        "format": "4DX",
+                        "time": "3:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575723",
+                        "missing": 1
                     }
                 }
             },
@@ -2733,7 +2733,7 @@
                         "format": "Standard",
                         "time": "2:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575317",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2837,22 +2837,6 @@
                     }
                 }
             },
-            "monster-mia": {
-                "title": "Monster Mia",
-                "info": {
-                    "rating": "PG",
-                    "language": "English",
-                    "duration": "80 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013831_1793870759434.jpg"
-                },
-                "showtimes": {
-                    "0028-575288": {
-                        "format": "Standard",
-                        "time": "3:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575288"
-                    }
-                }
-            },
             "pendulum": {
                 "title": "Pendulum",
                 "info": {
@@ -2887,6 +2871,23 @@
                         "format": "Standard",
                         "time": "6:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575355"
+                    }
+                }
+            },
+            "monster-mia": {
+                "title": "Monster Mia",
+                "info": {
+                    "rating": "PG",
+                    "language": "English",
+                    "duration": "80 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013831_1793870759434.jpg"
+                },
+                "showtimes": {
+                    "0028-575288": {
+                        "format": "Standard",
+                        "time": "3:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575288",
+                        "missing": 1
                     }
                 }
             }
@@ -5659,12 +5660,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172276"
-                    },
-                    "0032-172273": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172273",
-                        "missing": 4
                     }
                 }
             }

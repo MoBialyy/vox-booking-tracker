@@ -49,7 +49,7 @@
                         "format": "4DX",
                         "time": "11:30am",
                         "url": "https://egy.voxcinemas.com/booking/0047-282401",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -336,7 +336,7 @@
                         "format": "Standard",
                         "time": "11:30am",
                         "url": "https://egy.voxcinemas.com/booking/0047-282612",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -2494,7 +2494,7 @@
                         "format": "Standard",
                         "time": "11:30am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575227",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -2630,7 +2630,7 @@
                         "format": "GOLD",
                         "time": "11:30am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575751",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -2719,7 +2719,7 @@
                         "format": "Standard",
                         "time": "11:30am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575660",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3148,7 +3148,7 @@
                         "format": "Standard",
                         "time": "11:30am",
                         "url": "https://egy.voxcinemas.com/booking/0032-172213",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -3917,7 +3917,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"

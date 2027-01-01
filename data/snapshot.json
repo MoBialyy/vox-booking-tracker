@@ -41,8 +41,7 @@
                     "0047-282343": {
                         "format": "Standard",
                         "time": "11:45pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282343"
                     }
                 }
             },
@@ -2137,12 +2136,6 @@
                         "format": "Standard",
                         "time": "12:00am",
                         "url": "https://egy.voxcinemas.com/booking/0028-575427"
-                    },
-                    "0028-575492": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575492",
-                        "missing": 4
                     }
                 }
             },
@@ -2176,12 +2169,6 @@
                         "time": "11:45pm",
                         "url": null,
                         "announced": true
-                    },
-                    "0028-575844": {
-                        "format": "GOLD",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575844",
-                        "missing": 4
                     }
                 }
             },
@@ -2231,23 +2218,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575395"
-                    }
-                }
-            },
-            "lela-bazit-khalis-arabic": {
-                "title": "Lela Bazit Khalis",
-                "info": {
-                    "rating": "16+",
-                    "language": "Arabic",
-                    "duration": "105 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
-                },
-                "showtimes": {
-                    "0028-575320": {
-                        "format": "Standard",
-                        "time": "11:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575320",
-                        "missing": 4
                     }
                 }
             }
@@ -4924,7 +4894,7 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172309",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             }

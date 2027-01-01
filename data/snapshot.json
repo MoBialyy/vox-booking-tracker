@@ -2451,6 +2451,11 @@
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575725"
                     },
+                    "0028-575258": {
+                        "format": "Standard",
+                        "time": "4:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575258"
+                    },
                     "0028-575662": {
                         "format": "Standard",
                         "time": "5:30pm",
@@ -2475,12 +2480,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575664"
-                    },
-                    "0028-575258": {
-                        "format": "Standard",
-                        "time": "4:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575258",
-                        "missing": 3
                     }
                 }
             },
@@ -2519,6 +2518,12 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
+                    "0028-575842": {
+                        "format": "GOLD",
+                        "time": "4:30pm",
+                        "url": null,
+                        "announced": true
+                    },
                     "0028-575844": {
                         "format": "GOLD",
                         "time": "11:00pm",
@@ -2553,13 +2558,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575557"
-                    },
-                    "0028-575842": {
-                        "format": "GOLD",
-                        "time": "4:30pm",
-                        "url": null,
-                        "announced": true,
-                        "missing": 3
                     }
                 }
             },
@@ -2624,6 +2622,11 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013335_1795158991840.jpg"
                 },
                 "showtimes": {
+                    "0028-575632": {
+                        "format": "Kids",
+                        "time": "4:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575632"
+                    },
                     "0028-575633": {
                         "format": "Kids",
                         "time": "7:15pm",
@@ -2633,12 +2636,6 @@
                         "format": "Kids",
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575634"
-                    },
-                    "0028-575632": {
-                        "format": "Kids",
-                        "time": "4:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575632",
-                        "missing": 3
                     }
                 }
             },
@@ -5354,6 +5351,11 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
                 },
                 "showtimes": {
+                    "0032-172156": {
+                        "format": "MAX",
+                        "time": "4:30pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172156"
+                    },
                     "0032-172157": {
                         "format": "MAX",
                         "time": "8:00pm",
@@ -5363,12 +5365,6 @@
                         "format": "MAX",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172158"
-                    },
-                    "0032-172156": {
-                        "format": "MAX",
-                        "time": "4:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172156",
-                        "missing": 3
                     }
                 }
             },

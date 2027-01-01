@@ -216,7 +216,7 @@
                         "time": "5:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2400,13 +2400,13 @@
                         "time": "5:30pm",
                         "url": null,
                         "announced": true,
-                        "missing": 3
+                        "missing": 4
                     },
                     "0028-575490": {
                         "format": "Standard",
                         "time": "5:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575490",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2458,7 +2458,7 @@
                         "format": "Standard",
                         "time": "5:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575662",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -2526,7 +2526,7 @@
                         "format": "Standard",
                         "time": "5:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575555",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2579,7 +2579,7 @@
                         "format": "Standard",
                         "time": "5:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575318",
-                        "missing": 3
+                        "missing": 4
                     }
                 }
             },
@@ -6178,7 +6178,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "18TC",
+                    "rating": "12+",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"

@@ -249,8 +249,7 @@
                     "0047-282711": {
                         "format": "GOLD",
                         "time": "1:45pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282711"
                     },
                     "0047-282713": {
                         "format": "GOLD",
@@ -2553,12 +2552,6 @@
                         "format": "Standard",
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575492"
-                    },
-                    "0028-575423": {
-                        "format": "Standard",
-                        "time": "1:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575423",
-                        "missing": 4
                     }
                 }
             },
@@ -2574,8 +2567,7 @@
                     "0028-575814": {
                         "format": "GOLD",
                         "time": "3:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0028-575814"
                     },
                     "0028-575815": {
                         "format": "GOLD",
@@ -2667,12 +2659,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575525"
-                    },
-                    "0028-575841": {
-                        "format": "GOLD",
-                        "time": "1:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575841",
-                        "missing": 4
                     }
                 }
             },
@@ -2920,22 +2906,6 @@
                     }
                 }
             },
-            "scorpion": {
-                "title": "Scorpion",
-                "info": {
-                    "rating": "18+",
-                    "language": "English",
-                    "duration": "95 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013877_1795010136581.jpg"
-                },
-                "showtimes": {
-                    "0028-575355": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575355"
-                    }
-                }
-            },
             "monster-mia": {
                 "title": "Monster Mia",
                 "info": {
@@ -2970,6 +2940,22 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575395"
+                    }
+                }
+            },
+            "scorpion": {
+                "title": "Scorpion",
+                "info": {
+                    "rating": "18+",
+                    "language": "English",
+                    "duration": "95 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013877_1795010136581.jpg"
+                },
+                "showtimes": {
+                    "0028-575355": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575355"
                     }
                 }
             }
@@ -3558,27 +3544,6 @@
                     }
                 }
             },
-            "scorpion": {
-                "title": "Scorpion",
-                "info": {
-                    "rating": "18+",
-                    "language": "English",
-                    "duration": "95 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013877_1795010136581.jpg"
-                },
-                "showtimes": {
-                    "0028-575358": {
-                        "format": "Standard",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575358"
-                    },
-                    "0028-575361": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575361"
-                    }
-                }
-            },
             "monster-mia": {
                 "title": "Monster Mia",
                 "info": {
@@ -3618,6 +3583,27 @@
                         "format": "Standard",
                         "time": "6:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575398"
+                    }
+                }
+            },
+            "scorpion": {
+                "title": "Scorpion",
+                "info": {
+                    "rating": "18+",
+                    "language": "English",
+                    "duration": "95 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013877_1795010136581.jpg"
+                },
+                "showtimes": {
+                    "0028-575358": {
+                        "format": "Standard",
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575358"
+                    },
+                    "0028-575361": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575361"
                     }
                 }
             }
@@ -4854,27 +4840,6 @@
                     }
                 }
             },
-            "scorpion": {
-                "title": "Scorpion",
-                "info": {
-                    "rating": "18+",
-                    "language": "English",
-                    "duration": "95 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013877_1795010136581.jpg"
-                },
-                "showtimes": {
-                    "0028-575370": {
-                        "format": "Standard",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575370"
-                    },
-                    "0028-575373": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575373"
-                    }
-                }
-            },
             "monster-mia": {
                 "title": "Monster Mia",
                 "info": {
@@ -4914,6 +4879,27 @@
                         "format": "Standard",
                         "time": "6:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575406"
+                    }
+                }
+            },
+            "scorpion": {
+                "title": "Scorpion",
+                "info": {
+                    "rating": "18+",
+                    "language": "English",
+                    "duration": "95 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013877_1795010136581.jpg"
+                },
+                "showtimes": {
+                    "0028-575370": {
+                        "format": "Standard",
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575370"
+                    },
+                    "0028-575373": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575373"
                     }
                 }
             }
@@ -5502,27 +5488,6 @@
                     }
                 }
             },
-            "scorpion": {
-                "title": "Scorpion",
-                "info": {
-                    "rating": "18+",
-                    "language": "English",
-                    "duration": "95 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013877_1795010136581.jpg"
-                },
-                "showtimes": {
-                    "0028-575376": {
-                        "format": "Standard",
-                        "time": "11:00am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575376"
-                    },
-                    "0028-575379": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575379"
-                    }
-                }
-            },
             "monster-mia": {
                 "title": "Monster Mia",
                 "info": {
@@ -5562,6 +5527,27 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575411"
+                    }
+                }
+            },
+            "scorpion": {
+                "title": "Scorpion",
+                "info": {
+                    "rating": "18+",
+                    "language": "English",
+                    "duration": "95 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013877_1795010136581.jpg"
+                },
+                "showtimes": {
+                    "0028-575376": {
+                        "format": "Standard",
+                        "time": "11:00am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575376"
+                    },
+                    "0028-575379": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575379"
                     }
                 }
             }

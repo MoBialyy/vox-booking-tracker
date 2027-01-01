@@ -38,16 +38,18 @@
                         "url": null,
                         "announced": true
                     },
+                    "0047-282343": {
+                        "format": "Standard",
+                        "time": "11:45pm",
+                        "url": null,
+                        "announced": true
+                    },
                     "0047-282553": {
                         "format": "Standard",
                         "time": "10:45pm",
                         "url": null,
-                        "announced": true
-                    },
-                    "0047-282343": {
-                        "format": "Standard",
-                        "time": "11:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282343"
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -60,17 +62,17 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
                 },
                 "showtimes": {
+                    "0047-282434": {
+                        "format": "Standard",
+                        "time": "11:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0047-282434"
+                    },
                     "0047-282684": {
                         "format": "GOLD",
                         "time": "10:45pm",
                         "url": null,
-                        "announced": true
-                    },
-                    "0047-282434": {
-                        "format": "Standard",
-                        "time": "11:15pm",
-                        "url": null,
-                        "announced": true
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -108,8 +110,7 @@
                     "0047-282616": {
                         "format": "Standard",
                         "time": "11:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282616"
                     }
                 }
             },
@@ -2153,22 +2154,6 @@
                     }
                 }
             },
-            "avengers-doomsday": {
-                "title": "Avengers: Doomsday",
-                "info": {
-                    "rating": "12+",
-                    "language": "English",
-                    "duration": "150 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
-                },
-                "showtimes": {
-                    "0028-575697": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575697"
-                    }
-                }
-            },
             "mamsous-arabic": {
                 "title": "Mamsous",
                 "info": {
@@ -2226,15 +2211,16 @@
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575844"
                     },
-                    "0028-575462": {
-                        "format": "Standard",
-                        "time": "10:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575462"
-                    },
                     "0028-575557": {
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575557"
+                    },
+                    "0028-575462": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575462",
+                        "missing": 1
                     }
                 }
             },
@@ -2282,7 +2268,8 @@
                     "0028-575357": {
                         "format": "Standard",
                         "time": "11:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575357"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },
@@ -2299,6 +2286,23 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575395"
+                    }
+                }
+            },
+            "avengers-doomsday": {
+                "title": "Avengers: Doomsday",
+                "info": {
+                    "rating": "12+",
+                    "language": "English",
+                    "duration": "150 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
+                },
+                "showtimes": {
+                    "0028-575697": {
+                        "format": "Standard",
+                        "time": "10:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575697",
+                        "missing": 1
                     }
                 }
             }

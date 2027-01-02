@@ -1861,12 +1861,8 @@
                     "0028-575760": {
                         "format": "GOLD",
                         "time": "11:30pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575760"
-                    },
-                    "0028-575430": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575430"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-575496": {
                         "format": "Standard",
@@ -1887,6 +1883,12 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575432"
+                    },
+                    "0028-575430": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575430",
+                        "missing": 1
                     }
                 }
             },
@@ -1902,7 +1904,8 @@
                     "0028-575819": {
                         "format": "GOLD",
                         "time": "7:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575819"
+                        "url": null,
+                        "announced": true
                     },
                     "0028-575820": {
                         "format": "GOLD",
@@ -2159,7 +2162,8 @@
                     "0028-575361": {
                         "format": "Standard",
                         "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575361"
+                        "url": "https://egy.voxcinemas.com/booking/0028-575361",
+                        "missing": 1
                     }
                 }
             }
@@ -4178,11 +4182,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"
                 },
                 "showtimes": {
-                    "0032-172340": {
-                        "format": "Standard",
-                        "time": "6:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172340"
-                    },
                     "0032-172191": {
                         "format": "Standard",
                         "time": "7:15pm",
@@ -4197,6 +4196,12 @@
                         "format": "Standard",
                         "time": "10:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172192"
+                    },
+                    "0032-172340": {
+                        "format": "Standard",
+                        "time": "6:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172340",
+                        "missing": 1
                     }
                 }
             },
@@ -4466,7 +4471,7 @@
             "avengers-doomsday-infinity-vision": {
                 "title": "Avengers: Doomsday (Infinity Vision)",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013676_1797310475608.jpg"
@@ -4497,7 +4502,7 @@
             "avengers-doomsday": {
                 "title": "Avengers: Doomsday",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "150 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
@@ -4569,7 +4574,7 @@
             "jumanji-open-world": {
                 "title": "Jumanji: Open World",
                 "info": {
-                    "rating": "12+",
+                    "rating": "18TC",
                     "language": "English",
                     "duration": "125 min",
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013552_1792992959184.jpg"

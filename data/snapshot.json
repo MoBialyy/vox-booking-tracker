@@ -171,12 +171,6 @@
                         "format": "Standard",
                         "time": "11:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282348"
-                    },
-                    "0047-282772": {
-                        "format": "GOLD",
-                        "time": "11:30am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282772",
-                        "missing": 4
                     }
                 }
             },
@@ -331,12 +325,6 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282621"
-                    },
-                    "0047-282617": {
-                        "format": "Standard",
-                        "time": "11:30am",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282617",
-                        "missing": 4
                     }
                 }
             },
@@ -2028,6 +2016,11 @@
                         "time": "10:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575792"
                     },
+                    "0028-575698": {
+                        "format": "Standard",
+                        "time": "11:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575698"
+                    },
                     "0028-575699": {
                         "format": "Standard",
                         "time": "3:30pm",
@@ -2042,12 +2035,6 @@
                         "format": "Standard",
                         "time": "10:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575701"
-                    },
-                    "0028-575698": {
-                        "format": "Standard",
-                        "time": "11:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575698",
-                        "missing": 1
                     }
                 }
             },
@@ -2228,6 +2215,11 @@
                         "time": "11:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575848"
                     },
+                    "0028-575526": {
+                        "format": "Standard",
+                        "time": "11:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575526"
+                    },
                     "0028-575527": {
                         "format": "Standard",
                         "time": "3:15pm",
@@ -2242,12 +2234,6 @@
                         "format": "Standard",
                         "time": "10:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575529"
-                    },
-                    "0028-575526": {
-                        "format": "Standard",
-                        "time": "11:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575526",
-                        "missing": 1
                     }
                 }
             },
@@ -2362,6 +2348,11 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013904_1795158872596.jpg"
                 },
                 "showtimes": {
+                    "0028-575321": {
+                        "format": "Standard",
+                        "time": "11:45am",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575321"
+                    },
                     "0028-575322": {
                         "format": "Standard",
                         "time": "2:30pm",
@@ -2381,12 +2372,6 @@
                         "format": "Standard",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575325"
-                    },
-                    "0028-575321": {
-                        "format": "Standard",
-                        "time": "11:45am",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575321",
-                        "missing": 1
                     }
                 }
             },

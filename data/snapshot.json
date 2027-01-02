@@ -183,7 +183,7 @@
                         "format": "IMAX",
                         "time": "4:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282259",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -267,7 +267,7 @@
                         "format": "Kids",
                         "time": "4:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282474",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
@@ -1866,7 +1866,7 @@
                         "format": "MAX",
                         "time": "4:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575204",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },
@@ -2121,7 +2121,7 @@
                         "format": "Kids",
                         "time": "4:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575597",
-                        "missing": 1
+                        "missing": 2
                     }
                 }
             },

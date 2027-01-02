@@ -2327,22 +2327,6 @@
                     }
                 }
             },
-            "monster-mia": {
-                "title": "Monster Mia",
-                "info": {
-                    "rating": "PG",
-                    "language": "English",
-                    "duration": "80 min",
-                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013831_1793870759434.jpg"
-                },
-                "showtimes": {
-                    "0028-575292": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575292"
-                    }
-                }
-            },
             "pendulum": {
                 "title": "Pendulum",
                 "info": {
@@ -2372,6 +2356,23 @@
                         "format": "Standard",
                         "time": "6:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575361"
+                    }
+                }
+            },
+            "monster-mia": {
+                "title": "Monster Mia",
+                "info": {
+                    "rating": "PG",
+                    "language": "English",
+                    "duration": "80 min",
+                    "poster": "https://assets.voxcinemas.com/heroes/B_HO00013831_1793870759434.jpg"
+                },
+                "showtimes": {
+                    "0028-575292": {
+                        "format": "Standard",
+                        "time": "2:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575292",
+                        "missing": 1
                     }
                 }
             }
@@ -4358,11 +4359,6 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013527_1797310498530.jpg"
                 },
                 "showtimes": {
-                    "0032-172339": {
-                        "format": "Standard",
-                        "time": "2:45pm",
-                        "url": "https://egy.voxcinemas.com/booking/0032-172339"
-                    },
                     "0032-172218": {
                         "format": "Standard",
                         "time": "5:30pm",
@@ -4372,6 +4368,12 @@
                         "format": "Standard",
                         "time": "9:00pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172219"
+                    },
+                    "0032-172339": {
+                        "format": "Standard",
+                        "time": "2:45pm",
+                        "url": "https://egy.voxcinemas.com/booking/0032-172339",
+                        "missing": 1
                     }
                 }
             },

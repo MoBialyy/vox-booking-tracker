@@ -135,7 +135,8 @@
                     "0047-282407": {
                         "format": "4DX",
                         "time": "7:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282407"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-282437": {
                         "format": "Standard",
@@ -146,7 +147,8 @@
                     "0047-282438": {
                         "format": "Standard",
                         "time": "8:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282438"
+                        "url": null,
+                        "announced": true
                     },
                     "0047-282439": {
                         "format": "Standard",
@@ -177,7 +179,8 @@
                     "0047-282771": {
                         "format": "GOLD",
                         "time": "10:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0047-282771"
+                        "url": null,
+                        "announced": true
                     }
                 }
             },
@@ -190,28 +193,15 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013755_1793793537266.jpg"
                 },
                 "showtimes": {
-                    "0047-282774": {
-                        "format": "GOLD",
-                        "time": "5:00pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0047-282776": {
                         "format": "GOLD",
                         "time": "10:45pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282776"
                     },
-                    "0047-282654": {
-                        "format": "Standard",
-                        "time": "5:00pm",
-                        "url": null,
-                        "announced": true
-                    },
                     "0047-282619": {
                         "format": "Standard",
                         "time": "5:30pm",
-                        "url": null,
-                        "announced": true
+                        "url": "https://egy.voxcinemas.com/booking/0047-282619"
                     },
                     "0047-282655": {
                         "format": "Standard",
@@ -232,6 +222,20 @@
                         "format": "Standard",
                         "time": "11:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0047-282621"
+                    },
+                    "0047-282774": {
+                        "format": "GOLD",
+                        "time": "5:00pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
+                    },
+                    "0047-282654": {
+                        "format": "Standard",
+                        "time": "5:00pm",
+                        "url": null,
+                        "announced": true,
+                        "missing": 1
                     }
                 }
             },
@@ -2128,15 +2132,16 @@
                     "poster": "https://assets.voxcinemas.com/heroes/B_HO00013828_1793870589120.jpg"
                 },
                 "showtimes": {
-                    "0028-575293": {
-                        "format": "Standard",
-                        "time": "5:00pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575293"
-                    },
                     "0028-575294": {
                         "format": "Standard",
                         "time": "9:30pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575294"
+                    },
+                    "0028-575293": {
+                        "format": "Standard",
+                        "time": "5:00pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575293",
+                        "missing": 1
                     }
                 }
             },

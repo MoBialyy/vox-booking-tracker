@@ -2092,11 +2092,6 @@
                         "time": "7:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575728"
                     },
-                    "0028-575261": {
-                        "format": "Standard",
-                        "time": "1:15pm",
-                        "url": "https://egy.voxcinemas.com/booking/0028-575261"
-                    },
                     "0028-575666": {
                         "format": "Standard",
                         "time": "2:15pm",
@@ -2131,6 +2126,12 @@
                         "format": "Standard",
                         "time": "11:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0028-575669"
+                    },
+                    "0028-575261": {
+                        "format": "Standard",
+                        "time": "1:15pm",
+                        "url": "https://egy.voxcinemas.com/booking/0028-575261",
+                        "missing": 1
                     }
                 }
             },
@@ -4535,7 +4536,7 @@
                         "format": "Standard",
                         "time": "1:15pm",
                         "url": "https://egy.voxcinemas.com/booking/0032-172189",
-                        "missing": 2
+                        "missing": 3
                     }
                 }
             },
